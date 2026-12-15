@@ -1,0 +1,102 @@
+/* Container */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--sp-5);
+}
+
+/* Vertical section rhythm */
+.section {
+  padding: var(--sp-9) 0;
+  border-top: 1px solid var(--border-subtle);
+}
+.section--alt {
+  background: var(--space-deep);
+}
+
+/* Prose — long-form text block */
+.prose {
+  max-width: 70ch;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* Stack — vertical rhythm */
+.stack > * + * { margin-top: var(--sp-5); }
+.stack-sm > * + * { margin-top: var(--sp-3); }
+.stack-lg > * + * { margin-top: var(--sp-7); }
+
+/* Grid */
+.grid {
+  display: grid;
+  gap: var(--sp-5);
+}
+.grid--auto {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+/* Flex helpers */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: var(--sp-2); }
+.gap-3 { gap: var(--sp-3); }
+.gap-4 { gap: var(--sp-4); }
+
+/* Utility: hide element (e.g., filtered out planet cards) */
+.is-hidden { display: none !important; }
+
+/* Visually hidden but accessible */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Page transition — fade in on every view mount */
+#app > * {
+  animation: viewEnter 420ms var(--ease-out-expo) both;
+}
+
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app > * { animation: none; }
+}
+
+/* Scroll reveal */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 700ms var(--ease-out-expo),
+    transform 700ms var(--ease-out-expo);
+}
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

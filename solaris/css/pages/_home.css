@@ -1,0 +1,169 @@
+/* Layout cho phần Hero */
+.hero {
+  min-height: calc(100vh - var(--nav-height));
+  display: flex;
+  align-items: center;
+  position: relative;
+  background: transparent;
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: var(--sp-8);
+  align-items: center;
+  padding: var(--sp-8) var(--sp-5);
+}
+
+.hero__content {
+  max-width: 60ch;
+}
+
+.hero__eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--ice-cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  margin-bottom: var(--sp-4);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.hero__eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 32px;
+  height: 1px;
+  background: var(--ice-cyan);
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin-bottom: var(--sp-5);
+}
+
+.hero__title-accent {
+  background: linear-gradient(100deg, var(--solar-gold) 0%, var(--solar-ember) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+  filter: drop-shadow(0 0 12px rgba(240, 180, 41, 0.45));
+}
+
+.hero__lede {
+  font-size: var(--fs-lg);
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: var(--sp-7);
+}
+
+.hero__actions {
+  display: flex;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-6);
+}
+
+.hero__meta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+/* KHUNG CHỨA MÔ HÌNH 3D - ĐÃ XÓA BỎ VIỀN VÀ NỀN */
+.hero__model-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1; 
+  /* Đã xóa border, box-shadow và background để nó trong suốt hoàn toàn */
+}
+
+/* Ép Canvas bên trong cũng phải trong suốt */
+.hero__model-container .solar-model__canvas-wrapper {
+  aspect-ratio: auto;
+  height: 100%;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent !important; 
+}
+
+.hero__model-container .solar-model__fallback {
+  display: none; 
+}
+
+/* Nút điều khiển thu nhỏ lại cho tinh tế */
+.hero__model-container .solar-model__controls {
+  transform: scale(0.85);
+  transform-origin: top right;
+  top: var(--sp-3);
+  right: var(--sp-3);
+  /* Thêm viền mờ cho nút dễ nhìn */
+  border: 1px solid rgba(255,255,255,0.1); 
+}
+
+
+/* --- Cuộn chuột --- */
+.hero__scroll {
+  position: absolute;
+  bottom: var(--sp-5);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.hero__scroll-icon {
+  width: 20px;
+  height: 20px;
+  stroke: var(--text-muted);
+  animation: heroScrollBounce 2.4s ease-in-out infinite;
+}
+
+@keyframes heroScrollBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50%      { transform: translateY(6px); opacity: 1; }
+}
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+  .hero__inner {
+    grid-template-columns: 1fr; 
+    text-align: center;
+    padding-top: var(--sp-9);
+    padding-bottom: var(--sp-9);
+  }
+  .hero__content { margin: 0 auto; }
+  .hero__eyebrow { justify-content: center; }
+  .hero__actions { justify-content: center; }
+  .hero__model-container { max-width: 500px; margin: 0 auto; }
+  .hero__scroll { display: none; }
+}
+
+@media (max-width: 768px) {
+  .hero__inner { padding: var(--sp-6) var(--sp-4); }
+  .hero__lede { font-size: var(--fs-base); }
+  .hero__model-container { max-width: 350px; }
+}
+
+.planets-overview {
+  padding: var(--sp-9) 0 var(--sp-8);
+  background: linear-gradient(180deg, transparent 0%, var(--space-deep) 100%);
+  border-top: 1px solid var(--border-subtle);
+}

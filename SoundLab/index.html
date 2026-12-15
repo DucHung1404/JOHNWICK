@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SoundLab là phòng thu beat miễn phí trên trình duyệt với drum machine, piano, bass, guitar và synthesizer.">
+  <title>SoundLab | Beat Studio trong trình duyệt</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="studio">
+  <a class="skip-link" href="#main-content">Đi đến phòng thu</a>
+
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html" aria-label="SoundLab - Trang chủ">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>SOUND<em>LAB</em><small>WEB BEAT STUDIO</small></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Điều hướng chính">
+        <a class="active" href="#studio">Studio</a>
+        <a href="#sequencer">Sequencer</a>
+        <a href="#drum-pads">Drum pads</a>
+        <a href="#keyboard">Nhạc cụ</a>
+        <a href="lienhe.html">Hướng dẫn</a>
+      </nav>
+      <div class="header-status"><span class="audio-status-dot"></span><b id="audio-status">AUDIO OFF</b></div>
+      <button class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+    <nav class="mobile-nav" aria-label="Điều hướng di động" inert><a href="#studio">Studio</a><a href="#sequencer">Sequencer</a><a href="#drum-pads">Drum pads</a><a href="#keyboard">Nhạc cụ</a><a href="lienhe.html">Hướng dẫn</a></nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero shell" id="studio">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>NO INSTALL</span> / WEB AUDIO ENGINE</p>
+        <h1>Chạm phím.<br><em>Tạo nhịp.</em><br>Chơi theo cách bạn.</h1>
+        <p class="hero-intro">Drum machine, piano, bass, guitar và synth trong một phòng thu gọn nhẹ. Không cần cài đặt, không cần biết nhạc lý để bắt đầu.</p>
+        <div class="hero-actions">
+          <button class="primary-button" id="start-audio" type="button">Bật âm thanh <span>▶</span></button>
+          <a href="#sequencer">Mở sequencer <span>↓</span></a>
+        </div>
+        <ul class="hero-features"><li>16 bước</li><li>5 nhạc cụ</li><li>Thu trực tiếp</li><li>Lưu cục bộ</li></ul>
+      </div>
+
+      <div class="monitor-panel">
+        <div class="monitor-head"><span>MASTER OUTPUT / 01</span><div><i></i> LIVE</div></div>
+        <canvas id="visualizer" width="800" height="420">Biểu đồ âm thanh trực tiếp</canvas>
+        <div class="monitor-overlay"><span id="now-playing">READY</span><strong id="monitor-bpm">110 BPM</strong></div>
+        <div class="monitor-foot"><span>44.1 KHZ</span><span>WEB AUDIO</span><span>STEREO OUT</span></div>
+      </div>
+    </section>
+
+    <section class="transport" aria-label="Điều khiển phát nhạc">
+      <div class="shell transport-inner">
+        <div class="transport-buttons">
+          <button class="play-button" id="play-pattern" type="button" aria-label="Phát pattern"><span>▶</span></button>
+          <button id="stop-pattern" type="button" aria-label="Dừng"><span>■</span></button>
+          <button class="record-button" id="record-mix" type="button"><i></i><span>REC</span></button>
+        </div>
+        <div class="step-display"><span>STEP</span><strong id="current-step">--</strong><small>/ 16</small></div>
+        <label class="transport-control"><span>BPM <b id="bpm-value">110</b></span><input id="bpm-control" type="range" min="60" max="180" value="110"></label>
+        <label class="transport-control"><span>SWING <b id="swing-value">0%</b></span><input id="swing-control" type="range" min="0" max="60" value="0"></label>
+        <label class="transport-control master-control"><span>MASTER <b id="volume-value">80%</b></span><input id="volume-control" type="range" min="0" max="100" value="80"></label>
+        <div class="record-time"><span>RECORDING</span><strong id="record-time">00:00</strong></div>
+      </div>
+    </section>
+
+    <section class="studio-section sequencer-section shell" id="sequencer">
+      <div class="section-heading">
+        <div><span class="section-index">01</span><p class="eyebrow">STEP SEQUENCER</p><h2>Xếp nhịp.<br><em>Nghe ngay.</em></h2></div>
+        <p>Chọn ô trong lưới để bật âm thanh ở bước tương ứng. Mỗi hàng là một nhạc cụ, mỗi nhóm bốn ô là một phách.</p>
+      </div>
+
+      <div class="machine-panel">
+        <div class="machine-toolbar">
+          <div class="preset-control"><label for="preset-select">PATTERN</label><select id="preset-select"><option value="starter">Starter Groove</option><option value="house">House Pulse</option><option value="hiphop">Hip-hop Pocket</option><option value="funk">Funk Break</option><option value="blank">Blank</option></select></div>
+          <div class="pattern-name"><span>PROJECT</span><input id="pattern-name" type="text" value="My first beat" aria-label="Tên project"></div>
+          <div class="machine-actions"><button id="random-pattern" type="button">Randomize</button><button id="clear-pattern" type="button">Clear</button><button class="save-button" id="save-pattern" type="button">Save</button></div>
+        </div>
+        <div class="sequencer-scroll">
+          <div class="beat-numbers" id="beat-numbers"></div>
+          <div class="sequencer-grid" id="sequencer-grid"></div>
+        </div>
+        <div class="machine-footer"><p><span></span> Pattern được lưu trên trình duyệt của bạn.</p><div><kbd>SPACE</kbd> Play / Stop <kbd>SHIFT + R</kbd> Record</div></div>
+      </div>
+    </section>
+
+    <section class="studio-section performance-section" id="drum-pads">
+      <div class="shell">
+        <div class="section-heading light-heading">
+          <div><span class="section-index">02</span><p class="eyebrow">LIVE PERFORMANCE</p><h2>Đánh trống.<br><em>Bằng bàn phím.</em></h2></div>
+          <p>Nhấp pad hoặc dùng các phím Q–R và A–F. Âm thanh được tổng hợp trực tiếp, phản hồi gần như tức thì.</p>
+        </div>
+        <div class="performance-layout">
+          <div class="pad-grid">
+            <button class="drum-pad kick" type="button" data-drum="kick" data-key="Q"><span>Q</span><strong>KICK</strong><small>SUB / PUNCH</small></button>
+            <button class="drum-pad snare" type="button" data-drum="snare" data-key="W"><span>W</span><strong>SNARE</strong><small>BODY / SNAP</small></button>
+            <button class="drum-pad hat" type="button" data-drum="hat" data-key="E"><span>E</span><strong>HI-HAT</strong><small>CLOSED / TIGHT</small></button>
+            <button class="drum-pad openhat" type="button" data-drum="openhat" data-key="R"><span>R</span><strong>OPEN HAT</strong><small>WIDE / AIR</small></button>
+            <button class="drum-pad clap" type="button" data-drum="clap" data-key="A"><span>A</span><strong>CLAP</strong><small>WIDE / BRIGHT</small></button>
+            <button class="drum-pad tom" type="button" data-drum="tom" data-key="S"><span>S</span><strong>TOM</strong><small>LOW / ROUND</small></button>
+            <button class="drum-pad rim" type="button" data-drum="rim" data-key="D"><span>D</span><strong>RIM</strong><small>DRY / CLICK</small></button>
+            <button class="drum-pad crash" type="button" data-drum="crash" data-key="F"><span>F</span><strong>CRASH</strong><small>LONG / METAL</small></button>
+          </div>
+          <aside class="pad-controls" aria-label="Điều chỉnh bộ trống">
+            <div class="control-head"><span>DRUM BUS / 02—A</span><i class="level-light"></i></div>
+            <label><span>DRUM VOLUME <b id="drum-volume-value">85%</b></span><input id="drum-volume" type="range" min="0" max="100" value="85"></label>
+            <label><span>TONE <b id="drum-tone-value">60%</b></span><input id="drum-tone" type="range" min="0" max="100" value="60"></label>
+            <label><span>ROOM <b id="drum-room-value">20%</b></span><input id="drum-room" type="range" min="0" max="100" value="20"></label>
+            <div class="velocity-meter"><span>VELOCITY</span><div><i id="velocity-level"></i></div></div>
+            <p>Mẹo: nhấn liên tục hai pad để tạo fill. Bàn phím máy tính cho cảm giác chơi nhanh hơn chuột.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="studio-section keyboard-section shell" id="keyboard">
+      <div class="section-heading">
+        <div><span class="section-index">03</span><p class="eyebrow">MELODIC INSTRUMENTS</p><h2>Chọn tiếng.<br><em>Chơi giai điệu.</em></h2></div>
+        <p>Piano điện, bass, guitar dây gảy và synthesizer. Dùng hàng phím Z–M cho nốt trắng, 2/3/5/6/7 cho nốt đen.</p>
+      </div>
+
+      <div class="instrument-rack">
+        <div class="instrument-tabs" role="tablist" aria-label="Chọn nhạc cụ">
+          <button class="active" type="button" role="tab" aria-selected="true" data-instrument="piano"><span>01</span>Piano</button>
+          <button type="button" role="tab" aria-selected="false" data-instrument="bass"><span>02</span>Bass</button>
+          <button type="button" role="tab" aria-selected="false" data-instrument="guitar"><span>03</span>Guitar</button>
+          <button type="button" role="tab" aria-selected="false" data-instrument="synth"><span>04</span>Synth</button>
+        </div>
+        <div class="instrument-display">
+          <div><span>ACTIVE INSTRUMENT</span><strong id="instrument-name">ELECTRIC PIANO</strong><small id="instrument-description">Warm keys / soft attack</small></div>
+          <div class="octave-control"><button id="octave-down" type="button" aria-label="Giảm octave">−</button><span>OCTAVE <b id="octave-value">4</b></span><button id="octave-up" type="button" aria-label="Tăng octave">+</button></div>
+          <label class="sustain-toggle"><input id="sustain-control" type="checkbox"><span>SUSTAIN</span></label>
+        </div>
+        <div class="piano-scroll"><div class="piano" id="piano"></div></div>
+        <div class="rack-controls">
+          <label><span>INSTRUMENT VOL <b id="instrument-volume-value">75%</b></span><input id="instrument-volume" type="range" min="0" max="100" value="75"></label>
+          <label><span>BRIGHTNESS <b id="brightness-value">55%</b></span><input id="brightness-control" type="range" min="0" max="100" value="55"></label>
+          <label><span>RELEASE <b id="release-value">35%</b></span><input id="release-control" type="range" min="0" max="100" value="35"></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="export-section">
+      <div class="shell export-inner">
+        <div><p class="eyebrow">YOUR SESSION / 04</p><h2>Lưu pattern.<br><em>Thu bản mix.</em></h2></div>
+        <div class="export-actions">
+          <button id="export-pattern" type="button"><span>JSON</span><span class="export-copy"><strong>Xuất project</strong><small>Lưu pattern để chỉnh tiếp</small></span><b>↓</b></button>
+          <button id="record-export" type="button"><span>REC</span><span class="export-copy"><strong>Thu âm bản mix</strong><small>Xuất âm thanh WebM</small></span><b>●</b></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-main"><a class="brand footer-brand" href="index.html"><span class="brand-icon"><i></i><i></i><i></i><i></i></span><span>SOUND<em>LAB</em><small>WEB BEAT STUDIO</small></span></a><p>Âm thanh được tạo trực tiếp bằng Web Audio API.<br>Không tải sample, không gửi dữ liệu lên máy chủ.</p><div><a href="#sequencer">Sequencer</a><a href="#drum-pads">Drum pads</a><a href="#keyboard">Nhạc cụ</a><a href="lienhe.html">Hướng dẫn</a></div></div>
+    <div class="shell footer-bottom"><span>© 2026 SOUNDLAB</span><span>HEADPHONES RECOMMENDED</span><a href="#top">BACK TO TOP ↑</a></div>
+  </footer>
+
+  <div class="audio-gate" id="audio-gate">
+    <div><span class="gate-icon">▶</span><p>WEB AUDIO ENGINE</p><h2>Chạm để bật<br>phòng thu.</h2><p>Trình duyệt cần một thao tác của bạn trước khi phát âm thanh.</p><button id="unlock-audio" type="button">Bật SoundLab</button><small>Nên sử dụng tai nghe ở âm lượng vừa phải.</small></div>
+  </div>
+  <div class="toast" role="status" aria-live="polite"><span>✓</span><p>Đã lưu project</p></div>
+</body>
+</html>

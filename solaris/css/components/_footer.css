@@ -1,0 +1,81 @@
+#site-footer {
+  border-top: 1px solid var(--border-subtle);
+  background: var(--space-void);
+}
+
+.footer__inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--sp-7);
+  padding: var(--sp-8) var(--sp-5);
+}
+
+.footer__brand {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--text-primary);
+  margin-bottom: var(--sp-2);
+}
+
+.footer__tagline {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+.footer__heading {
+  font-size: var(--fs-xs);
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: var(--sp-4);
+  font-family: var(--font-mono);
+}
+
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.footer__links a {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  transition: color var(--transition-base);
+}
+.footer__links a:hover { color: var(--solar-gold); }
+
+.footer__bottom {
+  border-top: 1px solid var(--border-subtle);
+  padding: var(--sp-5);
+  text-align: center;
+}
+
+.footer__copyright {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* HIỆU ỨNG CHO TÊN TÁC GIẢ */
+.highlight-name {
+  color: var(--solar-gold);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 10px rgba(240, 180, 41, 0.4);
+  transition: all 0.3s ease;
+}
+
+.highlight-name:hover {
+  color: #fff;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+}
+
+@media (max-width: 768px) {
+  .footer__inner {
+    grid-template-columns: 1fr;
+    gap: var(--sp-6);
+    padding: var(--sp-7) var(--sp-5);
+  }
+}

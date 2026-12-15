@@ -1,0 +1,202 @@
+/* Background Động chung cho các trang */
+.cosmic-bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.planet-hero {
+  position: relative;
+  padding: var(--sp-9) 0 var(--sp-8);
+  overflow: hidden;
+  background: transparent;
+}
+
+/* Tăng không gian cho ảnh hành tinh */
+.planet-hero__inner { 
+  display: grid; 
+  grid-template-columns: 1fr 1fr; /* Chia đều 2 bên 50-50 thay vì 1-1.2 */
+  gap: var(--sp-8); 
+  align-items: center; 
+}
+
+.planet-hero__visual { 
+  position: relative; 
+  aspect-ratio: 1; 
+  max-width: 500px; /* TĂNG TỪ 380px LÊN 500px */
+  margin: 0 auto; 
+  width: 100%; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+}
+
+.planet-hero__sphere {
+  position: relative;
+  width: 100%; /* TĂNG TỪ 80% LÊN 100% */
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.planet-hero__img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  /* Phóng to ảnh thêm một chút để lấp đầy khoảng trống */
+  transform: scale(1.15); 
+  transition: transform 0.5s ease;
+}
+
+.planet-hero__content { max-width: 60ch; }
+.planet-hero__eyebrow { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--planet-color); text-transform: uppercase; letter-spacing: 0.25em; margin-bottom: var(--sp-4); }
+.planet-hero__title { font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); line-height: 1.05; margin-bottom: var(--sp-2); }
+.planet-hero__vi { font-size: var(--fs-lg); color: var(--text-muted); margin-bottom: var(--sp-4); }
+.planet-hero__tagline { font-family: var(--font-display); font-style: italic; font-size: var(--fs-xl); color: var(--planet-color); margin-bottom: var(--sp-5); }
+.planet-hero__intro { font-size: var(--fs-lg); color: var(--text-secondary); line-height: 1.65; }
+
+@media (max-width: 900px) {
+  .planet-hero__inner { grid-template-columns: 1fr; }
+  .planet-hero__visual { max-width: 350px; } /* Tăng kích thước trên mobile */
+  .planet-hero__intro { font-size: var(--fs-base); }
+  .planet-hero__img { transform: scale(1.05); } /* Giảm scale trên mobile để không bị tràn */
+}
+
+.planet-columns { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); }
+@media (max-width: 768px) { .planet-columns { grid-template-columns: 1fr; } }
+
+.planet-column { padding: var(--sp-6); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: rgba(19, 26, 46, 0.4); }
+.planet-column h3 { font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 600; color: var(--planet-color); margin-bottom: var(--sp-3); }
+.planet-column p { color: var(--text-secondary); line-height: 1.7; font-size: var(--fs-sm); }
+
+.highlights-list { display: flex; flex-direction: column; gap: var(--sp-3); max-width: 75ch; }
+.highlight-item { display: flex; gap: var(--sp-4); padding: var(--sp-4) var(--sp-5); border: 1px solid var(--border-subtle); border-left: 3px solid var(--planet-color); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: rgba(19, 26, 46, 0.35); color: var(--text-primary); line-height: 1.6; font-size: var(--fs-sm); transition: border-color var(--transition-base); }
+.highlight-item::before { content: ''; width: 6px; height: 6px; margin-top: 8px; border-radius: 50%; background: var(--planet-color); flex-shrink: 0; }
+
+.mission-tags { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.mission-tag { font-family: var(--font-mono); font-size: var(--fs-xs); padding: 6px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-full); color: var(--text-secondary); letter-spacing: 0.05em; text-transform: uppercase; }
+
+/* CSS riêng cho ảnh Sứ mệnh */
+.mission-hero__img-wrapper {
+  width: 100%; height: 100%;
+  display: flex; justify-content: center; align-items: center;
+  z-index: 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+.mission-hero__img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ... Các phần trên giữ nguyên ... */
+
+.planet-3d-container {
+  width: 100%;
+  height: 100%;
+  outline: none;
+  background: transparent !important; 
+  cursor: grab;
+  /* KHÔNG CÓ FILTER DROP-SHADOW Ở ĐÂY */
+}
+.planet-3d-container:active {
+  cursor: grabbing;
+}
+.hero-nav-next {
+  position: absolute;
+  top: calc(var(--nav-height) + var(--sp-4));
+  right: var(--sp-5);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: rgba(5, 8, 16, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.hero-nav-next:hover {
+  background: rgba(19, 26, 46, 0.9);
+  border-color: var(--solar-gold);
+  color: var(--solar-gold);
+  transform: translateX(4px); /* Nhích nhẹ sang phải tạo cảm giác bấm */
+}
+
+.hero-nav-next svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 900px) {
+  .hero-nav-next {
+    top: auto;
+    bottom: var(--sp-4);
+    right: var(--sp-4);
+    padding: 12px;
+    border-radius: 50%;
+  }
+  .hero-nav-next span {
+    display: none; /* Ẩn chữ trên mobile */
+  }
+}
+
+/* ============================================================
+ * DETAIL NAVIGATION (Nút chuyển trang dưới cùng - Giữ nguyên)
+ * ============================================================ */
+/* ... (Phần CSS detail-navigation cũ giữ nguyên) ... */
+.detail-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: var(--container-max);
+  margin: var(--sp-8) auto;
+  padding: var(--sp-6) var(--sp-5) 0 var(--sp-5);
+  border-top: 1px solid var(--border-subtle);
+}
+.detail-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  text-decoration: none;
+  color: var(--text-secondary);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-md);
+  transition: all 0.3s ease;
+  background: rgba(19, 26, 46, 0.4);
+  border: 1px solid var(--border-subtle);
+}
+.detail-nav-btn:hover {
+  color: var(--text-primary);
+  background: rgba(19, 26, 46, 0.8);
+  border-color: var(--solar-gold);
+  transform: translateY(-2px);
+}
+.detail-nav-btn.next { text-align: right; margin-left: auto; }
+.detail-nav-btn.disabled { opacity: 0; pointer-events: none; }
+.nav-arrow { font-family: var(--font-mono); font-size: var(--fs-xl); color: var(--solar-gold); line-height: 1; }
+.nav-text { display: flex; flex-direction: column; gap: 2px; }
+.nav-label { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-muted); }
+.nav-name { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-lg); color: var(--text-primary); }
+@media (max-width: 640px) {
+  .detail-navigation { flex-direction: column; gap: var(--sp-4); }
+  .detail-nav-btn { width: 100%; justify-content: space-between; }
+  .detail-nav-btn.next { flex-direction: row-reverse; text-align: left; }
+}

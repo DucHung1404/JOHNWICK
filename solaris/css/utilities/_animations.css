@@ -1,0 +1,62 @@
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--space-void); }
+::-webkit-scrollbar-thumb { background: var(--space-elevated); border-radius: var(--radius-full); border: 2px solid var(--space-void); }
+::-webkit-scrollbar-thumb:hover { background: var(--solar-gold); }
+
+/* Hero Floating */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.animate-float { animation: float 6s ease-in-out infinite; }
+
+/* Button Shine */
+.btn--primary { position: relative; overflow: hidden; }
+.btn--primary::after {
+  content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+  transform: skewX(-20deg); transition: none;
+}
+.btn--primary:hover::after { left: 200%; transition: left 0.6s ease-in-out; }
+
+/* Text Glow */
+.text-glow { text-shadow: 0 0 20px rgba(240, 180, 41, 0.4); }
+
+/* 3D Tilt */
+.tilt-target { transform-style: preserve-3d; will-change: transform; }
+
+/* ============================================================
+ * VIEW TRANSITIONS API (POWERPOINT MORPH EFFECT)
+ * ============================================================ */
+
+/* Hiệu ứng chuyển trang cơ bản (Fade + Scale) */
+::view-transition-old(root) {
+  animation: fade-out 0.3s ease-in-out forwards;
+}
+::view-transition-new(root) {
+  animation: fade-in 0.3s ease-in-out forwards;
+}
+
+@keyframes fade-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.98); }
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: scale(1.02); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Loại bỏ hiệu ứng với những thứ không cần thiết (như background canvas) */
+.cosmic-bg-canvas, .starfield {
+  view-transition-name: none;
+}
+
+/* Hiệu ứng Morph cho Hình ảnh Hành tinh/Mặt trăng */
+/* Khi ảnh ở trang cũ và trang mới có cùng tên, nó sẽ tự động biến hình */
+::view-transition-old(planet-morph) {
+  animation: none; /* Tắt hiệu ứng mờ mặc định */
+}
+::view-transition-new(planet-morph) {
+  animation: none;
+}

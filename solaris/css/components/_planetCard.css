@@ -1,0 +1,73 @@
+.planet-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-6);
+  background: #000000; /* Nền đen tuyền */
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: transform var(--transition-base), border-color var(--transition-base);
+  text-align: left;
+}
+
+.planet-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--planet-color);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--planet-color) 15%, transparent);
+}
+
+.planet-card__header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--sp-4); }
+.planet-card__order { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-muted); letter-spacing: 0.15em; }
+.planet-card__type { font-family: var(--font-mono); font-size: 10px; color: var(--planet-color); text-transform: uppercase; letter-spacing: 0.15em; padding: 4px 8px; border: 1px solid var(--planet-color); border-radius: var(--radius-full); opacity: 0.85; }
+
+.planet-card__sphere-wrapper { 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  margin: var(--sp-3) 0 var(--sp-5); 
+  height: 160px; 
+}
+
+.planet-card__sphere {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-base);
+}
+
+/* Quầng sáng giả cho thẻ lớn */
+.planet-card__sphere::before {
+  content: '';
+  position: absolute;
+  inset: 15%;
+  border-radius: 50%;
+  background: var(--planet-color);
+  filter: blur(25px);
+  opacity: 0.35;
+  z-index: 0;
+}
+
+.planet-card__img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  transition: transform var(--transition-base);
+}
+
+.planet-card:hover .planet-card__sphere {
+  transform: scale(1.08);
+}
+
+.planet-card__body { display: flex; flex-direction: column; gap: var(--sp-2); }
+.planet-card__name { font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 700; color: var(--text-primary); line-height: 1.1; }
+.planet-card__vi { font-size: var(--fs-sm); color: var(--text-secondary); }
+.planet-card__tagline { font-style: italic; font-size: var(--fs-sm); color: var(--text-muted); margin-top: var(--sp-2); }
+
+.planet-card__stats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); margin-top: var(--sp-4); padding-top: var(--sp-4); border-top: 1px solid rgba(255,255,255,0.1); }
+.planet-card__stat-label { display: block; font-size: 10px; font-family: var(--font-mono); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+.planet-card__stat-value { font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--text-primary); }

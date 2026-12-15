@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Protocol 17 là escape room tương tác trên trình duyệt với vật phẩm, mật mã, lưu tiến trình và nhiều kết thúc.">
+  <title>Protocol 17 | Escape Room Web</title>
+  <link rel="preload" href="assets/archive-room.jpg" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="game">
+  <a class="skip-link" href="#game-room">Đi đến căn phòng</a>
+
+  <header class="game-header">
+    <a class="case-brand" href="index.html" aria-label="Protocol 17 - Chơi lại"><span class="case-mark">17</span><span>PROTOCOL XVII<small>THE LAST SIGNAL</small></span></a>
+    <div class="mission-status"><span>CASE</span><strong>ARCHIVE // 1973-B</strong></div>
+    <div class="timer-block"><span>TIME REMAINING</span><strong id="game-timer">45:00</strong></div>
+    <div class="header-actions"><button id="journal-toggle" type="button"><span>J</span> Hồ sơ <b id="clue-count">0</b></button><button id="hint-button" type="button"><span>?</span> Gợi ý</button><button id="pause-button" type="button" aria-label="Tạm dừng">Ⅱ</button><a href="lienhe.html">Hướng dẫn</a></div>
+  </header>
+
+  <main class="game-shell" id="main-content">
+    <section class="objective-bar" aria-label="Mục tiêu hiện tại"><span>OBJECTIVE</span><p id="current-objective">Khám phá căn phòng và tìm lối thoát.</p><div class="progress-dots" id="progress-dots"><i></i><i></i><i></i><i></i><i></i></div></section>
+
+    <section class="game-stage" id="game-room" aria-label="Phòng lưu trữ bị khóa">
+      <img class="room-image" src="assets/archive-room.jpg" alt="Phòng lưu trữ cũ với bàn, kệ sách, đồng hồ, tranh và cửa thép">
+      <div class="room-vignette" aria-hidden="true"></div>
+      <div class="scan-lines" aria-hidden="true"></div>
+
+      <button class="hotspot hotspot-shelf" type="button" data-object="shelf" aria-label="Kiểm tra kệ sách"><span>KỆ SÁCH</span><i></i></button>
+      <button class="hotspot hotspot-clock" type="button" data-object="clock" aria-label="Kiểm tra đồng hồ"><span>ĐỒNG HỒ</span><i></i></button>
+      <button class="hotspot hotspot-painting" type="button" data-object="painting" aria-label="Kiểm tra bức tranh"><span>BỨC TRANH</span><i></i></button>
+      <button class="hotspot hotspot-note" type="button" data-object="note" aria-label="Đọc mảnh giấy trên bàn"><span>MẢNH GIẤY</span><i></i></button>
+      <button class="hotspot hotspot-phone" type="button" data-object="phone" aria-label="Kiểm tra điện thoại"><span>ĐIỆN THOẠI</span><i></i></button>
+      <button class="hotspot hotspot-drawer" type="button" data-object="drawer" aria-label="Kiểm tra ngăn kéo"><span>NGĂN KÉO</span><i></i></button>
+      <button class="hotspot hotspot-terminal" type="button" data-object="terminal" aria-label="Kiểm tra terminal"><span>TERMINAL</span><i></i></button>
+      <button class="hotspot hotspot-cabinet" type="button" data-object="cabinet" aria-label="Kiểm tra tủ hồ sơ"><span>TỦ HỒ SƠ</span><i></i></button>
+      <button class="hotspot hotspot-panel" type="button" data-object="panel" aria-label="Kiểm tra hộp cầu chì"><span>HỘP ĐIỆN</span><i></i></button>
+      <button class="hotspot hotspot-door" type="button" data-object="door" aria-label="Kiểm tra cửa thoát"><span>CỬA THOÁT</span><i></i></button>
+
+      <div class="room-caption"><span id="room-status">ARCHIVE ROOM // EAST WING</span><p id="interaction-caption">Di chuột quanh phòng để tìm điểm có thể tương tác.</p></div>
+      <button class="focus-mode" id="focus-mode" type="button"><span></span> FOCUS MODE</button>
+    </section>
+
+    <section class="inventory-panel" aria-label="Kho vật phẩm">
+      <div class="inventory-label"><span>INVENTORY</span><strong id="inventory-count">0 / 6</strong></div>
+      <div class="inventory-slots" id="inventory-slots">
+        <button type="button" data-slot="0" aria-label="Ô vật phẩm trống"><span>1</span></button><button type="button" data-slot="1" aria-label="Ô vật phẩm trống"><span>2</span></button><button type="button" data-slot="2" aria-label="Ô vật phẩm trống"><span>3</span></button><button type="button" data-slot="3" aria-label="Ô vật phẩm trống"><span>4</span></button><button type="button" data-slot="4" aria-label="Ô vật phẩm trống"><span>5</span></button><button type="button" data-slot="5" aria-label="Ô vật phẩm trống"><span>6</span></button>
+      </div>
+      <div class="selected-item"><span>ĐANG CHỌN</span><strong id="selected-item-name">Không có</strong><button id="deselect-item" type="button" hidden>Bỏ chọn</button></div>
+    </section>
+  </main>
+
+  <aside class="journal" id="journal" aria-hidden="true" inert>
+    <div class="journal-head"><div><span>CASE FILE</span><h2>Nhật ký điều tra</h2></div><button id="journal-close" type="button" aria-label="Đóng hồ sơ">×</button></div>
+    <div class="journal-progress"><span>PROGRESS</span><div><i id="journal-progress-bar"></i></div><strong id="journal-progress-value">0%</strong></div>
+    <div class="clue-list" id="clue-list"></div>
+    <div class="journal-foot"><span>GHI NHỚ</span><p>Mọi con số, vị trí và câu chữ đều có thể là một phần của mật mã.</p></div>
+  </aside>
+  <div class="page-overlay" id="page-overlay" hidden></div>
+
+  <dialog class="object-dialog" id="object-dialog">
+    <button class="dialog-close" type="button" aria-label="Đóng">×</button>
+    <div class="object-code"><span id="object-category">EVIDENCE</span><b id="object-code">OBJ-00</b></div>
+    <div class="object-view" id="object-view"></div>
+    <div class="object-content"><h2 id="object-title">Vật thể</h2><p id="object-description"></p><div class="object-actions" id="object-actions"></div></div>
+  </dialog>
+
+  <dialog class="puzzle-dialog" id="puzzle-dialog">
+    <button class="dialog-close" type="button" aria-label="Đóng">×</button>
+    <div class="puzzle-head"><span id="puzzle-label">SECURITY SYSTEM</span><b id="puzzle-attempts">ATTEMPT 01</b></div>
+    <h2 id="puzzle-title">Nhập mã truy cập</h2><p id="puzzle-description"></p>
+    <div class="keypad-display" id="keypad-display"><span>_</span><span>_</span><span>_</span><span>_</span></div>
+    <div class="keypad" id="keypad"><button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button><button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button><button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button><button class="key-clear" type="button" data-key="clear">CLR</button><button type="button" data-key="0">0</button><button class="key-enter" type="button" data-key="enter">ENT</button></div>
+    <p class="puzzle-feedback" id="puzzle-feedback">SYSTEM READY</p>
+  </dialog>
+
+  <dialog class="ending-dialog" id="ending-dialog"><div class="ending-visual" id="ending-visual"><span>PROTOCOL XVII</span><strong id="ending-symbol">17</strong></div><div class="ending-content"><span id="ending-label">ENDING 01 / 03</span><h2 id="ending-title">The Escape</h2><p id="ending-description"></p><div class="ending-stats"><div><span>THỜI GIAN</span><strong id="ending-time">00:00</strong></div><div><span>GỢI Ý</span><strong id="ending-hints">0</strong></div><div><span>ĐIỂM</span><strong id="ending-score">0000</strong></div></div><div class="ending-actions" id="ending-actions"></div></div></dialog>
+
+  <div class="start-screen" id="start-screen">
+    <div class="start-noise" aria-hidden="true"></div>
+    <div class="start-card"><div class="start-code"><span>CLASSIFIED CASE</span><b>17 / 1973-B</b></div><p class="eyebrow">INTERACTIVE ESCAPE ROOM</p><h1>PROTOCOL<br><em>XVII</em></h1><p>Bạn tỉnh dậy trong kho lưu trữ của một viện nghiên cứu đã bị xóa khỏi lịch sử. Cửa thép tự động khóa. Một tín hiệu lặp lại trong điện thoại: <q>Đừng để hồ sơ biến mất.</q></p><div class="difficulty-select"><button class="active" type="button" data-difficulty="standard"><span>STANDARD</span><strong>45:00</strong><small>Gợi ý trừ 2 phút</small></button><button type="button" data-difficulty="casual"><span>CASUAL</span><strong>60:00</strong><small>Gợi ý không phạt</small></button><button type="button" data-difficulty="expert"><span>EXPERT</span><strong>30:00</strong><small>Gợi ý trừ 3 phút</small></button></div><button class="start-button" id="start-game" type="button">Bắt đầu điều tra <span>→</span></button><button class="continue-button" id="continue-game" type="button" hidden>Tiếp tục tiến trình đã lưu</button><div class="start-foot"><span>HEADPHONES RECOMMENDED</span><span>AUTO-SAVE ENABLED</span></div></div>
+  </div>
+
+  <div class="pause-screen" id="pause-screen" hidden><div><span>CASE 17</span><h2>Đã tạm dừng</h2><p>Đồng hồ đã dừng. Tiến trình được lưu tự động.</p><button id="resume-game" type="button">Tiếp tục</button><a href="lienhe.html">Xem hướng dẫn</a></div></div>
+  <div class="toast" role="status" aria-live="polite"><span>+</span><p>Đã thêm vào kho đồ</p></div>
+</body>
+</html>

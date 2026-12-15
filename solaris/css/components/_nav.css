@@ -1,0 +1,308 @@
+#site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1000; /* Tăng z-index để đè lên mọi thứ */
+  background: rgba(5, 8, 16, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* THANH NAVBAR TRẢI DÀI 100% MÀN HÌNH */
+.nav {
+  width: 100%;
+  padding: 0 var(--sp-6); 
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  z-index: 1001;
+  transition: transform var(--transition-base);
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.nav__brand:hover { transform: scale(1.05); }
+
+.nav__logo {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+  mix-blend-mode: screen; 
+  border-radius: 50%;
+}
+
+.nav__brand span {
+  background: linear-gradient(90deg, var(--text-primary) 0%, var(--solar-gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+/* MENU DỒN SÁT NHAU BÊN TRÁI */
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 28px; 
+  flex-wrap: nowrap;
+}
+
+/* ÉP CHỮ ĐỒNG ĐỀU 100% */
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 12px; 
+  font-weight: 500; 
+  line-height: 1; 
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition-base), border-color var(--transition-base);
+  white-space: nowrap;
+  text-decoration: none;
+  -webkit-font-smoothing: antialiased; 
+}
+
+.nav__link:hover { color: var(--text-primary); }
+.nav__link.is-active {
+  color: var(--solar-gold);
+  border-bottom-color: var(--solar-gold);
+}
+
+/* ============================================================
+ * DROPDOWN MENU STYLES
+ * ============================================================ */
+.nav__link-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--nav-height);
+}
+
+.nav__link-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.nav__chevron {
+  width: 12px;
+  height: 12px;
+  margin-top: 1px;
+  transition: transform 0.2s ease;
+  opacity: 0.5;
+}
+
+.nav__link-wrapper:hover .nav__chevron,
+.nav__link-wrapper:focus-within .nav__chevron {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+.nav__dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0; 
+  transform: translateY(10px);
+  background: rgba(10, 15, 30, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--sp-2);
+  min-width: 220px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s var(--ease-out-expo);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 105;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.nav__link-wrapper:hover .nav__dropdown-menu,
+.nav__link-wrapper:focus-within .nav__dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav__dropdown-item {
+  display: block;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4; 
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition: all 0.2s ease;
+  text-align: left;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.nav__dropdown-item:hover,
+.nav__dropdown-item.is-active {
+  background: rgba(240, 180, 41, 0.1);
+  color: var(--solar-gold);
+  padding-left: 18px;
+}
+
+/* ============================================================
+ * ACTIONS: BỊ ĐẨY SANG MÉP PHẢI
+ * ============================================================ */
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-shrink: 0;
+}
+
+.nav__lang {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  transition: all var(--transition-base);
+  z-index: 1001;
+  white-space: nowrap;
+}
+.nav__lang:hover { color: var(--solar-gold); border-color: var(--solar-gold); }
+
+.nav__toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  z-index: 1001;
+}
+
+.nav__toggle-bar {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--text-primary);
+  border-radius: 1px;
+  transition: transform 240ms var(--ease-out-expo), opacity 200ms ease;
+}
+
+.nav--open .nav__toggle-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav--open .nav__toggle-bar:nth-child(2) { opacity: 0; }
+.nav--open .nav__toggle-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+main#app {
+  padding-top: var(--nav-height);
+  min-height: calc(100vh - var(--nav-height));
+}
+
+/* ============================================================
+ * MOBILE RESPONSIVE (ĐÃ SỬA LỖI KẸT MENU)
+ * ============================================================ */
+@media (max-width: 1250px) {
+  .nav__links { display: none; }
+  .nav__toggle { display: flex; }
+  
+  .nav__links {
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* Sử dụng 100dvh để khắc phục lỗi thanh địa chỉ trên mobile */
+    height: calc(100dvh - var(--nav-height)); 
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: var(--sp-4);
+    padding: var(--sp-7) var(--sp-5);
+    background: var(--space-void);
+    transform: translateX(100%);
+    transition: transform 320ms var(--ease-out-expo);
+    border-top: 1px solid var(--border-subtle);
+    z-index: 1000;
+    display: flex;
+    
+    /* Ép buộc cuộn mượt mà trên điện thoại */
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch; 
+    overscroll-behavior: contain; /* Chặn cuộn lan sang trang chính */
+  }
+  
+  .nav--open .nav__links { transform: translateX(0); }
+
+  .nav__link-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    height: auto;
+    gap: 2px;
+  }
+
+  .nav__dropdown-menu {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    border: none;
+    padding-left: var(--sp-5);
+    background: transparent;
+    backdrop-filter: none;
+    width: 100%;
+    display: flex;
+    max-height: none;
+  }
+
+  .nav__dropdown-item {
+    padding: 8px 0;
+    font-size: var(--fs-base);
+    color: var(--text-muted);
+    text-transform: none;
+  }
+
+  .nav__dropdown-item:hover {
+    background: transparent;
+    color: var(--solar-gold);
+    padding-left: 0;
+  }
+
+  .nav__chevron { display: none; }
+
+  .nav__link { font-size: var(--fs-base); padding: var(--sp-2) 0; }
+  .nav__logo { height: 32px; }
+}
+
+body.nav-open { overflow: hidden; }

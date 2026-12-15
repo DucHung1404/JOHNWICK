@@ -1,0 +1,172 @@
+/* ============================================================
+ * INTRO SPLASH SCREEN
+ * ============================================================ */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  
+  /* THÊM HÌNH NỀN MILKY WAY + LỚP PHỦ TỐI */
+  background: 
+    linear-gradient(rgba(5, 8, 16, 0.5), rgba(5, 8, 16, 0.85)), 
+    url('../../images/2k_stars_milky_way.jpg') center/cover no-repeat;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: var(--sp-9) var(--sp-5);
+}
+
+.intro-overlay--closing {
+  animation: introFadeOut 0.8s ease-in forwards;
+  pointer-events: none;
+}
+
+.intro-stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0; /* Đảm bảo canvas nằm dưới chữ */
+}
+
+.intro-content {
+  position: relative;
+  z-index: 1; /* Nổi lên trên canvas */
+  text-align: center;
+  max-width: 1100px; 
+  margin: auto;
+  /* Thêm bóng đổ cho vùng chứa chữ để dễ đọc hơn trên nền ảnh */
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+}
+
+.intro-line {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.4vw, 1.65rem);
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0 0 var(--sp-4) 0;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: introLineIn 1s var(--ease-out-expo) forwards;
+  text-wrap: balance;
+}
+
+.intro-line--big {
+  font-size: clamp(1.5rem, 3.2vw, 2.4rem);
+  font-weight: 700;
+  margin: var(--sp-7) 0 var(--sp-6) 0;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, var(--text-primary) 0%, var(--solar-gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  white-space: nowrap; 
+}
+
+@media (max-width: 900px) {
+  .intro-line--big {
+    white-space: normal;
+  }
+}
+
+.intro-btn {
+  margin-top: var(--sp-6);
+  padding: 18px 52px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--space-void);
+  background: var(--solar-gold);
+  border: 1px solid var(--solar-gold);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: introLineIn 1s var(--ease-out-expo) 4.4s forwards;
+  transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  text-shadow: none; /* Xóa bóng đổ chữ cho nút */
+}
+
+.intro-btn:hover {
+  background: var(--solar-ember);
+  border-color: var(--solar-ember);
+  box-shadow: 0 0 30px rgba(240, 180, 41, 0.5);
+  transform: translateY(-2px);
+}
+
+.intro-skip {
+  position: absolute;
+  top: var(--sp-6);
+  right: var(--sp-6);
+  z-index: 2;
+  background: rgba(5, 8, 16, 0.6);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+  text-shadow: none;
+}
+
+.intro-skip:hover {
+  color: var(--text-primary);
+  border-color: var(--text-primary);
+}
+
+body.intro-active {
+  overflow: hidden;
+}
+
+@keyframes introFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes introLineIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-line,
+  .intro-btn {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .intro-overlay--closing {
+    animation: introFadeOut 0.2s ease-in forwards;
+  }
+}
+
+@media (max-width: 640px) {
+  .intro-skip {
+    top: var(--sp-4);
+    right: var(--sp-4);
+    padding: 8px 14px;
+    font-size: 10px;
+  }
+  .intro-btn {
+    padding: 16px 32px;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+  }
+}

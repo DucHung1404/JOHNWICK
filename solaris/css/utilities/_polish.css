@@ -1,0 +1,88 @@
+/* ============================================================
+ * Phase 7 — Polish, Responsive Fixes & Accessibility
+ * ============================================================ */
+
+/* 1. Accessibility: Focus Visible (Rất quan trọng cho người dùng phím Tab) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--solar-gold);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* 2. Skip Link (Phím tắt nhảy vào nội dung chính) */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--sp-4);
+  background: var(--solar-gold);
+  color: var(--space-void);
+  padding: var(--sp-3) var(--sp-5);
+  font-weight: 600;
+  z-index: 9999;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+/* 3. Fix Layout tràn trên Mobile */
+body {
+  overflow-x: hidden;
+}
+
+/* 4. Fix Comparison Lab trên Mobile (Cho phép cuộn ngang) */
+@media (max-width: 768px) {
+  .compare-planet-list {
+    overflow-x: auto;
+    padding-bottom: var(--sp-5);
+  }
+  .compare-row {
+    min-width: 500px; /* Đảm bảo không bị bóp méo các quả cầu */
+  }
+}
+
+/* 5. Typography Fixes: Ngăn chặn chữ tràn màn hình */
+.hero__title, 
+.list-hero__title, 
+.planet-hero__title {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* 6. Tăng nhẹ khoảng cách (gap) cho các Grid trên Mobile */
+@media (max-width: 640px) {
+  .stat-grid,
+  .age-results-grid {
+    grid-template-columns: 1fr; /* Trên mobile nhỏ, ép về 1 cột cho dễ đọc */
+  }
+  .age-layout {
+    gap: var(--sp-4);
+  }
+}
+
+/* 7. Print Styles (Phòng trường hợp giáo viên in ra giấy) */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  #site-header, #site-footer, .hero__scroll, .solar-model__controls, .btn {
+    display: none !important;
+  }
+  main#app {
+    padding-top: 0;
+  }
+  .planet-card, .mission-card, .stat-block, .planet-column {
+    border: 1px solid #ccc;
+    background: transparent;
+    color: black;
+    break-inside: avoid;
+  }
+  h1, h2, h3, p, span {
+    color: black !important;
+  }
+}

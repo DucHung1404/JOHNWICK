@@ -1,0 +1,32 @@
+/* Single entry. @import resolves correctly under file://. */
+@import url('base/_reset.css');
+@import url('base/_fonts.css');
+@import url('base/_variables.css');
+@import url('base/_typography.css');
+
+@import url('utilities/_layout.css');
+@import url('utilities/_polish.css');
+@import url('utilities/_animations.css');
+
+@import url('components/_nav.css');
+@import url('components/_footer.css');
+@import url('components/_button.css');
+@import url('components/_starField.css');
+@import url('components/_hero.css');
+@import url('components/_sectionHeading.css');
+@import url('components/_statBlock.css');
+@import url('components/_planetPreview.css');
+@import url('components/_planetCard.css');
+@import url('components/_backButton.css');
+@import url('components/_search.css'); /* THÊM DÒNG NÀY */
+
+@import url('pages/_home.css');
+@import url('pages/_sun.css');
+@import url('pages/_list.css');
+@import url('pages/_planet.css');
+@import url('pages/_lab.css');
+@import url('pages/_labTools.css');
+@import url('pages/_missions.css');
+@import url('pages/_notfound.css');
+@import url('pages/_galaxies.css');
+@import url('components/_intro.css');

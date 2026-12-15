@@ -1,0 +1,13 @@
+.notfound {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.notfound h1 {
+  font-size: var(--fs-5xl);
+  color: var(--solar-gold);
+  margin-bottom: var(--sp-4);
+}
+.notfound p { margin-bottom: var(--sp-6); }

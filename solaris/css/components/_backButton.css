@@ -1,0 +1,61 @@
+/* Nút Quay lại Nổi (Floating Back Button) */
+.global-back-btn {
+  position: fixed;
+  bottom: var(--sp-6);
+  left: var(--sp-6);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: rgba(5, 8, 16, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: all 0.4s var(--ease-out-expo);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.global-back-btn.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.global-back-btn svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s ease;
+}
+
+.global-back-btn:hover {
+  color: var(--solar-gold);
+  border-color: var(--solar-gold);
+  box-shadow: 0 0 20px rgba(240, 180, 41, 0.2);
+}
+
+.global-back-btn:hover svg {
+  transform: translateX(-4px);
+}
+
+@media (max-width: 768px) {
+  .global-back-btn span {
+    display: none; /* Ẩn chữ trên mobile, chỉ hiện icon */
+  }
+  .global-back-btn {
+    padding: 14px;
+    border-radius: 50%;
+    bottom: var(--sp-5);
+    left: var(--sp-5);
+  }
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050608">
+  <meta name="description" content="Luma Keys là piano tương tác cho người mới, có nốt nhạc rơi, phím máy tính, bài tập cổ điển thuộc phạm vi công cộng và âm thanh tổng hợp tại chỗ.">
+  <title>Luma Keys — Learn piano by following the light</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="piano">
+  <a class="skip-link" href="#piano-roll">Đi đến piano roll</a>
+  <header class="piano-topbar">
+    <a class="brand" href="index.html" aria-label="Luma Keys - Piano studio"><span class="brand-symbol"><img src="LOGO/LUMAPro.png" alt=""></span><span>LUMA<small>KEYS / BEGINNER PIANO</small></span></a>
+    <div class="session-label"><span class="signal"></span> LEARNING SESSION <b>/ 01</b></div>
+    <nav class="top-nav" aria-label="Điều hướng"><a class="active" href="#studio">Piano</a><a href="#songbook">Songbook</a><a href="lienhe.html">Hướng dẫn</a></nav>
+    <div class="top-right"><span class="sound-state" id="sound-state"><i></i> AUDIO READY</span><button id="audio-unlock" type="button" aria-label="Bật âm thanh">♫</button></div>
+  </header>
+
+  <main class="studio-shell" id="main-content">
+    <section class="intro-row" id="studio">
+      <div><p class="eyebrow">PIANO ROLL / PUBLIC-DOMAIN REPERTOIRE</p><h1>Follow the light.<br><em>Find the music.</em></h1></div>
+      <p class="intro-copy">Bắt đầu bằng một giai điệu quen thuộc. Nốt rơi chỉ phím cần bấm; chạm bàn phím trên màn hình hoặc dùng hàng phím máy tính để chơi theo.</p>
+    </section>
+
+    <section class="lesson-bar" aria-label="Chọn bài học và điều khiển">
+      <div class="song-select-wrap"><label for="song-select">BẢN NHẠC ĐANG HỌC</label><select id="song-select"></select></div>
+      <div class="song-meta"><span id="song-composer">W. A. MOZART</span><strong id="song-difficulty">BEGINNER / ONE HAND</strong></div>
+      <div class="mode-switch"><span id="mode-description">Nghe mẫu và xem phím sáng</span><button id="practice-toggle" type="button" aria-pressed="false"><i></i><span>NGHE MẪU</span></button></div>
+      <div class="performance-settings"><label class="speed-control"><span>TỐC ĐỘ <b id="speed-value">75%</b></span><input id="speed-slider" type="range" min="45" max="120" value="75" step="5"></label><label class="volume-control"><span>ÂM LƯỢNG <b id="volume-value">62%</b></span><input id="master-volume" type="range" min="0" max="100" value="62" aria-label="Âm lượng piano"></label></div>
+      <div class="lesson-buttons"><button class="play-lesson" id="play-lesson" type="button"><span>▶</span> Bắt đầu</button><button id="stop-lesson" type="button" aria-label="Dừng bài">■</button><button class="mute-guide-button" id="mute-guide-button" type="button" aria-pressed="false" aria-label="Tắt tiếng nốt gợi ý"><span>♫</span><small>GUIDE ON</small></button></div>
+    </section>
+
+    <section class="piano-instrument" aria-label="Piano roll và bàn phím">
+      <div class="roll-header"><div><span>FALLING NOTES</span><strong id="roll-title">MOZART / K.265</strong></div><div class="roll-legend"><span><i></i> Nốt sắp tới</span><span><b></b> Phím cần bấm</span></div><div class="octave-readout"><span>KEY RANGE <b>C4—B5</b></span></div></div>
+      <div class="roll-stage" id="roll-stage">
+        <canvas id="piano-roll">Nốt nhạc rơi xuống các phím piano</canvas>
+        <div class="roll-side-label"><span id="measure-label">BAR 01</span><span id="note-prompt">CHỌN BÀI ĐỂ BẮT ĐẦU</span></div>
+        <div class="hit-line" aria-hidden="true"><span>PLAY LINE</span></div>
+        <div class="roll-corner">C4 — B5 <i></i> 24 KEYS</div>
+      </div>
+      <div class="keyboard-scroll"><div class="piano-keyboard" id="piano-keyboard" role="group" aria-label="Piano hai quãng tám"></div></div>
+      <div class="key-help"><span><i>KEY MAP</i> Bàn phím máy tính</span><div><kbd>Z</kbd> <kbd>X</kbd> <kbd>C</kbd> <kbd>V</kbd> <kbd>B</kbd> <kbd>N</kbd> <kbd>M</kbd><small>nốt trắng · Đô đến Si</small></div><div><kbd>S</kbd> <kbd>D</kbd> <kbd>G</kbd> <kbd>H</kbd> <kbd>J</kbd><small>nốt đen</small></div><span class="key-help-link"><a href="lienhe.html#key-map">Xem sơ đồ phím đầy đủ ↗</a></span></div>
+    </section>
+
+    <section class="lower-panels">
+      <article class="lesson-card">
+        <div class="panel-eyebrow"><span>GUIDED PRACTICE / 01</span><span id="lesson-progress-text">0 / 42 NOTES</span></div>
+        <div class="lesson-progress"><i id="lesson-progress-bar"></i></div>
+        <div class="next-note-row"><div><span>NỐT TIẾP THEO</span><strong id="next-note">C4</strong><small id="next-note-name">ĐÔ / PHÍM Z</small></div><div class="hand-marker"><span>RIGHT HAND</span><div id="finger-indicator">1</div></div><div class="lesson-message" id="lesson-message">Chọn một bài rồi nhấn Bắt đầu. Hãy theo các nốt sáng đi xuống.</div></div>
+      </article>
+      <article class="beginner-card"><span class="panel-eyebrow">FIRST MINUTE / 02</span><h2>Chỉ cần một nốt<br><em>để bắt đầu.</em></h2><p>Bạn không cần biết đọc bản nhạc. Khi ô sáng chạm vạch ngang, bấm phím cùng tên. Chọn “Luyện tập” để tự bấm; chọn “Nghe mẫu” để nghe giai điệu hoàn chỉnh.</p><a href="lienhe.html">Mẹo cho người mới <span>↗</span></a></article>
+      <article class="song-source-card"><span class="panel-eyebrow">SCORE / RIGHTS</span><strong id="score-rights-title">Tác phẩm thuộc phạm vi công cộng</strong><p>Âm thanh piano được tổng hợp ngay trong trình duyệt. Không dùng bản thu hiện đại; nốt bài học là bản rút gọn do Luma Keys biên soạn.</p><a id="score-source" href="https://imslp.org/wiki/12_Variations_on_%27Ah,_vous_dirai-je_maman%27,_K.265/300e_(Mozart,_Wolfgang_Amadeus)" target="_blank" rel="noopener">Mở nguồn bản nhạc ↗</a></article>
+    </section>
+
+    <section class="songbook" id="songbook">
+      <div class="section-heading"><div><span class="eyebrow">THE PUBLIC-DOMAIN SONGBOOK / 03</span><h2>Những giai điệu<br><em>đã đi cùng thời gian.</em></h2></div><p>35 bài luyện 1–2 phút từ giai điệu cổ điển và dân ca thuộc phạm vi công cộng. Bản một tay được rút gọn và lặp motif để luyện; nguồn từng bài có trong SCORE / RIGHTS.</p></div>
+      <div class="songbook-tools"><label class="songbook-search"><span>⌕</span><input id="songbook-search" type="search" placeholder="Tìm bài, nhà soạn nhạc, tông..." aria-label="Tìm trong songbook"></label><label class="songbook-category"><span>COLLECTION</span><select id="songbook-category"><option value="all">Tất cả tác phẩm</option><option value="Classical">Cổ điển</option><option value="Traditional">Dân ca / truyền thống</option><option value="Study">Study / luyện tập</option></select></label><span id="songbook-count">35 PIECES</span></div>
+      <div class="songbook-grid" id="songbook-grid"></div>
+    </section>
+
+    <footer class="page-footer"><a class="brand" href="index.html"><span class="brand-symbol"><img src="LOGO/LUMAPro.png" alt=""></span><span>LUMA<small>KEYS / BEGINNER PIANO</small></span></a><p>Original synthesized piano sound / No recording files.</p><a href="lienhe.html">Hướng dẫn &amp; nguồn ↗</a></footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><span>♪</span><p>Âm thanh đã sẵn sàng</p></div>
+</body>
+</html>
