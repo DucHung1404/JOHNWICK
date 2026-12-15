@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cốt truyện &amp; Liên hệ — Nhắn Tin Với Năm 1999</title>
+  <meta name="description" content="Cốt truyện, nhân vật, hướng dẫn và sổ kết thúc của game Nhắn Tin Với Năm 1999.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .page-wrap { width: min(1060px, calc(100% - 34px)); margin: 30px auto 64px; }
+    .page-hero { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; margin-bottom: 32px; }
+    .page-hero img { width: 100%; height: 320px; object-fit: cover; }
+    .page-hero .page-hero-text {
+      position: absolute; inset: 0; display: grid; align-content: end; padding: 28px;
+      background: linear-gradient(0deg, rgba(8, 11, 26, .95), rgba(8, 11, 26, .1) 62%);
+    }
+    .page-hero h1 {
+      margin: 0; font-size: clamp(24px, 4vw, 40px); letter-spacing: .1em;
+      background: linear-gradient(92deg, var(--lcd), var(--cyan), var(--pink));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .page-hero p { margin: 7px 0 0; color: var(--amber); font-family: var(--retro); font-size: 18px; letter-spacing: .22em; }
+    .page-section { margin-bottom: 32px; }
+    .page-section h2 { margin: 0 0 12px; color: var(--cyan); font-size: 19px; letter-spacing: .14em; }
+    .page-section p, .page-section li { font-size: 15px; }
+    .muted { color: var(--muted); }
+    .story-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 16px; }
+    .story-card, .char-card, .guide-card, .contact-card, .ending-slot {
+      border: 1px solid var(--line); border-radius: 15px; background: var(--panel);
+    }
+    .story-card { padding: 22px; }
+    .story-card .hand-note {
+      margin-top: 14px; padding: 15px 17px; border-radius: 7px;
+      background: var(--paper); color: var(--ink);
+      font-family: var(--hand); font-size: 14px; line-height: 1.75;
+      transform: rotate(-.8deg); box-shadow: 0 12px 26px rgba(0, 0, 0, .35);
+    }
+    .char-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .char-card { overflow: hidden; }
+    .char-card img { width: 100%; height: 250px; object-fit: cover; }
+    .char-card .char-body { padding: 18px; }
+    .char-card h3 { margin: 0 0 3px; font-size: 18px; }
+    .char-card .char-role { margin: 0 0 10px; font-size: 11.5px; letter-spacing: .13em; color: var(--amber); font-family: var(--retro); }
+    .char-card p { margin: 0; color: var(--muted); font-size: 13.5px; }
+    .guide-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+    .guide-card { padding: 18px; }
+    .guide-card h3 { margin: 0 0 7px; color: var(--amber); font-size: 15px; }
+    .guide-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .ending-checklist { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .ending-slot {
+      display: grid; justify-items: center; gap: 7px; padding: 18px 10px; text-align: center;
+    }
+    .ending-slot .icon { font-size: 30px; filter: grayscale(1) brightness(.55); }
+    .ending-slot b { font-size: 12.5px; letter-spacing: .08em; }
+    .ending-slot small { color: var(--muted); font-size: 10px; letter-spacing: .12em; }
+    .ending-slot.unlocked { border-color: rgba(255, 210, 125, .55); background: rgba(255, 210, 125, .08); }
+    .ending-slot.unlocked .icon { filter: none; }
+    .ending-slot.unlocked b { color: var(--amber); }
+    .contact-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; }
+    .contact-section {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      scroll-margin-top: 120px;
+      padding: clamp(20px, 4vw, 36px);
+      border: 1px solid rgba(127, 215, 255, .25);
+      border-radius: 20px;
+      background:
+        radial-gradient(ellipse at 90% 0%, rgba(185, 255, 122, .09), transparent 36%),
+        repeating-linear-gradient(0deg, rgba(127, 215, 255, .025) 0 1px, transparent 1px 5px),
+        linear-gradient(145deg, rgba(19, 26, 54, .92), rgba(10, 13, 31, .9));
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .25), inset 0 1px rgba(127, 215, 255, .12);
+    }
+    .contact-section > .contact-kicker {
+      margin: 0 0 8px;
+      color: var(--lcd);
+      font-family: var(--retro);
+      font-size: 18px;
+      letter-spacing: .18em;
+      text-shadow: 0 0 14px rgba(185, 255, 122, .35);
+    }
+    .contact-section > h2 {
+      margin-bottom: 8px;
+      color: var(--cyan);
+      font-family: var(--retro);
+      font-size: 26px;
+      letter-spacing: .1em;
+      text-shadow: 0 0 18px rgba(127, 215, 255, .2);
+    }
+    .contact-section > .contact-intro { max-width: 640px; margin: 0 0 20px; color: var(--muted); font-size: 14px; }
+    .contact-card {
+      padding: 22px;
+      border: 1px solid rgba(127, 215, 255, .18);
+      border-radius: 15px;
+      background: rgba(18, 24, 50, .78);
+      backdrop-filter: blur(8px);
+    }
+    .contact-section .contact-grid > .contact-card:first-child {
+      border-color: rgba(127, 215, 255, .35);
+      box-shadow: 0 0 30px rgba(127, 215, 255, .06);
+    }
+    .contact-card label { display: block; margin: 11px 0 5px; color: var(--muted); font-size: 11px; letter-spacing: .13em; }
+    .contact-card input, .contact-card textarea {
+      width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 9px;
+      background: rgba(8, 12, 24, .6); color: var(--text); font: inherit; font-size: 14px;
+    }
+    .contact-card textarea { min-height: 105px; resize: vertical; }
+    .contact-card input:focus, .contact-card textarea:focus { outline: 2px solid var(--cyan); }
+    .contact-info { padding-left: 18px; margin: 13px 0 0; }
+    .contact-info li { margin-bottom: 9px; color: var(--muted); font-size: 13.5px; }
+    .contact-info b { color: var(--text); }
+    @media (max-width: 880px) {
+      .story-grid, .char-grid, .contact-grid { grid-template-columns: 1fr; }
+      .guide-grid { grid-template-columns: 1fr; }
+      .ending-checklist { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sky"></div>
+  <div class="rain"></div>
+
+  <header class="hud">
+    <h1 class="hud-title" data-text="NHẮN TIN VỚI NĂM 1999">NHẮN TIN VỚI NĂM 1999</h1>
+    <span class="hud-sub">CỐT TRUYỆN · NHÂN VẬT · SỔ KẾT THÚC</span>
+    <div class="hud-actions" style="margin-left:auto;">
+      <a class="btn-ghost" href="index.html" style="padding:9px 15px;">🎮 Quay lại trò chơi</a>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <div class="page-hero">
+      <img src="images/title.png" alt="Mây trong tiệm radio năm 1999">
+      <div class="page-hero-text">
+        <h1>ĐÊM 12/03/1999</h1>
+        <p>MỘT CHUYẾN XE · MỘT CHIẾC ĐIỆN THOẠI · NĂM KẾT THÚC</p>
+      </div>
+    </div>
+
+    <section class="page-section">
+      <h2>📖 Cốt truyện</h2>
+      <div class="story-grid">
+        <div class="story-card">
+          <p>
+            Đêm 15/12/2026, trong một tiệm đồ đồng nát, bạn nhặt được chiếc điện thoại
+            kiểu cũ với màn hình xanh lá. Nó <b>rung lên</b> — và bên kia đầu dây là
+            <b>Mây</b>, cô gái 17 tuổi đang nhắn tin từ <b>đêm 12/3/1999</b>.
+          </p>
+          <p>
+            Vài giờ nữa, Mây sẽ lên chuyến xe đò 0 giờ 30 đi Sài Gòn để dự thi vào
+            Nhạc viện — cơ hội duy nhất trong đời cô ấy. Nhưng trên báo năm 2026,
+            chuyến xe đêm 13/3/1999 ấy <b>gặp nạn ở Đèo Bảo Lộc lúc 2 giờ 15 sáng:
+            3 người thiệt mạng.</b>
+          </p>
+          <p>
+            Bạn có thể cảnh báo cô ấy — nhưng mỗi thay đổi quá khứ đều tạo ra
+            <b>nghịch lý</b>, làm méo mó hiện tại. Và chiếc điện thoại thì pin yếu dần...
+          </p>
+          <div class="hand-note">
+            "Ba mình bảo chiếc điện thoại này bắt được sóng của những người chưa sinh.
+            Mình không hiểu... nhưng mình vui vì nó chọn đúng bạn." — Mây
+          </div>
+        </div>
+        <div class="story-card">
+          <h3 style="margin:0 0 10px; color:var(--amber); font-size:15px; letter-spacing:.12em;">SỰ THẬT ÍT AI BIẾT</h3>
+          <p class="muted" style="font-size:13.5px;">
+            Chiếc điện thoại không được ai chế tạo. Không có người bán, không có nhà sản xuất.
+          </p>
+          <p class="muted" style="font-size:13.5px;">
+            Nó chỉ là một <b>vòng lặp</b>: người này gửi cho người kia qua lại, vô hạn —
+            qua ô cửa kính mỏng manh giữa hai thời đại.
+          </p>
+          <p class="muted" style="font-size:13.5px;">
+            Ai là người gửi tin nhắn đầu tiên? Câu trả lời nằm ở <b>kết thúc ẩn</b> —
+            và bạn sẽ cần đủ <b>8 mảnh ký ức</b> để mở nó.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <h2>🌙 Nhân vật</h2>
+      <div class="char-grid">
+        <article class="char-card">
+          <img src="images/may-1999.png" alt="Mây năm 1999">
+          <div class="char-body">
+            <h3>Mây · 17 tuổi</h3>
+            <p class="char-role">NĂM 1999 · TIỆM RADIO BA MÂY</p>
+            <p>
+              Cô gái mơ mộng mê guitar, con trai của một thợ sửa radio lập dị.
+              Đêm 12/3/1999, chiếc điện thoại tự lắp của ba cô sáng lên — và
+              cuộc đời cô rẽ sang một nhánh khác.
+            </p>
+          </div>
+        </article>
+        <article class="char-card">
+          <img src="images/may-2026.png" alt="Bóng dáng năm 2026">
+          <div class="char-body">
+            <h3>Người phụ nữ năm 2026</h3>
+            <p class="char-role">BÍ ẨN · TIỆM CÀ PHÊ NHỎ</p>
+            <p>
+              Một người phụ nữ trung niên luôn mang theo chiếc điện thoại màn hình xanh.
+              Bà bảo nó "chỉ rung lên với đúng một người". Gặp được bà ấy — là đặc
+              quyền của ai tìm ra sự thật.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <h2>🎮 Cơ chế chơi</h2>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>💬 Lựa chọn tin nhắn</h3>
+          <p>Mỗi câu trả lời của bạn ảnh hưởng đến Mây, đến quá khứ — và đến bảng báo năm 2026 ở khung bên phải. Hãy đọc kỹ tin tức thay đổi nhé!</p>
+        </div>
+        <div class="guide-card">
+          <h3>⚡ Thanh Nghịch lý</h3>
+          <p>Càng can thiệp vào quá khứ, nghịch lý càng tăng. Trên 40% thì dòng thời gian bắt đầu "glitch"; trên 60% thì cái giá sẽ rất đắt.</p>
+        </div>
+        <div class="guide-card">
+          <h3>✦ 8 Mảnh ký ức</h3>
+          <p>Một số mảnh đến từ lựa chọn, một số ẩn trong chính giao diện (sticker mặt trăng, chiếc vé xe, tiệm radio...). Đủ 8 mảnh + nói thật + nghịch lý ≤ 60% = mở kết thúc ẩn.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <h2>🏆 Sổ kết thúc · <span id="ending-progress">0/5</span></h2>
+      <p class="muted">Kết thúc bạn đã mở khóa được lưu tự động trong trình duyệt này. Chơi lại để khám phá tất cả!</p>
+      <div class="ending-checklist" id="ending-checklist"></div>
+    </section>
+
+    <section class="page-section contact-section" id="contact">
+      <p class="contact-kicker">● ĐƯỜNG DÂY ĐANG MỞ · 1999 ↔ 2026</p>
+      <h2>📮 Gửi tín hiệu xuyên thời gian</h2>
+      <p class="contact-intro">Có lời nhắn nào bạn muốn gửi đến Mây? Tín hiệu demo sẽ được ghi nhận ngay trên màn hình này.</p>
+      <div class="contact-grid">
+        <form class="contact-card" id="contact-form" aria-label="Gửi lời nhắn đến Mây">
+          <b>Gửi lời nhắn xuyên thời gian</b>
+          <label for="contact-name">TÊN CỦA BẠN</label>
+          <input id="contact-name" type="text" placeholder="Người bạn năm 2026..." required>
+          <label for="contact-email">EMAIL</label>
+          <input id="contact-email" type="email" placeholder="ban@vidu.vn" required>
+          <label for="contact-message">LỜI NHẮN</label>
+          <textarea id="contact-message" placeholder="Bạn muốn nói gì với Mây?" required></textarea>
+          <div class="title-actions" style="margin-top:15px;">
+            <button type="submit" class="btn-big" style="padding:12px 22px; font-size:14px;">Gửi lời nhắn ✦</button>
+          </div>
+        </form>
+        <div class="contact-card">
+          <b>Thông tin dự án</b>
+          <ul class="contact-info">
+            <li><b>Dự án:</b> Nhắn Tin Với Năm 1999</li>
+            <li><b>Thể loại:</b> Game giải đố tương tác trên trình duyệt</li>
+            <li><b>Công nghệ:</b> HTML · CSS · JavaScript thuần</li>
+            <li><b>Số kết thúc:</b> 5 (gồm 1 kết thúc ẩn)</li>
+            <li><b>Email:</b> nam1999.demo@vidu.vn</li>
+          </ul>
+          <p class="muted" style="margin-top:15px; font-size:12px;">
+            Dự án demo minh họa. Form liên hệ chỉ mô phỏng thao tác gửi tin nhắn,
+            không truyền dữ liệu đi nơi nào khác.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="page-footer">
+    <p>© 2026 Nhắn Tin Với Năm 1999 — Game demo, chơi trên trình duyệt.</p>
+    <p><a href="index.html">🎮 Quay lại trò chơi</a></p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var ENDING_SLOTS = [
+        { key: "dawn", icon: "🌅", name: "Bình Minh", hint: "Kết thúc 1/5" },
+        { key: "letter", icon: "💌", name: "Lá Thư Không Gửi", hint: "Kết thúc 2/5" },
+        { key: "blank", icon: "⏳", name: "Màn Hình Trắng", hint: "Kết thúc 3/5" },
+        { key: "loop", icon: "🔁", name: "Vòng Lặp", hint: "Kết thúc 4/5" },
+        { key: "infinite", icon: "🌟", name: "Lời Nhắn Vô Hạn", hint: "Kết thúc ẩn · 5/5" }
+      ];
+      var found = [];
+      try { found = JSON.parse(localStorage.getItem("yt1999-endings") || "[]"); } catch (e) { found = []; }
+      var grid = document.getElementById("ending-checklist");
+      ENDING_SLOTS.forEach(function (slot) {
+        var unlocked = found.indexOf(slot.key) !== -1;
+        var cell = document.createElement("div");
+        cell.className = "ending-slot" + (unlocked ? " unlocked" : "");
+        cell.innerHTML =
+          '<span class="icon">' + (unlocked ? slot.icon : "✦") + "</span>" +
+          "<b>" + (unlocked ? slot.name : "???") + "</b>" +
+          "<small>" + slot.hint + "</small>";
+        grid.appendChild(cell);
+      });
+      document.getElementById("ending-progress").textContent = found.length + "/5";
+
+      document.getElementById("contact-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var toast = document.getElementById("toast");
+        toast.textContent = "✦ Cảm ơn bạn! Lời nhắn đã được ghi nhận (demo).";
+        toast.classList.add("show");
+        setTimeout(function () { toast.classList.remove("show"); }, 2800);
+        this.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

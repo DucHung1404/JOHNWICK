@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hoshikaze Academy — Bí Mật Đêm Trăng | Game Escape Room</title>
+  <meta name="description" content="Game escape room trên trình duyệt: giải đố cùng 3 cô gái anime Yuki, Sakura và Akari, tìm 3 Mảnh Sao và mở Cổng Trăng trước bình minh.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ TOPBAR ============ -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-moon">☾</div>
+      <span>
+        <b>HOSHIKAZE</b>
+        <small>BÍ MẬT ĐÊM TRĂNG</small>
+      </span>
+    </div>
+    <div class="timer-wrap">
+      <span class="timer-label">⏱ ĐÊM SẮP KẾT THÚC</span>
+      <div class="timer" id="timer">30:00</div>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="hint-btn">💡 Gợi ý</button>
+      <button type="button" id="sound-btn">🔊 Âm thanh</button>
+      <a href="lienhe.html#contact">📮 Liên hệ</a>
+    </div>
+  </header>
+
+  <!-- ============ GAME ============ -->
+  <main class="game-layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>✦ Nhiệm vụ hiện tại</h2>
+        <p class="objective-text" id="objective-text">Tìm mật mã 3 chữ số để mở tủ đồ trong Lớp học 2-B.</p>
+        <div class="fragment-slots">
+          <div class="fragment-slot"><span>✦</span><small>MẢNH 1</small></div>
+          <div class="fragment-slot"><span>✦</span><small>MẢNH 2</small></div>
+          <div class="fragment-slot"><span>✦</span><small>MẢNH 3</small></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>🗺️ Khu vực</h2>
+        <nav class="room-nav" id="room-nav"></nav>
+      </section>
+
+      <section class="panel">
+        <h2>🎒 Túi đồ</h2>
+        <div class="inventory-grid" id="inventory-grid"></div>
+      </section>
+
+      <section class="panel">
+        <h2>🌙 Người đồng hành</h2>
+        <div class="companions">
+          <figure>
+            <img src="images/yuki.png" alt="Yuki Amamiya">
+            <figcaption>Yuki<br><small>Thư viện</small></figcaption>
+          </figure>
+          <figure>
+            <img src="images/sakura.png" alt="Sakura Hanabishi">
+            <figcaption>Sakura<br><small>Phòng nhạc</small></figcaption>
+          </figure>
+          <figure>
+            <img src="images/akari.png" alt="Akari Tsukimori">
+            <figcaption>Akari<br><small>Hội trưởng</small></figcaption>
+          </figure>
+        </div>
+      </section>
+    </aside>
+
+    <section class="stage">
+      <div class="scene-card">
+        <div class="scene" id="scene">
+          <img class="scene-img" id="scene-img" src="images/room-classroom.png" alt="Lớp học 2-B">
+          <div class="scene-vignette"></div>
+          <div class="scene-title" id="scene-title">🏫 Lớp học 2-B</div>
+          <div id="hotspot-layer"></div>
+          <span class="petal" style="left:12%; animation-duration:11s; animation-delay:0s;"></span>
+          <span class="petal" style="left:28%; animation-duration:14s; animation-delay:2.2s;"></span>
+          <span class="petal" style="left:47%; animation-duration:12s; animation-delay:4.1s;"></span>
+          <span class="petal" style="left:63%; animation-duration:15s; animation-delay:1.3s;"></span>
+          <span class="petal" style="left:81%; animation-duration:13s; animation-delay:3.6s;"></span>
+          <span class="petal" style="left:93%; animation-duration:16s; animation-delay:5.2s;"></span>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ DIALOGUE OVERLAY ============ -->
+  <div class="dialogue" id="dialogue" hidden>
+    <img class="dialogue-portrait" id="dialogue-portrait" src="images/akari.png" alt="">
+    <div class="dialogue-body">
+      <b class="dialogue-name" id="dialogue-name">Akari Tsukimori</b>
+      <p class="dialogue-text" id="dialogue-text"></p>
+    </div>
+    <button type="button" class="dialogue-next" id="dialogue-next">Tiếp › <small>(Space)</small></button>
+  </div>
+
+  <footer class="page-footer">
+    <p>© 2026 Hoshikaze Academy — Game giải đố demo. Chơi trên trình duyệt, không cần cài đặt.</p>
+    <p><a href="lienhe.html">Câu chuyện &amp; Liên hệ</a></p>
+  </footer>
+
+  <!-- ============ PUZZLE MODAL ============ -->
+  <div class="modal-backdrop" id="puzzle-modal" hidden>
+    <div class="modal" id="puzzle-panel">
+      <button type="button" class="modal-close" id="puzzle-close" aria-label="Đóng">✕</button>
+      <h3 id="puzzle-title"></h3>
+      <div id="puzzle-body"></div>
+      <p class="puzzle-feedback" id="puzzle-feedback"></p>
+    </div>
+  </div>
+
+  <!-- ============ START OVERLAY ============ -->
+  <div class="overlay" id="start-overlay">
+    <div class="overlay-card">
+      <div class="start-hero">
+        <img src="images/hero.png" alt="Ba cô gái của CLB Bầu trời Sao">
+      </div>
+      <div class="start-body">
+        <h1>HOSHIKAZE ACADEMY</h1>
+        <p class="subtitle">✦ Bí Mật Đêm Trăng ✦</p>
+        <p class="story">
+          Đêm nay, bạn tỉnh dậy trong <b>Học viện Hoshikaze</b> — ngôi trường đã khóa cửa
+          từ lúc hoàng hôn. Ba nữ sinh của Câu lạc bộ Nghiên cứu Bầu trời Sao —
+          <b>Yuki</b>, <b>Sakura</b> và <b>Akari</b> — đã để lại những manh mối bí ẩn
+          khắp các phòng học. Chỉ khi tìm đủ <b>3 Mảnh Sao</b> và mở được
+          <b>Cổng Trăng</b> trên sân thượng trước bình minh, bạn mới có thể rời khỏi đây...
+        </p>
+        <p class="story" style="color:#94a3c2; font-size:13.5px;">
+          🖱️ Bấm vào các điểm phát sáng để khám phá · 💡 Dùng "Gợi ý" khi bí · ⏱️ Bạn có 30 phút!
+        </p>
+        <div class="start-actions">
+          <button type="button" class="btn-big" id="start-btn">✦ BẮT ĐẦU</button>
+          <a class="btn-ghost" href="lienhe.html" style="display:inline-flex;align-items:center;">📖 Đọc câu chuyện</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ VICTORY OVERLAY ============ -->
+  <div class="overlay" id="victory-overlay" hidden>
+    <div class="overlay-card result-card">
+      <div class="result-icon">🌅</div>
+      <h2>BÌNH MINH ĐÃ TỚI!</h2>
+      <p class="result-sub">
+        Cổng Trăng tan vào ánh sáng đầu ngày. Yuki, Sakura và Akari mỉm cười tạm biệt bạn —
+        cảm ơn vì đã cùng các cô gái hoàn thành điều ước dưới đêm trăng tròn.
+      </p>
+      <div class="result-stats">
+        <div><b id="victory-time">00:00</b><small>THỜI GIAN CÒN LẠI</small></div>
+        <div><b>3 / 3</b><small>MẢNH SAO</small></div>
+        <div><b id="victory-hints">0</b><small>LẦN DÙNG GỢI Ý</small></div>
+      </div>
+      <div class="farewell-quotes">
+        <figure>
+          <img src="images/akari.png" alt="Akari">
+          <figcaption><b>Akari</b><em>"3 Mảnh Sao hòa vào nhau... Cảm ơn bạn, vì đã không bỏ cuộc trong đêm nay."</em></figcaption>
+        </figure>
+        <figure>
+          <img src="images/yuki.png" alt="Yuki">
+          <figcaption><b>Yuki</b><em>"Nhờ có bạn, ước mơ ngắm bình minh cùng nhau của bọn mình đã thành hiện thực..."</em></figcaption>
+        </figure>
+        <figure>
+          <img src="images/sakura.png" alt="Sakura">
+          <figcaption><b>Sakura</b><em>"Hẹn gặp lại nhé~ Dưới ánh nắng ấm áp, nhất định sẽ vui hơn đêm nay nhiều đó!"</em></figcaption>
+        </figure>
+      </div>
+      <button type="button" class="btn-big" id="victory-restart">✦ CHƠI LẠI</button>
+    </div>
+  </div>
+
+  <!-- ============ GAME OVER OVERLAY ============ -->
+  <div class="overlay" id="gameover-overlay" hidden>
+    <div class="overlay-card result-card">
+      <div class="result-icon">🌇</div>
+      <h2>ĐÊM ĐÃ KẾT THÚC...</h2>
+      <p class="result-sub">
+        Bình minh lên rồi. Cánh cổng khép lại trong ánh nắng sớm — nhưng đừng lo,
+        các cô gái sẽ giữ chỗ cho bạn ở đêm trăng tròn tiếp theo.
+      </p>
+      <div class="result-stats">
+        <div><b>0 / 3</b><small>MẢNH SAO TÌM ĐƯỢC (TỐI ĐA)</small></div>
+        <div><b id="gameover-hints">0</b><small>LẦN DÙNG GỢI Ý</small></div>
+      </div>
+      <button type="button" class="btn-big" id="gameover-restart">✦ THỬ LẠI</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>

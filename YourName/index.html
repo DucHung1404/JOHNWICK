@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nhắn Tin Với Năm 1999 — Game giải đố tương tác</title>
+  <meta name="description" content="Game giải đố nhắn tin xuyên thời gian: cứu cô gái năm 1999 qua chiếc điện thoại cũ. 5 kết thúc, 8 mảnh ký ức.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="sky"></div>
+  <div class="rain"></div>
+
+  <!-- ============ HUD ============ -->
+  <header class="hud" id="hud">
+    <h1 class="hud-title" data-text="NHẮN TIN VỚI NĂM 1999">NHẮN TIN VỚI NĂM 1999</h1>
+    <span class="hud-sub">1999 ✷ 2026 · SÓNG KẾT NỐI</span>
+    <div class="hud-stats">
+      <div class="stat-chip">
+        <span>NGHỊCH LÝ</span>
+        <div class="meter" id="paradox-meter"><i id="paradox-bar"></i></div>
+        <b id="paradox-value">0%</b>
+      </div>
+      <div class="stat-chip">
+        <span>TIN TƯỞNG</span>
+        <div class="trust-dots" id="trust-dots"></div>
+      </div>
+      <div class="stat-chip memory-chip">
+        <span>KÝ ỨC</span>
+        <b id="memory-count">0/8</b>
+      </div>
+      <div class="hud-actions">
+        <button type="button" id="sound-btn">🔊 Âm thanh</button>
+        <a href="lienhe.html#contact">📮 Liên hệ</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ GAME ============ -->
+  <main class="layout">
+    <section class="chat">
+      <div class="chat-header">
+        <img src="images/may-1999.png" alt="Mây">
+        <div class="chat-who">
+          <b>Mây ✷ 17 tuổi</b>
+          <small id="chat-status">Đang kết nối sóng...</small>
+        </div>
+        <button type="button" class="moon-sticker" id="sticker-moon" title="Sticker mặt trăng — bấm vào xem sao?">☾</button>
+      </div>
+
+      <div class="thread" id="thread"></div>
+
+      <div class="composer">
+        <div class="composer-label" id="composer-label">TÍN HIỆU ĐANG TRUYỀN...</div>
+        <div class="choices" id="choices"></div>
+        <div class="composer-waiting hide" id="composer-waiting">· · · CHỜ TIN NHẮN TỪ NĂM 1999 · · ·</div>
+        <button type="button" class="skip-btn hide" id="skip-btn">≫ Bỏ qua hiệu ứng</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="card">
+        <h2>📰 Góc nhìn năm 2026</h2>
+        <div class="news-list" id="news-list"></div>
+        <button type="button" class="ticket-clip" id="ticket-clip">✂ VÉ XE ĐÒ 13/03/1999 — bấm để xem</button>
+      </section>
+
+      <section class="card">
+        <h2>✦ Mảnh ký ức · <span id="memory-count-echo">0/8</span></h2>
+        <div class="memory-grid" id="memory-grid"></div>
+      </section>
+
+      <section class="card">
+        <h2>📻 Tiệm radio Ba Mây</h2>
+        <figure class="shop-visual">
+          <img src="images/shop.png" alt="Tiệm radio của ba Mây">
+          <figcaption>Nơi chiếc điện thoại kỳ lạ được lắp ráp từ đồ bỏ đi... có thứ gì đó ở kệ bên trái.</figcaption>
+          <button type="button" class="radio-hot" id="radio-hot" title="Khám phá">🔍</button>
+        </figure>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="page-footer">
+    <p>© 2026 Nhắn Tin Với Năm 1999 — Game demo, chơi trên trình duyệt, không cần cài đặt.</p>
+    <p><a href="lienhe.html">Cốt truyện · Nhân vật · Sổ kết thúc</a></p>
+  </footer>
+
+  <!-- ============ TITLE OVERLAY ============ -->
+  <div class="overlay" id="title-overlay">
+    <div class="title-card">
+      <div class="title-hero">
+        <img src="images/title.png" alt="Mây trong tiệm radio năm 1999">
+      </div>
+      <div class="title-body">
+        <h1>NHẮN TIN VỚI NĂM 1999</h1>
+        <p class="tag">— GAME GIẢI ĐỐ TƯƠNG TÁC · 5 KẾT THÚC —</p>
+        <p class="story">
+          Đêm 15/12/2026, bạn nhặt được chiếc điện thoại cũ ở tiệm đồ đồng nát.
+          Nó rung lên — và bên kia đầu dây là <em>Mây</em>, một cô gái 17 tuổi
+          đang nhắn tin từ <em>đêm 12/3/1999</em>. Vài giờ nữa, cô ấy sẽ lên
+          chuyến xe đò định mệnh — chuyến xe mà bạn đã đọc trên báo: <em>3 người thiệt mạng</em>.
+        </p>
+        <p class="story" style="color:#8fa0c4; font-size:13.5px;">
+          💬 Lựa chọn tin nhắn của bạn thay đổi quá khứ — nhưng mỗi thay đổi đều tạo ra nghịch lý.<br>
+          ✦ Tìm đủ 8 mảnh ký ức · giữ nghịch lý dưới 60% · đừng nói dối Mây — để mở khóa kết thúc ẩn.
+        </p>
+        <div class="title-actions">
+          <button type="button" class="btn-big" id="start-btn">✦ BẮT ĐẦU NHẮN TIN</button>
+          <a class="btn-ghost" href="lienhe.html">📖 Đọc cốt truyện</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ENDING OVERLAY ============ -->
+  <div class="overlay" id="ending-overlay" hidden>
+    <div class="ending-card" id="ending-card">
+      <div class="ending-badge" id="ending-badge">🌅</div>
+      <div class="ending-no" id="ending-no">KẾT THÚC 1 / 5</div>
+      <h2 id="ending-title">BÌNH MINH</h2>
+      <p class="ending-text" id="ending-text"></p>
+      <div class="ending-quote" id="ending-quote"></div>
+      <div class="ending-stats">
+        <div><b id="ending-paradox">0%</b><small>NGHỊCH LÝ</small></div>
+        <div><b id="ending-trust">0/6</b><small>TIN TƯỞNG</small></div>
+        <div><b id="ending-memories">0/8</b><small>MẢNH KÝ ỨC</small></div>
+      </div>
+      <div class="title-actions" style="justify-content:center;">
+        <button type="button" class="btn-big" id="ending-restart">✦ CHƠI LẠI</button>
+        <a class="btn-ghost" href="lienhe.html">Xem sổ kết thúc</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>

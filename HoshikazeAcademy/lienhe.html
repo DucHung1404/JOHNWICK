@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Câu chuyện &amp; Liên hệ — Hoshikaze Academy</title>
+  <meta name="description" content="Cốt truyện, nhân vật và hướng dẫn chơi game escape room Hoshikaze Academy — Bí Mật Đêm Trăng.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .page-wrap { width: min(1080px, calc(100% - 40px)); margin: 34px auto 70px; }
+    .page-hero {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      margin-bottom: 34px;
+    }
+    .page-hero img { width: 100%; height: 340px; object-fit: cover; }
+    .page-hero .page-hero-text {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      align-content: end;
+      padding: 30px;
+      background: linear-gradient(0deg, rgba(10, 14, 28, .92), rgba(10, 14, 28, .1) 65%);
+    }
+    .page-hero h1 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 40px);
+      letter-spacing: .1em;
+      background: linear-gradient(92deg, var(--ice), var(--pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .page-hero p { margin: 6px 0 0; color: var(--moon); letter-spacing: .22em; font-size: 13px; }
+    .page-section { margin-bottom: 34px; }
+    .page-section h2 {
+      margin: 0 0 12px;
+      color: var(--ice);
+      font-size: 21px;
+      letter-spacing: .12em;
+    }
+    .page-section p, .page-section li { color: var(--text); font-size: 15px; }
+    .page-section .muted { color: var(--muted); }
+    .char-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .char-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel);
+    }
+    .char-card img { width: 100%; height: 250px; object-fit: cover; }
+    .char-card .char-body { padding: 18px; }
+    .char-card h3 { margin: 0 0 3px; font-size: 18px; }
+    .char-card .char-role { margin: 0 0 10px; font-size: 12px; letter-spacing: .12em; }
+    .char-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .guide-card {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel);
+    }
+    .guide-card h3 { margin: 0 0 8px; color: var(--moon); font-size: 16px; }
+    .guide-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .contact-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; }
+    .contact-section {
+      position: relative;
+      overflow: hidden;
+      scroll-margin-top: 92px;
+      padding: clamp(20px, 4vw, 36px);
+      border: 1px solid rgba(184, 224, 255, .2);
+      border-radius: 18px;
+      background:
+        radial-gradient(ellipse at 92% 0%, rgba(197, 174, 247, .12), transparent 42%),
+        linear-gradient(145deg, rgba(184, 224, 255, .045), rgba(18, 27, 48, .25));
+      box-shadow: 0 20px 70px rgba(0, 0, 0, .18);
+    }
+    .contact-section > .contact-kicker {
+      margin: 0 0 8px;
+      color: var(--moon);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .2em;
+    }
+    .contact-section > h2 { margin-bottom: 8px; }
+    .contact-section > .contact-intro { max-width: 640px; margin: 0 0 20px; color: var(--muted); font-size: 14px; }
+    .contact-card {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(18, 27, 48, .86);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .16);
+    }
+    .contact-section .contact-grid > .contact-card:first-child { border-color: rgba(184, 224, 255, .3); }
+    .contact-card label { display: block; margin: 12px 0 5px; color: var(--muted); font-size: 12px; letter-spacing: .1em; }
+    .contact-card input, .contact-card textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(8, 12, 24, .6);
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+    }
+    .contact-card textarea { min-height: 110px; resize: vertical; }
+    .contact-card input:focus, .contact-card textarea:focus { outline: 2px solid var(--ice); }
+    .contact-info li { margin-bottom: 10px; color: var(--muted); font-size: 14px; }
+    .contact-info b { color: var(--text); }
+    @media (max-width: 860px) {
+      .char-grid { grid-template-columns: 1fr; }
+      .guide-grid, .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-moon">☾</div>
+      <span>
+        <b>HOSHIKAZE</b>
+        <small>BÍ MẬT ĐÊM TRĂNG</small>
+      </span>
+    </div>
+    <div class="timer-wrap" style="margin-left:auto;">
+      <a class="btn-ghost" href="index.html" style="display:inline-flex;align-items:center;">🎮 Quay lại trò chơi</a>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <div class="page-hero">
+      <img src="images/hero.png" alt="Ba cô gái của CLB Bầu trời Sao trong hành lang dưới ánh trăng">
+      <div class="page-hero-text">
+        <h1>CÂU CHUYỆN ĐÊM TRĂNG</h1>
+        <p>HOSHIKAZE ACADEMY · BÍ MẬT ĐÊM TRĂNG</p>
+      </div>
+    </div>
+
+    <section class="page-section">
+      <h2>📖 Cốt truyện</h2>
+      <p>
+        Học viện Hoshikaze nổi tiếng với truyền thuyết về <b>Cổng Trăng</b> — cánh cổng
+        chỉ xuất hiện vào đêm trăng tròn, và chỉ mở ra khi hợp nhất đủ <b>3 Mảnh Sao</b>.
+        Đêm nay, một vị khách lạ (chính là bạn!) tỉnh dậy trong ngôi trường đã khóa kín.
+        Cánh cổng trường không thể mở bằng cách thường — lối thoát duy nhất là sân thượng,
+        nơi Cổng Trăng đang chờ đợi.
+      </p>
+      <p>
+        Ba nữ sinh của Câu lạc bộ Nghiên cứu Bầu trời Sao — <b>Yuki</b>, <b>Sakura</b> và
+        <b>Akari</b> — đã hóa thành những "hình ảnh ký ức" dưới ánh trăng, giữ lại manh mối
+        trong căn phòng của riêng mình. Mỗi cô gái cất giấu một Mảnh Sao sau một câu đố:
+        mật mã của chiếc đồng hồ hỏng, bí mật của kệ sách biết nói, và giai điệu của đại dương cầm.
+      </p>
+      <p class="muted">
+        Trước khi bình minh lên, hãy giúp ba cô gái hoàn thành điều ước còn dang dở:
+        cùng nhau ngắm mặt trời mọc qua Cổng Trăng.
+      </p>
+    </section>
+
+    <section class="page-section">
+      <h2>🌙 Nhân vật</h2>
+      <div class="char-grid">
+        <article class="char-card">
+          <img src="images/yuki.png" alt="Yuki Amamiya">
+          <div class="char-body">
+            <h3>Yuki Amamiya</h3>
+            <p class="char-role" style="color:#8fc7f5;">THỦ THƯ · CLB BẦU TRỜI SAO</p>
+            <p>
+              Cô gái hiền lành mê sách, luôn đeo kính tròn và nói nhỏ nhẹ. Yuki cất giấu
+              mật mã của mình trong những trang sách — vì với cô, tri thức là ánh sáng
+              duy nhất không bao giờ tắt trong đêm tối.
+            </p>
+          </div>
+        </article>
+        <article class="char-card">
+          <img src="images/sakura.png" alt="Sakura Hanabishi">
+          <div class="char-body">
+            <h3>Sakura Hanabishi</h3>
+            <p class="char-role" style="color:#f7a8c3;">TRƯỞNG NHÓM ÂM NHẠC</p>
+            <p>
+              Nụ cười tỏa nắng, mái tóc hồng buộc hai bên và lúc nào cũng ngân nga giai điệu.
+              Sakura tin rằng âm nhạc là ngôn ngữ xuyên qua mọi bức tường — kể cả bức tường
+              phong ấn của ngôi trường.
+            </p>
+          </div>
+        </article>
+        <article class="char-card">
+          <img src="images/akari.png" alt="Akari Tsukimori">
+          <div class="char-body">
+            <h3>Akari Tsukimori</h3>
+            <p class="char-role" style="color:#c5aef7;">HỘI TRƯỞNG · NGƯỜI GIỮ CHÌA KHÓA</p>
+            <p>
+              Bí ẩn và điềm tĩnh, hội trưởng của câu lạc bộ. Akari là người đặt ra thử thách
+              đầu tiên và cũng là người ở lại sau cùng — dõi theo bạn qua từng ô cửa sổ
+              cho đến khi Cổng Trăng mở ra.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <h2>🎮 Hướng dẫn chơi</h2>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>🖱️ Khám phá</h3>
+          <p>Bấm vào các điểm phát sáng (hotspot) trong mỗi căn phòng để tìm manh mối, vật phẩm và nghe ba cô gái kể chuyện.</p>
+        </div>
+        <div class="guide-card">
+          <h3>🧩 Giải đố</h3>
+          <p>Mỗi phòng có một câu đố: mã số tủ đồ, kệ sách biết nói, giai điệu đàn piano. Đọc gợi ý của các cô gái thật kỹ nhé!</p>
+        </div>
+        <div class="guide-card">
+          <h3>🎒 Túi đồ</h3>
+          <p>Vật phẩm nhặt được nằm ở túi đồ bên trái. Chìa khóa mở khu vực mới, đèn pin soi góc tối — mọi thứ đều có ích!</p>
+        </div>
+        <div class="guide-card">
+          <h3>⏱️ Thời gian</h3>
+          <p>Bạn có 30 phút trước khi bình minh. Bí quá? Bấm nút "Gợi ý" — các cô gái sẽ không để bạn lạc lối đâu.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section contact-section" id="contact">
+      <p class="contact-kicker">✦ ĐƯỜNG DÂY DƯỚI ÁNH TRĂNG</p>
+      <h2>📮 Gửi lời nhắn đến Hoshikaze</h2>
+      <p class="contact-intro">Chia sẻ cảm nhận sau chuyến khám phá học viện, hoặc gửi lời nhắn cho Câu lạc bộ Bầu trời Sao.</p>
+      <div class="contact-grid">
+        <form class="contact-card" id="contact-form" aria-label="Gửi lời nhắn đến Hoshikaze Academy">
+          <b>Gửi lời nhắn cho CLB Bầu trời Sao</b>
+          <label for="contact-name">TÊN CỦA BẠN</label>
+          <input id="contact-name" type="text" placeholder="Ví dụ: Hoshi..." required>
+          <label for="contact-email">EMAIL</label>
+          <input id="contact-email" type="email" placeholder="ban@vidu.vn" required>
+          <label for="contact-message">LỜI NHẮN</label>
+          <textarea id="contact-message" placeholder="Bạn muốn nói gì với Yuki, Sakura và Akari?" required></textarea>
+          <div class="start-actions" style="margin-top:16px;">
+            <button type="submit" class="btn-primary">Gửi lời nhắn ✦</button>
+          </div>
+        </form>
+        <div class="contact-card">
+          <b>Thông tin dự án</b>
+          <ul class="contact-info" style="padding-left:18px; margin:14px 0 0;">
+            <li><b>Dự án:</b> Hoshikaze Academy — Bí Mật Đêm Trăng</li>
+            <li><b>Thể loại:</b> Game escape room giải đố trên trình duyệt</li>
+            <li><b>Công nghệ:</b> HTML · CSS · JavaScript thuần, không cần cài đặt</li>
+            <li><b>Email:</b> hoshikaze.demo@vidu.vn</li>
+            <li><b>Giờ mở cổng:</b> Chỉ những đêm trăng tròn 🌕</li>
+          </ul>
+          <p class="muted" style="margin-top:16px; font-size:12.5px;">
+            Đây là dự án demo nhằm mục đích minh họa. Form liên hệ chỉ mô phỏng
+            thao tác gửi tin nhắn, không truyền dữ liệu đi nơi nào khác.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="page-footer">
+    <p>© 2026 Hoshikaze Academy — Game giải đố demo. Chơi trên trình duyệt, không cần cài đặt.</p>
+    <p><a href="index.html">🎮 Quay lại trò chơi</a></p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    document.getElementById("contact-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var toast = document.getElementById("toast");
+      toast.textContent = "✦ Cảm ơn bạn! Lời nhắn đã được ghi nhận (demo).";
+      toast.classList.add("show");
+      setTimeout(function () { toast.classList.remove("show"); }, 2800);
+      this.reset();
+    });
+  </script>
+</body>
+</html>

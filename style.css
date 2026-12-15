@@ -490,6 +490,18 @@ a:focus-visible {
   color: #a7eaff;
 }
 
+.orbit-node--seven {
+  top: 2%;
+  right: 30%;
+  color: #a8c8ff;
+}
+
+.orbit-node--eight {
+  top: 54%;
+  right: 2%;
+  color: #ff9aaf;
+}
+
 .art-caption {
   position: absolute;
   right: 0;
@@ -632,6 +644,14 @@ a:focus-visible {
 
 .project-card--escape {
   --card-accent: #a9baff;
+}
+
+.project-card--hoshikaze {
+  --card-accent: #a8c8ff;
+}
+
+.project-card--yourname {
+  --card-accent: #ff9aaf;
 }
 
 .project-card:hover {
