@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên hệ với tôi</title>
+    <style>
+        form { max-width: 400px; margin: 20px auto; display: flex; flex-direction: column; gap: 10px; }
+        input, textarea { padding: 8px; width: 100%; box-sizing: border-box; }
+        button { padding: 10px; background-color: #2563eb; color: white; border: none; cursor: pointer; }
+        button:disabled { background-color: #ccc; }
+    </style>
+</head>
+<body>
+
+    <h2 style="text-align: center;">Contact Us</h2>
+    <form id="contact-form">
+        <!-- Tên biến phải khớp với {{...}} trong EmailJS Template -->
+        <input type="text" name="name" placeholder="Tên của bạn" required />
+        <input type="email" name="email" placeholder="Email của bạn" required />
+        <input type="text" name="title" placeholder="Tiêu đề" required />
+        <textarea name="message" rows="5" placeholder="Nội dung tin nhắn..." required></textarea>
+        
+        <button type="submit" id="submit-btn">Gửi tin nhắn</button>
+    </form>
+
+    <!-- 1. Nhúng thư viện EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <script type="text/javascript">
+        // 2. Khởi tạo EmailJS với Public Key của bạn
+        emailjs.init({
+            publicKey: "Y2R5Fopf3cNtV5ucCQ", // <-- Thay Public Key của bạn vào đây
+        });
+
+        // 3. Xử lý sự kiện gửi form
+        const form = document.getElementById('contact-form');
+        const submitBtn = document.getElementById('submit-btn');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); // Ngăn trang web tải lại khi bấm gửi
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Đang gửi...";
+
+            // Lấy dữ liệu từ form và gửi qua EmailJS
+            emailjs.sendForm(
+                'service_886fs5o',  // <-- Thay Service ID của bạn vào đây
+                'template_3kypr5e', // <-- Thay Template ID của bạn vào đây
+                this
+            )
+            .then(function() {
+                alert('Gửi tin nhắn thành công! Cảm ơn bạn.');
+                form.reset(); // Xóa sạch form sau khi gửi
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Gửi tin nhắn";
+            }, function(error) {
+                alert('Gửi tin nhắn thất bại: ' + JSON.stringify(error));
+                console.error('Lỗi:', error);
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Gửi tin nhắn";
+            });
+        });
+    </script>
+</body>
+</html>
