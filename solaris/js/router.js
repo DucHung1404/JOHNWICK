@@ -5,6 +5,9 @@
   const routes = [];
   const scrollMemory = {};
   let currentView = null;
+  let activeTransition = null;
+  let latestRender = 0;
+  let hasRendered = false;
 
   function defineRoutes(defs) {
     routes.length = 0;
@@ -31,6 +34,7 @@
   }
 
   function render() {
+    const renderId = ++latestRender;
     const hash = location.hash || '#/';
     const app = document.getElementById('app');
     if (!app) return;
@@ -44,6 +48,7 @@
 
     // Hàm thực thi việc thay đổi DOM
     const updateDOM = () => {
+      if (renderId !== latestRender) return;
       clear(app);
       const matched = match(hash);
       const viewName = matched ? matched.route.view : 'notFound';
@@ -61,15 +66,29 @@
       }
     };
 
-    // KÍCH HOẠT MORPH TRANSITION
-    if (document.startViewTransition) {
-      document.startViewTransition(() => updateDOM());
+    // Chỉ chuyển cảnh khi đã có nội dung cũ để chuyển đổi.
+    if (document.startViewTransition && hasRendered && !activeTransition) {
+      const transition = document.startViewTransition(() => updateDOM());
+      activeTransition = transition;
+      const reportTransitionError = (error) => {
+        if (error.name === 'AbortError' || error.message === 'Transition was skipped') return;
+        console.error('Solaris view transition failed.', error);
+      };
+      transition.ready.catch(reportTransitionError);
+      transition.updateCallbackDone.catch(reportTransitionError);
+      transition.finished
+        .catch(reportTransitionError)
+        .finally(() => {
+          if (activeTransition === transition) activeTransition = null;
+        });
     } else {
-      updateDOM(); // Fallback cho trình duyệt cũ
+      updateDOM();
     }
+    hasRendered = true;
 
     // Các tác vụ chạy sau khi render (Scroll, Nav active...)
     setTimeout(() => {
+      if (renderId !== latestRender) return;
       const saved = scrollMemory[hash];
       window.scrollTo(0, typeof saved === 'number' ? saved : 0);
 

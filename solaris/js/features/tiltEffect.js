@@ -1,5 +1,5 @@
 /**
- * Adds a smooth 3D tilt effect on mouse move for elements with class .planet-card
+ * Adds a smooth 3D tilt effect to planet and mission cards.
  */
 (function () {
   const S = window.SOLARIS;

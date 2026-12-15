@@ -412,7 +412,13 @@
     }[instrument];
     const name = $("#instrument-name"); const description = $("#instrument-description");
     if (name) name.textContent = info[0]; if (description) description.textContent = info[1];
-    $$('[data-instrument]').forEach((button) => { const active = button.dataset.instrument === instrument; button.classList.toggle("active", active); button.setAttribute("aria-selected", String(active)); });
+    $$('[data-instrument]').forEach((button) => {
+      const active = button.dataset.instrument === instrument;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-selected", String(active));
+      button.tabIndex = active ? 0 : -1;
+      if (active) $("#instrument-panel")?.setAttribute("aria-labelledby", button.id);
+    });
     saveProject();
   };
 
@@ -516,7 +522,22 @@
   bindRange("#instrument-volume", "instrumentVolume", "#instrument-volume-value"); bindRange("#brightness-control", "brightness", "#brightness-value"); bindRange("#release-control", "release", "#release-value");
 
   $$("[data-drum]").forEach((pad) => pad.addEventListener("pointerdown", () => playDrum(pad.dataset.drum)));
-  $$("[data-instrument]").forEach((button) => button.addEventListener("click", () => setInstrument(button.dataset.instrument)));
+  $$("[data-instrument]").forEach((button) => {
+    button.addEventListener("click", () => setInstrument(button.dataset.instrument));
+    button.addEventListener("keydown", (event) => {
+      const tabs = $$("[data-instrument]");
+      const index = tabs.indexOf(button);
+      const next = event.key === "ArrowRight" ? (index + 1) % tabs.length
+        : event.key === "ArrowLeft" ? (index - 1 + tabs.length) % tabs.length
+          : event.key === "Home" ? 0
+            : event.key === "End" ? tabs.length - 1
+              : -1;
+      if (next < 0) return;
+      event.preventDefault();
+      tabs[next].focus();
+      setInstrument(tabs[next].dataset.instrument);
+    });
+  });
   $("#octave-down")?.addEventListener("click", () => { project.octave = clamp(project.octave - 1, 2, 6); $("#octave-value").textContent = project.octave; renderPiano(); saveProject(); });
   $("#octave-up")?.addEventListener("click", () => { project.octave = clamp(project.octave + 1, 2, 6); $("#octave-value").textContent = project.octave; renderPiano(); saveProject(); });
   $("#piano")?.addEventListener("pointerdown", (event) => { const key = event.target.closest("[data-midi]"); if (key) playNote(Number(key.dataset.midi)); });

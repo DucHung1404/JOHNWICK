@@ -5,11 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="NEXA PC cung cấp linh kiện, PC gaming và máy tính văn phòng với cấu hình cân bằng, giá tham khảo theo thị trường.">
   <title>NEXA PC | Linh kiện &amp; PC theo đúng nhu cầu</title>
+  <link rel="canonical" href="https://duchung1404.github.io/johnwick.github.io/NEXA/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BDH Digital Hub">
+  <meta property="og:title" content="NEXA PC — Linh kiện và PC">
+  <meta property="og:description" content="Chọn linh kiện, PC gaming và cấu hình theo nhu cầu.">
+  <meta property="og:url" content="https://duchung1404.github.io/johnwick.github.io/NEXA/">
+  <meta property="og:image" content="https://duchung1404.github.io/johnwick.github.io/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261215.2">
+  <script src="script.js?v=20261215.1" defer></script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main-content">Đi đến nội dung chính</a>
@@ -151,11 +160,11 @@
           </div>
         </article>
 
-        <article class="product-card reveal" data-delay="1" data-category="cpu" data-name="AMD Ryzen 5 9600X" data-id="r59600x" data-price="6990000" data-image="images/AMD Ryzen 5 9600X.webp" data-spec="6 nhân 12 luồng · Boost 5.4GHz · AM5" data-description="CPU Zen 5 có hiệu năng đơn nhân mạnh, TDP 65W và nền tảng AM5 thuận lợi để nâng cấp lâu dài." data-old-price="7990000">
+        <article class="product-card reveal" data-delay="1" data-category="cpu" data-name="AMD Ryzen 5 9600X" data-id="r59600x" data-price="6990000" data-image="images/AMD%20Ryzen%205%209600X.png" data-spec="6 nhân 12 luồng · Boost 5.4GHz · AM5" data-description="CPU Zen 5 có hiệu năng đơn nhân mạnh, TDP 65W và nền tảng AM5 thuận lợi để nâng cấp lâu dài." data-old-price="7990000">
           <div class="product-media">
             <div class="product-tags"><span>ZEN 5</span><span>-13%</span></div>
             <button class="quick-view" type="button" aria-label="Xem nhanh Ryzen 5 9600X">XEM NHANH ↗</button>
-            <img src="images/AMD Ryzen 5 9600X.webp" alt="AMD Ryzen 5 9600X" loading="lazy">
+            <img src="images/AMD%20Ryzen%205%209600X.png" alt="AMD Ryzen 5 9600X" loading="lazy">
           </div>
           <div class="product-info">
             <span class="product-type">BỘ VI XỬ LÝ</span>
@@ -196,11 +205,11 @@
           </div>
         </article>
 
-        <article class="product-card reveal" data-category="memory" data-name="WD Black SN770 1TB NVMe Gen4" data-id="sn7701tb" data-price="1790000" data-image="images/WD Black SN770 1TB NVMe Gen4.png" data-spec="Đọc 5.150MB/s · PCIe 4.0 · 1TB" data-description="SSD NVMe Gen4 tốc độ cao cho hệ điều hành, ứng dụng và thư viện game, dung lượng 1TB dễ sử dụng." data-old-price="2190000">
+        <article class="product-card reveal" data-category="memory" data-name="WD Black SN770 1TB NVMe Gen4" data-id="sn7701tb" data-price="1790000" data-image="images/WD%20Black%20SN770%201TB%20NVMe%20Gen4.png" data-spec="Đọc 5.150MB/s · PCIe 4.0 · 1TB" data-description="SSD NVMe Gen4 tốc độ cao cho hệ điều hành, ứng dụng và thư viện game, dung lượng 1TB dễ sử dụng." data-old-price="2190000">
           <div class="product-media">
             <div class="product-tags"><span>GEN 4</span><span>-18%</span></div>
             <button class="quick-view" type="button" aria-label="Xem nhanh SSD WD Black">XEM NHANH ↗</button>
-            <img src="images/WD Black SN770 1TB NVMe Gen4.png" alt="WD Black SN770 1TB NVMe" loading="lazy">
+            <img src="images/WD%20Black%20SN770%201TB%20NVMe%20Gen4.png" alt="WD Black SN770 1TB NVMe" loading="lazy">
           </div>
           <div class="product-info">
             <span class="product-type">LƯU TRỮ</span>
@@ -276,11 +285,11 @@
 
         <div class="build-selector reveal" data-delay="1">
           <div class="build-tabs" role="tablist" aria-label="Chọn nhu cầu máy tính">
-            <button class="build-tab active" type="button" role="tab" aria-selected="true" data-build="office">Văn phòng</button>
-            <button class="build-tab" type="button" role="tab" aria-selected="false" data-build="gaming">Gaming 2K</button>
-            <button class="build-tab" type="button" role="tab" aria-selected="false" data-build="creator">Creator</button>
+            <button id="build-tab-office" class="build-tab active" type="button" role="tab" aria-selected="true" aria-controls="build-panel" tabindex="0" data-build="office">Văn phòng</button>
+            <button id="build-tab-gaming" class="build-tab" type="button" role="tab" aria-selected="false" aria-controls="build-panel" tabindex="-1" data-build="gaming">Gaming 2K</button>
+            <button id="build-tab-creator" class="build-tab" type="button" role="tab" aria-selected="false" aria-controls="build-panel" tabindex="-1" data-build="creator">Creator</button>
           </div>
-          <div class="build-card">
+          <div class="build-card" id="build-panel" role="tabpanel" aria-labelledby="build-tab-office" tabindex="0">
             <div class="build-topline"><span id="build-code">NEXA / WORK S</span><span class="build-stock">SẴN LẮP RÁP</span></div>
             <h3 id="build-title">Gọn, mượt và bền bỉ cho ngày làm việc.</h3>
             <ul id="build-specs">
@@ -326,7 +335,7 @@
       <div><h3>Hỗ trợ</h3><a href="lienhe.html">Tư vấn cấu hình</a><a href="lienhe.html#faq">Câu hỏi thường gặp</a><a href="lienhe.html#bao-hanh">Bảo hành</a></div>
       <div><h3>Kết nối</h3><a href="tel:19006789">1900&nbsp;6789</a><a href="mailto:hello@nexapc.vn">hello@nexapc.vn</a><p>T2–CN / 08:30–21:00</p></div>
     </div>
-    <div class="shell footer-bottom"><p>© 2026 NEXA PC. Website demo bán hàng.</p><div><a href="#">Chính sách riêng tư</a><a href="#">Điều khoản</a></div></div>
+    <div class="shell footer-bottom"><p>© 2026 NEXA PC. Website demo bán hàng.</p><div><span>Chính sách riêng tư</span><span>Điều khoản</span></div></div>
   </footer>
 
   <div class="page-overlay" hidden></div>

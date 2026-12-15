@@ -9,7 +9,7 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   padding: 8px 12px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: var(--fs-sm);
   font-family: var(--font-body);
   cursor: pointer;

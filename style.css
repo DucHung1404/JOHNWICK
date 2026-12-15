@@ -821,6 +821,10 @@ a:focus-visible {
   transition: color 180ms ease;
 }
 
+.topbar-contact-mobile {
+  display: none;
+}
+
 .footer-bottom a:hover {
   color: var(--lime);
 }
@@ -874,6 +878,23 @@ a:focus-visible {
 
   .topbar-cta {
     padding: 9px 13px;
+  }
+
+  .topbar-contact-mobile {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--lime);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .topbar-cta {
+    display: none;
   }
 
   .hero {
@@ -958,8 +979,8 @@ a:focus-visible {
   }
 
   .hero-art {
-    width: min(112%, 400px);
-    margin-inline: -6%;
+    width: min(100%, 400px);
+    margin-inline: auto;
   }
 
   .orbit-node {

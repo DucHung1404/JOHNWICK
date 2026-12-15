@@ -272,11 +272,26 @@
         const selected = item === tab;
         item.classList.toggle("active", selected);
         item.setAttribute("aria-selected", String(selected));
+        item.tabIndex = selected ? 0 : -1;
       });
+      document.querySelector("#build-panel").setAttribute("aria-labelledby", tab.id);
       document.querySelector("#build-code").textContent = build.code;
       document.querySelector("#build-title").textContent = build.title;
       document.querySelector("#build-price").textContent = formatPrice(build.price);
       document.querySelector("#build-specs").innerHTML = build.specs.map(([label, value]) => `<li><span>${label}</span><strong>${value}</strong></li>`).join("");
+    });
+    tab.addEventListener("keydown", (event) => {
+      const tabs = Array.from(document.querySelectorAll(".build-tab"));
+      const index = tabs.indexOf(tab);
+      const next = event.key === "ArrowRight" ? (index + 1) % tabs.length
+        : event.key === "ArrowLeft" ? (index - 1 + tabs.length) % tabs.length
+          : event.key === "Home" ? 0
+            : event.key === "End" ? tabs.length - 1
+              : -1;
+      if (next < 0) return;
+      event.preventDefault();
+      tabs[next].focus();
+      tabs[next].click();
     });
   });
   document.querySelector("#build-add")?.addEventListener("click", () => addToCart(buildProducts[activeBuild]));

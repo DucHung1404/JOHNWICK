@@ -13,8 +13,18 @@ if (contactForms.length > 0) {
     });
 
     contactForms.forEach((form) => {
+      const honeypot = document.createElement("input");
+      honeypot.type = "text";
+      honeypot.name = "website";
+      honeypot.className = "bdh-contact-honeypot";
+      honeypot.autocomplete = "off";
+      honeypot.tabIndex = -1;
+      honeypot.setAttribute("aria-hidden", "true");
+      form.append(honeypot);
+
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
+        if (honeypot.value.trim()) return;
 
         const button = form.querySelector("[type='submit']");
         const label = button.querySelector("[data-submit-label]");

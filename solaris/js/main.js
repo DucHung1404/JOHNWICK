@@ -33,7 +33,9 @@
     if (S.components.searchModal) S.components.searchModal.create();
 
     // Render page underneath intro (so it's ready when intro closes)
-    if (!location.hash) location.hash = '#/';
+    if (!location.hash) {
+      history.replaceState(null, '', `${location.pathname}${location.search}#/`);
+    }
     S.router.render();
 
     // Show intro AFTER page renders, on top of everything

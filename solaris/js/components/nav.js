@@ -48,7 +48,16 @@
     if (!nav || !toggle) return;
     nav.classList.toggle('nav--open', isOpen);
     toggle.setAttribute('aria-expanded', String(isOpen));
+    updateToggleLabel(toggle);
     document.body.classList.toggle('nav-open', isOpen);
+  }
+
+  function updateToggleLabel(toggle = qs('.nav__toggle')) {
+    if (!toggle) return;
+    const state = S.i18n.lang === 'vi'
+      ? (isOpen ? 'Đóng menu' : 'Mở menu')
+      : (isOpen ? 'Close menu' : 'Open menu');
+    toggle.setAttribute('aria-label', state);
   }
 
   function closeMenu() {
@@ -57,7 +66,10 @@
     const nav = qs('.nav');
     const toggle = qs('.nav__toggle');
     if (nav) nav.classList.remove('nav--open');
-    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    if (toggle) {
+      toggle.setAttribute('aria-expanded', 'false');
+      updateToggleLabel(toggle);
+    }
     document.body.classList.remove('nav-open');
   }
 
@@ -139,6 +151,7 @@
 
     const toggle = el('button', {
         class: 'nav__toggle', type: 'button', 'aria-expanded': 'false',
+        'aria-label': S.i18n.lang === 'vi' ? 'Mở menu' : 'Open menu',
         onclick: toggleMenu,
       }, [
         el('span', { class: 'nav__toggle-bar' }),
@@ -162,6 +175,7 @@
   function updateLangBtn() {
     const btn = qs('.nav__lang');
     if (btn) btn.textContent = `🌐 ${S.i18n.lang.toUpperCase()}`;
+    updateToggleLabel();
     
     const searchText = qs('.nav__search-text');
     if (searchText) searchText.textContent = S.i18n.lang === 'vi' ? 'Tìm kiếm...' : 'Search...';

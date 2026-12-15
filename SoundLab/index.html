@@ -5,8 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="SoundLab là phòng thu beat miễn phí trên trình duyệt với drum machine, piano, bass, guitar và synthesizer.">
   <title>SoundLab | Beat Studio trong trình duyệt</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+  <link rel="canonical" href="https://duchung1404.github.io/johnwick.github.io/SoundLab/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BDH Digital Hub">
+  <meta property="og:title" content="SoundLab — Beat Studio">
+  <meta property="og:description" content="Tạo beat trong trình duyệt với drum machine, piano, bass, guitar và synth.">
+  <meta property="og:url" content="https://duchung1404.github.io/johnwick.github.io/SoundLab/">
+  <meta property="og:image" content="https://duchung1404.github.io/johnwick.github.io/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css?v=20261215.2">
+  <script src="script.js?v=20261215.1" defer></script>
 </head>
 <body data-page="studio">
   <a class="skip-link" href="#main-content">Đi đến phòng thu</a>
@@ -123,12 +132,12 @@
 
       <div class="instrument-rack">
         <div class="instrument-tabs" role="tablist" aria-label="Chọn nhạc cụ">
-          <button class="active" type="button" role="tab" aria-selected="true" data-instrument="piano"><span>01</span>Piano</button>
-          <button type="button" role="tab" aria-selected="false" data-instrument="bass"><span>02</span>Bass</button>
-          <button type="button" role="tab" aria-selected="false" data-instrument="guitar"><span>03</span>Guitar</button>
-          <button type="button" role="tab" aria-selected="false" data-instrument="synth"><span>04</span>Synth</button>
+          <button id="instrument-tab-piano" class="active" type="button" role="tab" aria-selected="true" aria-controls="instrument-panel" tabindex="0" data-instrument="piano"><span>01</span>Piano</button>
+          <button id="instrument-tab-bass" type="button" role="tab" aria-selected="false" aria-controls="instrument-panel" tabindex="-1" data-instrument="bass"><span>02</span>Bass</button>
+          <button id="instrument-tab-guitar" type="button" role="tab" aria-selected="false" aria-controls="instrument-panel" tabindex="-1" data-instrument="guitar"><span>03</span>Guitar</button>
+          <button id="instrument-tab-synth" type="button" role="tab" aria-selected="false" aria-controls="instrument-panel" tabindex="-1" data-instrument="synth"><span>04</span>Synth</button>
         </div>
-        <div class="instrument-display">
+        <div class="instrument-display" id="instrument-panel" role="tabpanel" aria-labelledby="instrument-tab-piano" tabindex="0">
           <div><span>ACTIVE INSTRUMENT</span><strong id="instrument-name">ELECTRIC PIANO</strong><small id="instrument-description">Warm keys / soft attack</small></div>
           <div class="octave-control"><button id="octave-down" type="button" aria-label="Giảm octave">−</button><span>OCTAVE <b id="octave-value">4</b></span><button id="octave-up" type="button" aria-label="Tăng octave">+</button></div>
           <label class="sustain-toggle"><input id="sustain-control" type="checkbox"><span>SUSTAIN</span></label>

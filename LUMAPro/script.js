@@ -47,7 +47,7 @@
       [64,1],[64,1],[65,1],[67,1],[67,1],[65,1],[64,1],[62,1], [60,1],[60,1],[62,1],[64,1],[64,1.5],[62,.5],[62,2],
       [64,1],[64,1],[65,1],[67,1],[67,1],[65,1],[64,1],[62,1], [60,1],[60,1],[62,1],[64,1],[62,1.5],[60,.5],[60,2]
     ], "cover-ode", "Chủ đề finale của Symphony No. 9, chuyển sang Đô trưởng để người mới tập giai điệu tay phải."),
-    song("fur-elise", "Für Elise — Opening", "L. van Beethoven", "Bagatelle WoO 59 / opening motif", "A minor", 78, "BEGINNER / SHARP NOTES", "https://imslp.org/wiki/Bagatelle_in_A_minor,_WoO_59_(Beethoven,_Ludwig_van)", [
+    song("fur-elise", "Für Elise — Opening", "L. van Beethoven", "Bagatelle WoO 59 / opening motif", "A minor", 78, "BEGINNER / SHARP NOTES", "https://imslp.org/wiki/F%C3%BCr_Elise,_WoO_59_(Beethoven,_Ludwig_van)", [
       [76,.5],[75,.5],[76,.5],[75,.5],[76,.5],[71,.5],[74,.5],[72,.5],[69,1.5], [60,.5],[64,.5],[69,.5],[71,1.5],
       [64,.5],[68,.5],[71,.5],[72,1.5], [64,.5],[76,.5],[75,.5],[76,.5],[75,.5],[76,.5],[71,.5],[74,.5],[72,.5],[69,1.5]
     ], "cover-elise", "Mô-típ mở đầu nổi tiếng của Bagatelle WoO 59. Nốt Rê thăng được tô sáng để người mới dễ nhận."),

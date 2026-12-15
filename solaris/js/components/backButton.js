@@ -8,14 +8,7 @@
     btn = document.createElement('button');
     btn.id = 'global-back-btn';
     btn.className = 'global-back-btn';
-    // Icon mũi tên chỉ sang trái
-    btn.innerHTML = `
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="19" y1="12" x2="5" y2="12"></line>
-        <polyline points="12 19 5 12 12 5"></polyline>
-      </svg>
-      <span>Quay lại</span>
-    `;
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg><span></span>';
     
     btn.addEventListener('click', smartBack);
     document.body.appendChild(btn);
@@ -35,6 +28,9 @@
 
   function updateVisibility(hash) {
     if (!btn) return;
+    const label = S.i18n.lang === 'vi' ? 'Quay lại' : 'Back';
+    btn.setAttribute('aria-label', label);
+    btn.querySelector('span').textContent = label;
     // Ẩn nút khi ở Trang chủ
     if (hash === '#/' || hash === '' || hash === '#') {
       btn.classList.remove('is-visible');

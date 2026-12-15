@@ -27,6 +27,7 @@
               linkItem('#/sun', S.i18n.t('nav.sun')),
               linkItem('#/moons', S.i18n.t('nav.moons')),
               linkItem('#/missions', S.i18n.t('nav.missions')),
+              linkItem('lienhe.html', S.i18n.t('nav.contact')),
             ]),
           ]),
           el('div', { class: 'footer__col' }, [

@@ -168,14 +168,14 @@ kbd { min-width: 25px; display: inline-grid; place-items: center; margin-inline:
 .instrument-rack { background: #d9dad2; color: var(--black); border: 1px solid #eaebe5; }
 .instrument-tabs { display: grid; grid-template-columns: repeat(4, 1fr); background: #bfc1b8; }
 .instrument-tabs button { min-height: 54px; display: flex; align-items: center; gap: 12px; padding: 0 17px; border: 0; border-right: 1px solid #9fa29a; background: transparent; font: 800 11px var(--display); text-transform: uppercase; }
-.instrument-tabs button span { font: 700 6px var(--body); }
+.instrument-tabs button span { font: 700 9px var(--body); }
 .instrument-tabs button.active { color: var(--white); background: var(--black); }
 .instrument-tabs button.active span { color: var(--lime); }
 .instrument-display { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 20px 24px; border-bottom: 1px solid #adb0a8; }
 .instrument-display > div:first-child { display: grid; }
-.instrument-display > div:first-child span { color: #747970; font-size: 6px; font-weight: 800; letter-spacing: .14em; }
+.instrument-display > div:first-child span { color: #50564f; font-size: 10px; font-weight: 800; letter-spacing: .14em; }
 .instrument-display > div:first-child strong { font: 800 20px var(--display); }
-.instrument-display > div:first-child small { color: #747970; font-size: 7px; }
+.instrument-display > div:first-child small { color: #50564f; font-size: 10px; }
 .octave-control { display: flex; align-items: center; gap: 8px; }
 .octave-control button { width: 30px; height: 30px; border: 1px solid #989c93; background: transparent; }
 .octave-control span { font-size: 7px; font-weight: 800; }.octave-control b { font-size: 13px; }
@@ -191,7 +191,7 @@ kbd { min-width: 25px; display: inline-grid; place-items: center; margin-inline:
 .piano-key.black.active { color: var(--black); background: var(--orange); }
 .piano-key small { position: absolute; bottom: 30px; font-size: 5px; }
 .rack-controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 35px; padding: 20px 24px 25px; border-top: 1px solid #adb0a8; }
-.rack-controls label { margin: 0; }.rack-controls label span { color: #61665e; }.rack-controls b { color: var(--black); }
+.rack-controls label { margin: 0; }.rack-controls label span { color: #50564f; font-size: 9px; }.rack-controls b { color: var(--black); }
 .rack-controls input[type="range"] { background: #a6aaa1; }.rack-controls input[type="range"]::-webkit-slider-thumb { border-color: #d9dad2; }
 
 .export-section { padding-block: 90px; background: var(--purple); color: var(--black); }
@@ -210,7 +210,7 @@ kbd { min-width: 25px; display: inline-grid; place-items: center; margin-inline:
 .footer-main > p { color: var(--muted); font-size: 8px; }
 .footer-main > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 25px; }
 .footer-main > div a { color: #a4aaa5; font-size: 8px; text-transform: uppercase; }.footer-main > div a:hover { color: var(--lime); }
-.footer-bottom { min-height: 57px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); color: #626862; font-size: 7px; letter-spacing: .1em; }
+.footer-bottom { min-height: 57px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); color: #9aa19b; font-size: 9px; letter-spacing: .1em; }
 .footer-bottom a:hover { color: var(--white); }
 
 .audio-gate { position: fixed; z-index: 500; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(4,6,5,.92); backdrop-filter: blur(10px); }
