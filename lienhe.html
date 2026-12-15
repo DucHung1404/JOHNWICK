@@ -1,65 +1,87 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Liên hệ với tôi</title>
-    <style>
-        form { max-width: 400px; margin: 20px auto; display: flex; flex-direction: column; gap: 10px; }
-        input, textarea { padding: 8px; width: 100%; box-sizing: border-box; }
-        button { padding: 10px; background-color: #2563eb; color: white; border: none; cursor: pointer; }
-        button:disabled { background-color: #ccc; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a10">
+  <meta name="description" content="Liên hệ với Bùi Đức Hùng qua email hoặc biểu mẫu liên hệ.">
+  <title>Liên hệ — Bùi Đức Hùng</title>
+  <link rel="stylesheet" href="contact.css?v=20261215">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+  <script src="contact-form.js?v=20261215" defer></script>
 </head>
-<body>
+<body class="bdh-contact-page">
+  <header class="bdh-contact-topbar">
+    <a class="bdh-contact-brand" href="index.html">
+      <span class="bdh-contact-brand-mark" aria-hidden="true">B.</span>
+      <span>BDH DIGITAL HUB</span>
+    </a>
+    <a class="bdh-contact-back" href="index.html">Quay về HUB <span aria-hidden="true">↗</span></a>
+  </header>
 
-    <h2 style="text-align: center;">Contact Us</h2>
-    <form id="contact-form">
-        <!-- Tên biến phải khớp với {{...}} trong EmailJS Template -->
-        <input type="text" name="name" placeholder="Tên của bạn" required />
-        <input type="email" name="email" placeholder="Email của bạn" required />
-        <input type="text" name="title" placeholder="Tiêu đề" required />
-        <textarea name="message" rows="5" placeholder="Nội dung tin nhắn..." required></textarea>
-        
-        <button type="submit" id="submit-btn">Gửi tin nhắn</button>
-    </form>
+  <main>
+    <section class="bdh-contact-panel" id="contact" aria-labelledby="contact-title">
+      <div class="bdh-contact-inner">
+        <div class="bdh-contact-grid">
+          <div class="bdh-contact-copy">
+            <p class="bdh-contact-eyebrow">KẾT NỐI / CONTACT</p>
+            <h1 class="bdh-contact-title" id="contact-title">Cùng tạo nên<br><span>điều tiếp theo.</span></h1>
+            <p class="bdh-contact-lede">Bạn có ý tưởng, câu hỏi hay lời mời hợp tác? Hãy gửi mình một lời nhắn — mình rất vui được kết nối.</p>
 
-    <!-- 1. Nhúng thư viện EmailJS -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+            <div class="bdh-contact-details">
+              <div class="bdh-contact-detail">
+                <span class="bdh-contact-icon" aria-hidden="true">B.</span>
+                <span class="bdh-contact-detail-copy"><small>HỌ VÀ TÊN</small><strong>Bùi Đức Hùng</strong></span>
+              </div>
+              <div class="bdh-contact-detail">
+                <span class="bdh-contact-icon" aria-hidden="true">01</span>
+                <span class="bdh-contact-detail-copy"><small>NGÀY SINH</small><strong>14/04/2007</strong></span>
+              </div>
+              <div class="bdh-contact-detail">
+                <span class="bdh-contact-icon" aria-hidden="true">☎</span>
+                <span class="bdh-contact-detail-copy"><small>SỐ ĐIỆN THOẠI</small><strong>036xxxx897</strong></span>
+              </div>
+              <a class="bdh-contact-detail" href="mailto:buihung4869@gmail.com">
+                <span class="bdh-contact-icon" aria-hidden="true">@</span>
+                <span class="bdh-contact-detail-copy"><small>EMAIL</small><strong>buihung4869@gmail.com</strong></span>
+                <span class="bdh-contact-detail-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
 
-    <script type="text/javascript">
-        // 2. Khởi tạo EmailJS với Public Key của bạn
-        emailjs.init({
-            publicKey: "2R5Fopf3cNtV5ucCQ", // <-- Thay Public Key của bạn vào đây
-        });
+          <form class="bdh-email-form" data-emailjs-contact>
+            <div class="bdh-email-form-heading">
+              <strong>Gửi một lời nhắn</strong>
+              <span>EMAIL / 01</span>
+            </div>
+            <div class="bdh-email-fields">
+              <label>Họ và tên
+                <input type="text" name="name" placeholder="Tên của bạn" autocomplete="name" required>
+              </label>
+              <label>Email của bạn
+                <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+              </label>
+            </div>
+            <label>Tiêu đề
+              <input type="text" name="title" placeholder="Bạn muốn trao đổi về điều gì?" required>
+            </label>
+            <label>Nội dung
+              <textarea name="message" rows="5" placeholder="Viết lời nhắn của bạn..." required></textarea>
+            </label>
+            <button class="bdh-email-submit" type="submit">
+              <span data-submit-label>Gửi tin nhắn</span><span aria-hidden="true">↗</span>
+            </button>
+            <p class="bdh-email-status" data-form-status role="status" aria-live="polite"></p>
+            <p class="bdh-email-note">Biểu mẫu gửi tin nhắn qua EmailJS.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
 
-        // 3. Xử lý sự kiện gửi form
-        const form = document.getElementById('contact-form');
-        const submitBtn = document.getElementById('submit-btn');
-
-        form.addEventListener('submit', function(event) {
-            event.preventDefault(); // Ngăn trang web tải lại khi bấm gửi
-            submitBtn.disabled = true;
-            submitBtn.innerText = "Đang gửi...";
-
-            // Lấy dữ liệu từ form và gửi qua EmailJS
-            emailjs.sendForm(
-                'service_886fs5o',  // <-- Thay Service ID của bạn vào đây
-                'template_3kypr5e', // <-- Thay Template ID của bạn vào đây
-                this
-            )
-            .then(function() {
-                alert('Gửi tin nhắn thành công! Cảm ơn bạn.');
-                form.reset(); // Xóa sạch form sau khi gửi
-                submitBtn.disabled = false;
-                submitBtn.innerText = "Gửi tin nhắn";
-            }, function(error) {
-                alert('Gửi tin nhắn thất bại: ' + JSON.stringify(error));
-                console.error('Lỗi:', error);
-                submitBtn.disabled = false;
-                submitBtn.innerText = "Gửi tin nhắn";
-            });
-        });
-    </script>
+  <footer class="bdh-contact-footer">
+    <span>© 2026 BÙI ĐỨC HÙNG</span>
+    <a href="index.html">BDH DIGITAL HUB</a>
+  </footer>
 </body>
 </html>

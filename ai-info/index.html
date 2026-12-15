@@ -63,6 +63,11 @@
       position: sticky; top: 0; z-index: 50; display: grid; grid-template-columns: 260px minmax(280px, 520px) 260px; align-items: center;
       padding: 16px 32px; background: rgba(9, 9, 11, 0.78); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-subtle);
     }
+    .header-links { justify-self: end; display: flex; align-items: center; gap: 16px; }
+    .header-link { color: var(--text-secondary); font-size: .78rem; font-weight: 600; white-space: nowrap; transition: color .2s; }
+    .header-link:hover { color: var(--text-primary); }
+    .header-link--contact { color: var(--accent-cyan); }
+    .header-link--home-short { display: none; }
     .logo { display: flex; align-items: center; gap: 12px; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; letter-spacing: 0.5px; }
     .logo-icon { width: 32px; height: 32px; background: linear-gradient(135deg, var(--accent-violet), var(--accent-cyan)); border-radius: 8px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 15px rgba(139, 92, 246, 0.4); }
     .logo-icon svg { width: 20px; height: 20px; color: white; }
@@ -205,7 +210,7 @@
 
     /* ================= RESPONSIVE ================= */
     @media (max-width: 1024px) {
-      .header { grid-template-columns: 220px minmax(280px, 1fr) 110px; }
+      .header { grid-template-columns: 220px minmax(280px, 1fr) 170px; }
       .directory-layout { grid-template-columns: 1fr; }
       .sidebar { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
       .filter-list { flex-direction: row; flex-wrap: wrap; }
@@ -214,7 +219,11 @@
     }
     @media (max-width: 768px) {
       .header { grid-template-columns: 1fr auto; gap: 12px; padding: 12px 16px; }
-      .header .logo { font-size: 1.05rem; }
+      .header .logo { gap: 8px; font-size: .95rem; }
+      .header-links { grid-column: 2; grid-row: 1; gap: 9px; }
+      .header-link { font-size: .68rem; }
+      .header-link--home-full { display: none; }
+      .header-link--home-short { display: inline; }
       .header .search-bar { grid-column: 1 / -1; grid-row: 2; max-width: none; }
       .main { padding: 18px 16px 28px; }
       .hero { min-height: 300px; grid-template-columns: 1fr; align-content: end; padding: 28px 24px; }
@@ -247,7 +256,10 @@
         <input type="text" id="searchInput" placeholder="Tìm kiếm AI (VD: ChatGPT, DeepSeek, Midjourney...)" />
       </div>
 
-      <a href="../index.html" style="justify-self: end; color: var(--text-secondary); font-size: .78rem; font-weight: 600;">← Trang chủ</a>
+      <div class="header-links">
+        <a class="header-link header-link--contact" href="lienhe.html">Liên hệ</a>
+        <a class="header-link" href="../index.html"><span class="header-link--home-full">← Trang chủ</span><span class="header-link--home-short">← HUB</span></a>
+      </div>
     </header>
 
     <!-- MAIN CONTENT -->

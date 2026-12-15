@@ -34,7 +34,8 @@
         ]
         
       },
-      { label: 'nav.galaxies', hash: '#/galaxies' }
+      { label: 'nav.galaxies', hash: '#/galaxies' },
+      { label: 'nav.contact', hash: 'lienhe.html' }
     ];
   }
 

@@ -7,6 +7,9 @@
   <title>Hồ sơ &amp; hướng dẫn | Protocol 17</title>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
+  <link rel="stylesheet" href="../contact.css?v=20261215">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+  <script src="../contact-form.js?v=20261215" defer></script>
 </head>
 <body data-page="guide">
   <a class="skip-link" href="#main-content">Đi đến hồ sơ</a>
@@ -45,7 +48,35 @@
 
     <section class="design-notes"><div class="shell"><div class="guide-heading light"><span>04 / DESIGN NOTES</span><h2>Mọi câu đố đều<br><em>có logic nội tại.</em></h2></div><div class="note-columns"><p><strong>Không đoán mò bắt buộc.</strong> Mỗi mã số đều xuất hiện qua ít nhất một manh mối trực tiếp. Nhật ký giữ lại thông tin quan trọng để bạn không cần ghi ra giấy.</p><p><strong>Nhiều kết thúc có ý nghĩa.</strong> Bạn có thể chỉ tìm lối thoát, điều tra sự thật rồi công bố, hoặc xóa hồ sơ để bảo vệ thế giới khỏi tín hiệu.</p><p><strong>Riêng tư tuyệt đối.</strong> Tiến trình và thành tích chỉ được lưu bằng localStorage trên trình duyệt, không gửi lên máy chủ.</p></div></div></section>
 
-    <section class="contact-section" id="contact"><div class="shell contact-layout"><div class="contact-copy"><p class="eyebrow">CONTACT / BUG REPORT</p><h2>Tìm thấy lỗi<br><em>trong hồ sơ?</em></h2><p>Gửi báo lỗi, góp ý câu đố hoặc đề xuất căn phòng tiếp theo. Biểu mẫu sẽ mở ứng dụng email.</p><a href="mailto:case17@protocol-room.test">case17@protocol-room.test ↗</a></div><form class="contact-form" id="contact-form" novalidate><div class="form-head"><span>NEW TRANSMISSION</span><b>COM—17</b></div><div class="field-row"><label><span>Tên</span><input name="name" type="text" placeholder="Mật danh của bạn"><small></small></label><label><span>Email *</span><input name="email" type="email" placeholder="agent@email.com" required><small></small></label></div><label><span>Chủ đề *</span><select name="topic" required><option value="">Chọn chủ đề</option><option>Báo lỗi trò chơi</option><option>Góp ý câu đố</option><option>Đề xuất căn phòng</option><option>Khác</option></select><small></small></label><label><span>Nội dung *</span><textarea name="message" rows="5" placeholder="Mô tả thông tin cần truyền..." required></textarea><small></small></label><button type="submit">Gửi transmission <span>→</span></button></form></div></section>
+    <section class="bdh-contact-panel" id="contact" aria-labelledby="bdh-contact-title">
+      <div class="bdh-contact-inner">
+        <div class="bdh-contact-grid">
+          <div class="bdh-contact-copy">
+            <p class="bdh-contact-eyebrow">KẾT NỐI / CONTACT</p>
+            <h2 class="bdh-contact-title" id="bdh-contact-title">Cùng tạo nên<br><span>điều tiếp theo.</span></h2>
+            <p class="bdh-contact-lede">Bạn có ý tưởng, câu hỏi hay lời mời hợp tác? Hãy gửi mình một lời nhắn — mình rất vui được kết nối.</p>
+            <div class="bdh-contact-details">
+              <div class="bdh-contact-detail"><span class="bdh-contact-icon" aria-hidden="true">B.</span><span class="bdh-contact-detail-copy"><small>HỌ VÀ TÊN</small><strong>Bùi Đức Hùng</strong></span></div>
+              <div class="bdh-contact-detail"><span class="bdh-contact-icon" aria-hidden="true">01</span><span class="bdh-contact-detail-copy"><small>NGÀY SINH</small><strong>14/04/2007</strong></span></div>
+              <div class="bdh-contact-detail"><span class="bdh-contact-icon" aria-hidden="true">☎</span><span class="bdh-contact-detail-copy"><small>SỐ ĐIỆN THOẠI</small><strong>036xxxx897</strong></span></div>
+              <a class="bdh-contact-detail" href="mailto:buihung4869@gmail.com"><span class="bdh-contact-icon" aria-hidden="true">@</span><span class="bdh-contact-detail-copy"><small>EMAIL</small><strong>buihung4869@gmail.com</strong></span><span class="bdh-contact-detail-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <form class="bdh-email-form" data-emailjs-contact>
+            <div class="bdh-email-form-heading"><strong>Gửi một lời nhắn</strong><span>EMAIL / 01</span></div>
+            <div class="bdh-email-fields">
+              <label>Họ và tên<input type="text" name="name" placeholder="Tên của bạn" autocomplete="name" required></label>
+              <label>Email của bạn<input type="email" name="email" placeholder="you@example.com" autocomplete="email" required></label>
+            </div>
+            <label>Tiêu đề<input type="text" name="title" placeholder="Bạn muốn trao đổi về điều gì?" required></label>
+            <label>Nội dung<textarea name="message" rows="5" placeholder="Viết lời nhắn của bạn..." required></textarea></label>
+            <button class="bdh-email-submit" type="submit"><span data-submit-label>Gửi tin nhắn</span><span aria-hidden="true">↗</span></button>
+            <p class="bdh-email-status" data-form-status role="status" aria-live="polite"></p>
+            <p class="bdh-email-note">Biểu mẫu gửi tin nhắn qua EmailJS.</p>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="guide-footer"><div class="shell"><a class="case-brand" href="index.html"><span class="case-mark">17</span><span>PROTOCOL XVII<small>THE LAST SIGNAL</small></span></a><p>Original browser escape room.<br>Progress stored locally.</p><div><a href="#briefing">Briefing</a><a href="#hints">Gợi ý</a><a href="#endings">Kết thúc</a><a href="index.html">Chơi ngay</a></div></div><div class="shell footer-bottom"><span>CASE 17 / ARCHIVE 1973-B</span><span>© 2026 PROTOCOL ROOM</span><a href="#top">TOP ↑</a></div></footer>

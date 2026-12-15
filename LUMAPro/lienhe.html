@@ -8,6 +8,9 @@
   <title>Field Guide — Luma Keys</title>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
+  <link rel="stylesheet" href="../contact.css?v=20261215">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+  <script src="../contact-form.js?v=20261215" defer></script>
 </head>
 <body data-page="guide">
   <a class="skip-link" href="#main-content">Đi đến hướng dẫn</a>
@@ -28,7 +31,35 @@
 
     <section class="guide-section shell" id="privacy"><div class="guide-section-heading"><span class="eyebrow">04 / AUDIO &amp; PRIVACY</span><h2>Âm thanh tạo tại chỗ.<br><em>Không cần file thu.</em></h2></div><div class="privacy-grid"><article><span>WEB AUDIO</span><p>Nốt piano được tổng hợp bằng Web Audio API sau khi bạn bấm nút phát hoặc phím đàn. Trình duyệt yêu cầu tương tác trước khi bật tiếng.</p></article><article><span>NO UPLOADS</span><p>Không có tài khoản, analytics hay backend. Bản nhạc, thiết lập và thao tác được xử lý ngay trong tab trình duyệt.</p></article><article><span>PUBLIC DOMAIN</span><p>Tác phẩm cổ điển thuộc phạm vi công cộng; phần sắp xếp học tập là bản rút gọn riêng. Bản thu hiện đại có thể có bản quyền riêng.</p></article></div><div class="guide-cta"><p>Đã sẵn sàng thử nốt đầu tiên?</p><a href="index.html">Mở Luma Keys <span>↗</span></a></div></section>
 
-    <section class="contact-strip"><div class="shell"><span>LUMA KEYS / INTERACTIVE PIANO</span><span>HTML · CSS · JAVASCRIPT · WEB AUDIO API</span><a href="mailto:hello@lumakeys.studio">Gửi góp ý ↗</a></div></section>
+    <section class="bdh-contact-panel" id="contact" aria-labelledby="bdh-contact-title">
+      <div class="bdh-contact-inner">
+        <div class="bdh-contact-grid">
+          <div class="bdh-contact-copy">
+            <p class="bdh-contact-eyebrow">KẾT NỐI / CONTACT</p>
+            <h2 class="bdh-contact-title" id="bdh-contact-title">Cùng tạo nên<br><span>điều tiếp theo.</span></h2>
+            <p class="bdh-contact-lede">Bạn có ý tưởng, câu hỏi hay lời mời hợp tác? Hãy gửi mình một lời nhắn — mình rất vui được kết nối.</p>
+            <div class="bdh-contact-details">
+              <div class="bdh-contact-detail"><span class="bdh-contact-icon" aria-hidden="true">B.</span><span class="bdh-contact-detail-copy"><small>HỌ VÀ TÊN</small><strong>Bùi Đức Hùng</strong></span></div>
+              <div class="bdh-contact-detail"><span class="bdh-contact-icon" aria-hidden="true">01</span><span class="bdh-contact-detail-copy"><small>NGÀY SINH</small><strong>14/04/2007</strong></span></div>
+              <div class="bdh-contact-detail"><span class="bdh-contact-icon" aria-hidden="true">☎</span><span class="bdh-contact-detail-copy"><small>SỐ ĐIỆN THOẠI</small><strong>036xxxx897</strong></span></div>
+              <a class="bdh-contact-detail" href="mailto:buihung4869@gmail.com"><span class="bdh-contact-icon" aria-hidden="true">@</span><span class="bdh-contact-detail-copy"><small>EMAIL</small><strong>buihung4869@gmail.com</strong></span><span class="bdh-contact-detail-arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <form class="bdh-email-form" data-emailjs-contact>
+            <div class="bdh-email-form-heading"><strong>Gửi một lời nhắn</strong><span>EMAIL / 01</span></div>
+            <div class="bdh-email-fields">
+              <label>Họ và tên<input type="text" name="name" placeholder="Tên của bạn" autocomplete="name" required></label>
+              <label>Email của bạn<input type="email" name="email" placeholder="you@example.com" autocomplete="email" required></label>
+            </div>
+            <label>Tiêu đề<input type="text" name="title" placeholder="Bạn muốn trao đổi về điều gì?" required></label>
+            <label>Nội dung<textarea name="message" rows="5" placeholder="Viết lời nhắn của bạn..." required></textarea></label>
+            <button class="bdh-email-submit" type="submit"><span data-submit-label>Gửi tin nhắn</span><span aria-hidden="true">↗</span></button>
+            <p class="bdh-email-status" data-form-status role="status" aria-live="polite"></p>
+            <p class="bdh-email-note">Biểu mẫu gửi tin nhắn qua EmailJS.</p>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="page-footer guide-footer"><div class="shell"><a class="brand" href="index.html"><span class="brand-symbol"><img src="LOGO/LUMAPro.png" alt=""></span><span>LUMA<small>KEYS / BEGINNER PIANO</small></span></a><p>Play the note. See the note. Hear the note.</p><a href="#top">Lên đầu trang ↑</a></div></footer>
 </body>

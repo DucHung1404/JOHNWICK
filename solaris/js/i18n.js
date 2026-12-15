@@ -7,6 +7,7 @@
   const DICT = {
     en: {
       'nav.galaxies': 'Galaxies',
+      'nav.contact': 'Contact',
       'nav.home': 'Home', 'nav.sun': 'Sun', 'nav.planets': 'Planets', 'nav.dwarf': 'Dwarf Planets', 'nav.moons': 'Moons', 'nav.missions': 'Missions', 'nav.history': 'History', 'nav.explore': 'Explore', 'nav.skip': 'Skip to main content',
       'nav.worlds': 'Worlds',
       'intro.line1': 'For 4.6 billion years...',
@@ -46,6 +47,7 @@
     },
     vi: {
       'nav.galaxies': 'Thiên hà',
+      'nav.contact': 'Liên hệ',
       'nav.home': 'Trang chủ', 'nav.sun': 'Mặt Trời', 'nav.planets': 'Hành tinh', 'nav.dwarf': 'Hành tinh lùn', 'nav.moons': 'Vệ tinh', 'nav.missions': 'Sứ mệnh', 'nav.history': 'Lịch sử', 'nav.explore': 'Khám phá', 'nav.skip': 'Bỏ qua để đến nội dung chính',
       'nav.worlds': 'Thế giới',
       'intro.line1': 'Trong suốt 4,6 tỷ năm qua...',
