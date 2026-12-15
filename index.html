@@ -3,138 +3,173 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Tổng hợp các dự án web của Bùi Đức Hùng">
-  <title>BDH — Project Archive</title>
+  <meta name="theme-color" content="#090a10">
+  <meta name="description" content="Khám phá sáu thế giới số của Bùi Đức Hùng — AI, thiên văn, công nghệ, âm nhạc và trò chơi.">
+  <title>BDH — Digital Worlds</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
+  <div class="site-glow site-glow--one" aria-hidden="true"></div>
+  <div class="site-glow site-glow--two" aria-hidden="true"></div>
 
   <header class="topbar">
-    <a class="wordmark" href="#top" aria-label="BDH Project Archive">
-      <span class="wordmark-mark" id="dautrang">B</span>
-      <span>CÁC TÁC PHẨM CỦA <strong>BDH</strong></span>
+    <a class="brand" href="#top" aria-label="BDH Digital Hub — về đầu trang">
+      <span class="brand-mark">B<span>.</span></span>
+      <span class="brand-name">BDH <span>DIGITAL HUB</span></span>
     </a>
-    <nav class="topnav" aria-label="Danh sách dự án">
+
+    <nav class="topnav" aria-label="Điều hướng chính">
+      <a href="#projects">Dự án</a>
       <a href="#ai-info">AI</a>
-      <a href="#solaris">SOLARIS</a>
-      <a href="#nexa">NEXA</a>
-      <a href="#soundlab">SoundLab</a>
-      <a href="#lumapro">LUMAPro</a>
-      <a href="#escape-room">Escape Room</a>
+      <a href="#solaris">Không gian</a>
+      <a href="#soundlab">Âm nhạc</a>
     </nav>
+
+    <a class="topbar-cta" href="#projects">Khám phá <span aria-hidden="true">↘</span></a>
   </header>
 
   <main>
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-meta">
-        <span>PROJECT ARCHIVE</span>
-        <span>2026 / VIETNAM</span>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> Một góc nhỏ của những điều lớn lao</p>
+        <h1 id="hero-title">Một hub.<br><span>Sáu thế giới.</span></h1>
+        <p class="hero-description">Chào mừng đến với không gian số của mình — nơi công nghệ, sáng tạo và những sở thích rất khác nhau cùng tồn tại.</p>
+        <div class="hero-actions">
+          <a class="button button--primary" href="#projects">Dạo quanh các dự án <span aria-hidden="true">↘</span></a>
+          <span class="hero-note">Thiết kế &amp; phát triển<br>bởi Bùi Đức Hùng</span>
+        </div>
+        <div class="hero-stats" aria-label="Thống kê dự án">
+          <div><strong>06</strong><span>Dự án</span></div>
+          <span class="stats-divider" aria-hidden="true"></span>
+          <div><strong>∞</strong><span>Ý tưởng mới</span></div>
+          <span class="stats-caption">ĐANG MỞ RỘNG <span aria-hidden="true">↗</span></span>
+        </div>
       </div>
-      <h1 id="hero-title">Thiết kế trải nghiệm.<br><em>Xây dựng sản phẩm.</em></h1>
-      <div class="hero-bottom">
-        <p>Một không gian tổng hợp các dự án web tương tác được tạo và phát triển bởi Bùi Đức Hùng.</p>
-        <a class="hero-scroll" href="#projects">
-          <span>Khám phá dự án</span>
-          <span aria-hidden="true">↓</span>
-        </a>
+
+      <div class="hero-art" role="img" aria-label="Minh họa sáu dự án xoay quanh BDH Digital Hub">
+        <div class="art-glow" aria-hidden="true"></div>
+        <div class="orbit orbit--outer" aria-hidden="true"></div>
+        <div class="orbit orbit--inner" aria-hidden="true"></div>
+        <div class="orbit orbit--tilted" aria-hidden="true"></div>
+        <div class="orbit-core"><span>BDH</span><i></i></div>
+        <span class="orbit-node orbit-node--one" aria-hidden="true">AI</span>
+        <span class="orbit-node orbit-node--two" aria-hidden="true">✦</span>
+        <span class="orbit-node orbit-node--three" aria-hidden="true">♫</span>
+        <span class="orbit-node orbit-node--four" aria-hidden="true">⌘</span>
+        <span class="orbit-node orbit-node--five" aria-hidden="true">◈</span>
+        <span class="orbit-node orbit-node--six" aria-hidden="true">↗</span>
+        <div class="art-caption"><span>ONE HUB</span><span class="art-caption-line"></span><span>MANY WORLDS</span></div>
+        <span class="art-index">01 — 06</span>
       </div>
+
+      <a class="scroll-cue" href="#projects"><span>CUỘN ĐỂ KHÁM PHÁ</span><span aria-hidden="true">↓</span></a>
+      <div class="hero-coordinate" aria-hidden="true">10° 49' 12.0"N &nbsp; 106° 37' 12.0"E</div>
     </section>
 
-    <section class="projects" id="projects" aria-label="Các dự án">
-
-      <article class="project-row" id="ai-info">
-        <div class="project-copy">
-          <div class="project-index"><span>01</span><span>Artificial Intelligence</span></div>
-          <h2>Thông tin về<br><em>các AI</em></h2>
-          <p>Tìm hiểu và theo dõi các công nghệ trí tuệ nhân tạo, mô hình ngôn ngữ và xu hướng phát triển mới nhất.</p>
-          <a class="project-link" href="ai-info/index.html">Mở dự án <span aria-hidden="true">↗</span></a>
+    <section class="projects-section" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow section-eyebrow"><span>01</span> THE COLLECTION</p>
+          <h2 id="projects-title">Chọn một thế giới<br><span>để khám phá.</span></h2>
         </div>
-        <a class="project-visual" href="ai-info/index.html" aria-label="Mở dự án Thông tin về các AI">
-          <div class="visual-grid"></div>
-          <img class="project-logo" src="ai-info/images/LOGO/AIInfo.png" alt="Logo AI INFO">
-          <span class="visual-number">01</span>
-        </a>
-      </article>
+        <p class="section-intro">Mỗi dự án là một ý tưởng được phát triển thành trải nghiệm riêng. Chọn điểm đến của bạn.</p>
+      </div>
 
-      <article class="project-row project-row--reverse" id="solaris">
-        <div class="project-copy">
-          <div class="project-index"><span>02</span><span>Astronomy / Data</span></div>
-          <h2>Solaris</h2>
-          <p>Hành trình khám phá Hệ Mặt Trời bằng mô hình tương tác, dữ liệu thiên văn và không gian trực quan nhiều chiều.</p>
-          <a class="project-link" href="solaris/index.html">Mở dự án <span aria-hidden="true">↗</span></a>
-        </div>
-        <a class="project-visual" href="solaris/index.html" aria-label="Mở dự án SOLARIS">
-          <div class="visual-grid"></div>
-          <img class="project-logo" src="solaris/images/LOGO/SoLaR1S.png" alt="Logo SOLARIS">
-          <span class="visual-number">02</span>
-        </a>
-      </article>
+      <div class="project-grid">
+        <article class="project-card project-card--ai" id="ai-info">
+          <a class="project-art" href="ai-info/index.html" aria-label="Mở dự án AI INFO">
+            <img src="ai-info/images/LOGO/AIInfo.png" alt="" loading="lazy" decoding="async">
+            <span class="art-tag">01 <i> / 06</i></span>
+            <span class="art-open" aria-hidden="true">↗</span>
+          </a>
+          <div class="project-details">
+            <p class="project-category">AI <span> / </span> KNOWLEDGE</p>
+            <h3>AI INFO</h3>
+            <p class="project-description">Khám phá các mô hình AI, công cụ thông minh và những chuyển động mới của công nghệ.</p>
+            <a class="project-link" href="ai-info/index.html">Khám phá dự án <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
 
-      <article class="project-row" id="nexa">
-        <div class="project-copy">
-          <div class="project-index"><span>03</span><span>Technology / Store</span></div>
-          <h2>NEXA</h2>
-          <p>Cửa hàng công nghệ với linh kiện máy tính, thiết bị hiện đại và trải nghiệm lựa chọn sản phẩm trực quan.</p>
-          <a class="project-link" href="NEXA/index.html">Mở dự án <span aria-hidden="true">↗</span></a>
-        </div>
-        <a class="project-visual" href="NEXA/index.html" aria-label="Mở dự án NEXA">
-          <div class="visual-grid"></div>
-          <img class="project-logo" src="NEXA/LOGO/NEXA.png" alt="Logo NEXA">
-          <span class="visual-number">03</span>
-        </a>
-      </article>
+        <article class="project-card project-card--solaris" id="solaris">
+          <a class="project-art" href="solaris/index.html" aria-label="Mở dự án SOLARIS">
+            <img src="solaris/images/LOGO/SoLaR1S.png" alt="" loading="lazy" decoding="async">
+            <span class="art-tag">02 <i> / 06</i></span>
+            <span class="art-open" aria-hidden="true">↗</span>
+          </a>
+          <div class="project-details">
+            <p class="project-category">SPACE <span> / </span> EXPLORATION</p>
+            <h3>SOLARIS</h3>
+            <p class="project-description">Du hành qua Hệ Mặt Trời với mô hình tương tác và những câu chuyện thiên văn.</p>
+            <a class="project-link" href="solaris/index.html">Khám phá dự án <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
 
-      <article class="project-row project-row--reverse" id="soundlab">
-        <div class="project-copy">
-          <div class="project-index"><span>04</span><span>Music / Audio</span></div>
-          <h2>SoundLab</h2>
-          <p>Nền tảng âm nhạc trực tuyến dành cho việc khám phá, nghe và tương tác với những bản nhạc yêu thích.</p>
-          <a class="project-link" href="SoundLab/index.html">Mở dự án <span aria-hidden="true">↗</span></a>
-        </div>
-        <a class="project-visual" href="SoundLab/index.html" aria-label="Mở dự án SoundLab">
-          <div class="visual-grid"></div>
-          <img class="project-logo" src="SoundLab/LOGO/soundlab.png" alt="Logo SoundLab">
-          <span class="visual-number">04</span>
-        </a>
-      </article>
+        <article class="project-card project-card--nexa" id="nexa">
+          <a class="project-art" href="NEXA/index.html" aria-label="Mở dự án NEXA">
+            <img src="NEXA/LOGO/NEXA.png" alt="" loading="lazy" decoding="async">
+            <span class="art-tag">03 <i> / 06</i></span>
+            <span class="art-open" aria-hidden="true">↗</span>
+          </a>
+          <div class="project-details">
+            <p class="project-category">TECH <span> / </span> GEAR</p>
+            <h3>NEXA</h3>
+            <p class="project-description">Một cửa hàng công nghệ dành cho những người luôn muốn cỗ máy của mình tốt hơn.</p>
+            <a class="project-link" href="NEXA/index.html">Khám phá dự án <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
 
-      <article class="project-row" id="lumapro">
-        <div class="project-copy">
-          <div class="project-index"><span>05</span><span>Music / Education</span></div>
-          <h2>LUMA<em>Pro</em></h2>
-          <p>Piano tương tác chuyên nghiệp, hỗ trợ người mới luyện tập nốt nhạc, tiết tấu và các bản nhạc cơ bản.</p>
-          <a class="project-link" href="LUMAPro/index.html">Mở dự án <span aria-hidden="true">↗</span></a>
-        </div>
-        <a class="project-visual" href="LUMAPro/index.html" aria-label="Mở dự án LUMAPro">
-          <div class="visual-grid"></div>
-          <img class="project-logo" src="LUMAPro/LOGO/LUMAPro.png" alt="Logo LUMAPro">
-          <span class="visual-number">05</span>
-        </a>
-      </article>
+        <article class="project-card project-card--soundlab" id="soundlab">
+          <a class="project-art" href="SoundLab/index.html" aria-label="Mở dự án SoundLab">
+            <img src="SoundLab/LOGO/soundlab.png" alt="" loading="lazy" decoding="async">
+            <span class="art-tag">04 <i> / 06</i></span>
+            <span class="art-open" aria-hidden="true">↗</span>
+          </a>
+          <div class="project-details">
+            <p class="project-category">MUSIC <span> / </span> DISCOVERY</p>
+            <h3>SOUNDLAB</h3>
+            <p class="project-description">Một nơi để thả mình vào âm nhạc, tìm những giai điệu mới và nhấn play.</p>
+            <a class="project-link" href="SoundLab/index.html">Khám phá dự án <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
 
-      <article class="project-row project-row--reverse" id="escape-room">
-        <div class="project-copy">
-          <div class="project-index"><span>06</span><span>Game / Puzzle</span></div>
-          <h2>Escape Room</h2>
-          <p>Một thử thách giải đố nơi người chơi quan sát môi trường, thu thập manh mối và tìm đường thoát.</p>
-          <a class="project-link" href="EscapeRoom/index.html">Mở dự án <span aria-hidden="true">↗</span></a>
-        </div>
-        <a class="project-visual" href="EscapeRoom/index.html" aria-label="Mở dự án Escape Room">
-          <div class="visual-grid"></div>
-          <img class="project-logo" src="EscapeRoom/LOGO/EscapeRoom.png" alt="Logo Escape Room">
-          <span class="visual-number">06</span>
-        </a>
-      </article>
+        <article class="project-card project-card--lumapro" id="lumapro">
+          <a class="project-art" href="LUMAPro/index.html" aria-label="Mở dự án LUMAPro">
+            <img src="LUMAPro/LOGO/LUMAPro.png" alt="" loading="lazy" decoding="async">
+            <span class="art-tag">05 <i> / 06</i></span>
+            <span class="art-open" aria-hidden="true">↗</span>
+          </a>
+          <div class="project-details">
+            <p class="project-category">LEARN <span> / </span> PIANO</p>
+            <h3>LUMAPRO</h3>
+            <p class="project-description">Bắt đầu hành trình chơi piano với nhịp điệu trực quan và cách học đầy cảm hứng.</p>
+            <a class="project-link" href="LUMAPro/index.html">Khám phá dự án <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
 
+        <article class="project-card project-card--escape" id="escape-room">
+          <a class="project-art" href="EscapeRoom/index.html" aria-label="Mở dự án Escape Room">
+            <img src="EscapeRoom/LOGO/EscapeRoom.png" alt="" loading="lazy" decoding="async">
+            <span class="art-tag">06 <i> / 06</i></span>
+            <span class="art-open" aria-hidden="true">↗</span>
+          </a>
+          <div class="project-details">
+            <p class="project-category">GAME <span> / </span> PUZZLE</p>
+            <h3>ESCAPE ROOM</h3>
+            <p class="project-description">Quan sát, ghép manh mối và tìm lối thoát trong một căn phòng đầy bí ẩn.</p>
+            <a class="project-link" href="EscapeRoom/index.html">Khám phá dự án <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <p>© 2026 Bùi Đức Hùng</p>
-    <p>Designed &amp; built as a personal archive</p>
-    <a href="#dautrang">Lên đầu trang ↑</a>
+  <footer class="footer" id="about">
+    <a class="footer-brand" href="#top"><span class="brand-mark">B<span>.</span></span> BDH DIGITAL HUB</a>
+    <p>Một nơi kết nối những điều mình yêu thích.</p>
+    <div class="footer-bottom">
+      <span>© 2026 BÙI ĐỨC HÙNG</span>
+      <a href="#top">VỀ ĐẦU TRANG <span aria-hidden="true">↑</span></a>
+    </div>
   </footer>
 </body>
 </html>
