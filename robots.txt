@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://duchung1404.github.io/johnwick.github.io/sitemap.xml
+Sitemap: https://duchung1404.github.io/JOHNWICK/sitemap.xml
