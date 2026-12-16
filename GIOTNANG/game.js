@@ -90,10 +90,10 @@ const Sound = {
 
 /* ---------------- Speakers ---------------- */
 const SPEAKERS = {
-  mc: { name: "Minh Anh", role: "Em gái của Hạ · Nhà báo", portrait: "images/minh-anh.png", color: "#a9c8ff" },
-  ghost: { name: "Hạ", role: "Oán linh", portrait: "images/ghost.png", color: "#ff707e", ghost: true },
-  memory: { name: "Hạ", role: "Trong ký ức", portrait: "images/ha-alive.png", color: "#ffc978" },
-  narrator: { name: "Đêm mưa", role: "Hiện trường", portrait: "images/cafe.png", color: "#9aa3b5" }
+  mc: { name: "Minh Anh", role: "Em gái của Hạ · Nhà báo", portrait: "images/minh-anh.webp", color: "#a9c8ff" },
+  ghost: { name: "Hạ", role: "Oán linh", portrait: "images/ghost.webp", color: "#ff707e", ghost: true },
+  memory: { name: "Hạ", role: "Trong ký ức", portrait: "images/ha-alive.webp", color: "#ffc978" },
+  narrator: { name: "Đêm mưa", role: "Hiện trường", portrait: "images/cafe.webp", color: "#9aa3b5" }
 };
 
 /* ---------------- Case data ---------------- */
@@ -182,17 +182,17 @@ const CLUES = {
 
 const SUSPECTS = [
   {
-    id: "s1", name: "Hoàng Mỹ Lam", relation: "Bạn thân · Bạn hát đôi của Hạ", portrait: "images/suspect-s1.png",
+    id: "s1", name: "Hoàng Mỹ Lam", relation: "Bạn thân · Bạn hát đôi của Hạ", portrait: "images/suspect-s1.webp",
     facts: "Từng tranh cãi với Hạ vào chiều xảy ra vụ án vì lịch diễn và bài hát mới. Có tin nhắn nặng lời bị lưu trong hồ sơ.",
     note: "Cần đối chiếu thời gian biểu và bằng chứng ngoại phạm trước khi kết luận."
   },
   {
-    id: "s2", name: "Vũ Đăng Khôi", relation: "Anh nuôi · Người cùng điều hành quán", portrait: "images/suspect-s2.png",
+    id: "s2", name: "Vũ Đăng Khôi", relation: "Anh nuôi · Người cùng điều hành quán", portrait: "images/suspect-s2.webp",
     facts: "Giữ chìa khóa quán, phụ trách sổ sách, bảo hiểm và tiền mặt. Là người lo tang lễ và hỗ trợ gia đình Hạ suốt nhiều năm.",
     note: "Hồ sơ tài chính của quán có nhiều trang bị thiếu."
   },
   {
-    id: "s3", name: "Trần Hoàng Bảo", relation: "Người yêu cũ của Hạ", portrait: "images/suspect-s3.png",
+    id: "s3", name: "Trần Hoàng Bảo", relation: "Người yêu cũ của Hạ", portrait: "images/suspect-s3.webp",
     facts: "Từng nhiều lần tìm đến quán sau khi chia tay và gửi tin nhắn níu kéo. Có mặt gần khu vực trong ngày xảy ra vụ án.",
     note: "Cần kiểm tra lộ trình và các mốc thời gian từ hồ sơ ngoại chứng."
   },
@@ -212,7 +212,7 @@ const REVEAL = {
 
 const ROOMS = [
   {
-    id: "cafe", name: "Quán Giọt Nắng", icon: "☕", image: "images/cafe.png", blurb: "Sân khấu và những vị khách cuối cùng",
+    id: "cafe", name: "Quán Giọt Nắng", icon: "☕", image: "images/cafe.webp", blurb: "Sân khấu và những vị khách cuối cùng",
     hotspots: [
       { id: "stage", icon: "🎤", label: "Micro trên sân khấu", x: 35, y: 48, clue: "c1", scare: { kind: "flicker", text: "HÁT NỮA ĐI...", cost: 8 } },
       { id: "photo-wall", icon: "🖼️", label: "Tường ảnh cũ", x: 24, y: 38, clue: "c2" },
@@ -230,7 +230,7 @@ const ROOMS = [
     ]
   },
   {
-    id: "room", name: "Phòng của Hạ", icon: "🕯️", image: "images/room-ha.png", blurb: "Nhật ký, hộp quà và những điều chưa nói",
+    id: "room", name: "Phòng của Hạ", icon: "🕯️", image: "images/room-ha.webp", blurb: "Nhật ký, hộp quà và những điều chưa nói",
     hotspots: [
       { id: "desk-diary", icon: "📓", label: "Bàn học và nhật ký", x: 22, y: 72, clue: "c5" },
       { id: "gift-box", icon: "🎁", label: "Hộp quà dưới giường", x: 58, y: 84, clue: "c6" },
@@ -248,7 +248,7 @@ const ROOMS = [
     ]
   },
   {
-    id: "fire", name: "Kho bếp cháy đen", icon: "🔥", image: "images/fire-scene.png", blurb: "Nơi kết luận cũ bắt đầu sụp đổ",
+    id: "fire", name: "Kho bếp cháy đen", icon: "🔥", image: "images/fire-scene.webp", blurb: "Nơi kết luận cũ bắt đầu sụp đổ",
     hotspots: [
       { id: "stage-floor", icon: "🔥", label: "Sàn cháy dưới sân khấu", x: 42, y: 88, clue: "c9" },
       { id: "storage-shelf", icon: "🛢️", label: "Kệ kho bếp", x: 9, y: 57, clue: "c10" },
@@ -266,7 +266,7 @@ const ROOMS = [
     ]
   },
   {
-    id: "trial", name: "Đối chiếu hồ sơ", icon: "⚖️", image: "images/cafe.png", blurb: "Gọi tên người phải chịu trách nhiệm",
+    id: "trial", name: "Đối chiếu hồ sơ", icon: "⚖️", image: "images/cafe.webp", blurb: "Gọi tên người phải chịu trách nhiệm",
     hotspots: [
       {
         id: "case-board", icon: "🧩", label: "Bảng đối chiếu chứng cứ", x: 50, y: 50,
@@ -517,7 +517,7 @@ function queueBeatIfNeeded() {
 function clueBodyHtml(clue) {
   let html = `<div class="evidence-paper"><b>CHỨNG CỨ · ${clue.title}</b><p>${clue.text}</p><p class="evidence-key">${clue.key}</p></div>`;
   if (clue.memory) {
-    html += `<div class="memory-box"><img src="images/ha-alive.png" alt="Hạ trong ký ức"><div><b>${clue.memory.title}</b><p>${clue.memory.text}</p></div></div>`;
+    html += `<div class="memory-box"><img src="images/ha-alive.webp" alt="Hạ trong ký ức"><div><b>${clue.memory.title}</b><p>${clue.memory.text}</p></div></div>`;
   }
   html += `<div class="insight-box">Minh Anh ghi vào nhật ký: “Mỗi thứ tìm được ở đây đều làm ngọn nến cháy vững hơn một chút.”</div>`;
   return html;
@@ -598,7 +598,7 @@ function showEnding(correct) {
     Sound.play("memory");
     $("#ending-kicker").textContent = "SỰ THẬT ĐƯỢC GỌI TÊN";
     $("#ending-title").textContent = "BÌNH MINH SAU CƠN MƯA";
-    $("#ending-img").src = "images/ha-alive.png";
+    $("#ending-img").src = "images/ha-alive.webp";
     $("#ending-img").alt = "Hạ trong ký ức";
     $("#ending-text").textContent = REVEAL.text + " Minh Anh nộp toàn bộ nhật ký cho cơ quan điều tra. Vụ án được mở lại, và lần đầu tiên sau mười năm, tên của Hạ không còn nằm dưới hai chữ “tai nạn”.";
     $("#ending-quote").textContent = REVEAL.quote;
