@@ -70,12 +70,14 @@ const Sound = {
   scare(kind) {
     if (this.muted || !this.ensure()) return;
     if (kind === "flash") {
-      this.noise(0.32, 0.18);
-      this.tone(58, 0.5, "sine", 0.22, 0, 34);
-      this.tone(920, 0.18, "sawtooth", 0.035, 0.02, 180);
+      this.noise(0.14, 0.22);
+      this.noise(0.42, 0.12, 0.08);
+      this.tone(52, 0.82, "sawtooth", 0.18, 0, 28);
+      this.tone(1180, 0.36, "sawtooth", 0.055, 0.04, 135);
+      this.tone(78, 0.48, "triangle", 0.1, 0.12, 190);
     } else if (kind === "flicker") {
-      this.tone(72, 0.42, "sine", 0.18, 0, 40);
-      this.noise(0.16, 0.08, 0.08);
+      this.tone(66, 0.58, "sine", 0.16, 0, 34);
+      this.noise(0.24, 0.09, 0.06);
     } else {
       this.noise(0.65, 0.055);
       this.tone(1200, 0.5, "sine", 0.018, 0, 300);
@@ -622,16 +624,24 @@ function triggerScare(kind, text, cost) {
   state.scareCount += 1;
   Sound.scare(safeKind);
   const layer = $("#scare-layer");
-  layer.className = "scare-layer show kind-" + safeKind;
   $("#scare-text").textContent = text || "ĐỪNG QUAY LẠI.";
-  if (safeKind === "flicker") {
-    const scene = $("#scene");
-    scene.classList.remove("flicker");
-    void scene.offsetWidth;
-    scene.classList.add("flicker");
-  }
   clearTimeout(scareTimer);
-  scareTimer = setTimeout(() => { layer.classList.remove("show"); }, safeKind === "whisper" ? 950 : 560);
+  layer.className = "scare-layer";
+  layer.setAttribute("aria-hidden", "true");
+  void layer.offsetWidth;
+  layer.classList.add("show", "kind-" + safeKind);
+  layer.setAttribute("aria-hidden", "false");
+  const scene = $("#scene");
+  scene.classList.remove("flicker", "scare-shake");
+  if (safeKind !== "whisper") {
+    void scene.offsetWidth;
+    scene.classList.add(safeKind === "flicker" ? "flicker" : "scare-shake");
+  }
+  const duration = safeKind === "flash" ? 1250 : safeKind === "flicker" ? 820 : 1450;
+  scareTimer = setTimeout(() => {
+    layer.classList.remove("show", "kind-flash", "kind-flicker", "kind-whisper");
+    layer.setAttribute("aria-hidden", "true");
+  }, duration);
   changeCourage(-Math.abs(cost || 10));
   if (state.courage <= 35) Sound.heartbeat();
   return true;
@@ -690,6 +700,9 @@ function startGame() {
 function resetGame() {
   stopAmbientScares();
   clearTimeout(scareTimer);
+  $("#scare-layer").className = "scare-layer";
+  $("#scare-layer").setAttribute("aria-hidden", "true");
+  $("#scene").classList.remove("flicker", "scare-shake");
   state.started = false;
   state.finished = false;
   state.collapsed = false;

@@ -149,11 +149,13 @@ win.__game.setScares(true);
 win.__game.setCourage(50);
 check("Hù dọa flash được kích hoạt", win.__game.triggerScare("flash", "ĐỪNG QUAY LẠI.", 12) === true);
 check("Dũng khí giảm sau khi bị hù", win.__game.getState().courage === 38);
-check("Lớp hù dọa hiển thị", $("#scare-layer").classList.contains("show"));
+check("Lớp jumpscare hiện, báo trạng thái truy cập và làm rung cảnh", $("#scare-layer").classList.contains("show") && $("#scare-layer").classList.contains("kind-flash") && $("#scare-layer").getAttribute("aria-hidden") === "false" && $("#scene").classList.contains("scare-shake"));
 
 win.__game.setScares(false);
 check("Tắt hù dọa → triggerScare bị chặn", win.__game.triggerScare("flash", "X", 12) === false);
 check("Dũng khí không đổi khi đã tắt hù dọa", win.__game.getState().courage === 38);
+win.__game.reset();
+check("Chơi lại → lớp jumpscare được dọn sạch", !$("#scare-layer").classList.contains("show") && $("#scare-layer").getAttribute("aria-hidden") === "true" && !$("#scene").classList.contains("scare-shake"));
 
 /* ---- 8. Ngọn nến tắt → đứng dậy đi tiếp ---- */
 win.__game.setScares(true);

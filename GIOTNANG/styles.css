@@ -504,41 +504,159 @@ h1, h2, h3, p { margin-top: 0; }
   position: fixed;
   z-index: 300;
   inset: 0;
+  isolation: isolate;
   display: grid;
   place-items: center;
   overflow: hidden;
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
-  background: rgba(0,0,0,.18);
+  background: #020207;
 }
-.scare-layer.show { opacity: 1; visibility: visible; }
+.scare-layer.show { opacity: 1; visibility: visible; pointer-events: auto; }
 .scare-layer img {
-  height: min(92vh, 880px);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   max-width: none;
-  filter: contrast(1.15) brightness(1.12);
-  animation: scareZoom .48s ease-out;
+  object-fit: cover;
+  object-position: center 42%;
+  opacity: 0;
+  filter: contrast(1.35) brightness(.72) saturate(.72);
+  transform-origin: 50% 42%;
 }
-.scare-layer.kind-flicker img { height: 62vh; opacity: .78; animation: scareFlicker .55s steps(2); }
-.scare-layer.kind-whisper { background: rgba(0,0,0,.54); }
-.scare-layer.kind-whisper img { height: 48vh; opacity: .34; filter: blur(1px) brightness(.75); animation: none; }
-@keyframes scareZoom { 0% { transform: scale(.72); opacity: 0; } 35% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1.02); } }
-@keyframes scareFlicker { 0%,100% { opacity: 0; } 22% { opacity: .85; } 39% { opacity: .08; } 58% { opacity: .78; } 76% { opacity: .18; } }
+.scare-layer::before,
+.scare-layer::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+}
+.scare-layer.kind-flash img { animation: apparitionLunge 1.25s both; }
+.scare-layer.kind-flash::before {
+  background: radial-gradient(ellipse at center, rgba(255, 232, 224, .56), rgba(151, 11, 28, .54) 24%, transparent 68%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: bloodShock 1.25s steps(1, end) both;
+}
+.scare-layer.kind-flash::after {
+  background: repeating-linear-gradient(0deg, transparent 0 5px, rgba(232, 235, 243, .12) 6px, transparent 7px 13px);
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: scareTear 1.25s steps(2, end) both;
+}
+.scare-layer.kind-flicker img {
+  inset: 50% auto auto 50%;
+  width: auto;
+  height: min(94vh, 880px);
+  opacity: .78;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+  filter: grayscale(.3) contrast(1.6) brightness(.72);
+  animation: apparitionFlicker .82s steps(1, end) both;
+}
+.scare-layer.kind-flicker .scare-text { animation: warningLurch .82s both; }
+.scare-layer.kind-whisper { background: rgba(0,0,0,.68); }
+.scare-layer.kind-whisper img {
+  position: relative;
+  inset: auto;
+  width: auto;
+  height: min(48vh, 500px);
+  max-width: 90vw;
+  opacity: .34;
+  object-fit: contain;
+  filter: blur(1px) brightness(.75);
+  animation: none;
+  transform: none;
+}
 .scare-text {
   position: absolute;
+  z-index: 3;
   left: 50%;
   bottom: 9%;
   transform: translateX(-50%) rotate(-2deg);
   padding: 10px 18px;
   color: #ffccd1;
   font-family: var(--serif);
-  font-size: clamp(21px, 4vw, 42px);
+  font-size: clamp(22px, 5vw, 50px);
+  font-weight: 700;
   letter-spacing: .18em;
-  text-shadow: 0 0 18px rgba(255,70,88,.8), 2px 0 rgba(169,200,255,.5);
+  text-shadow: 0 0 18px rgba(255,70,88,.9), 2px 0 rgba(169,200,255,.65);
   white-space: nowrap;
+  opacity: 0;
 }
-.scare-layer.show .scare-text { animation: textTear .45s steps(2); }
-@keyframes textTear { 25% { transform: translate(calc(-50% + 5px), 0) rotate(-2deg); } 55% { transform: translate(calc(-50% - 7px), 2px) rotate(-1deg); } }
+.scare-layer.kind-flash .scare-text { animation: warningLurch 1.25s both; }
+.scare-layer.kind-whisper .scare-text { animation: warningWhisper 1.45s both; }
+@keyframes apparitionLunge {
+  0%, 15% { opacity: 0; transform: scale(.62); filter: brightness(.08) contrast(2.4) blur(8px); }
+  19% { opacity: .16; transform: scale(.7); }
+  23% { opacity: 1; transform: scale(2.25) translate(0); filter: brightness(1.35) contrast(1.9) saturate(1.25); }
+  27% { transform: scale(2.05) translate(-1.5%, .6%); }
+  32% { transform: scale(2.55) translate(1.2%, -.5%); }
+  38% { transform: scale(2.3) translate(-.8%, .4%); filter: brightness(.78) contrast(2.15) saturate(1.4); }
+  58% { opacity: 1; transform: scale(2.65); }
+  100% { opacity: .12; transform: scale(3.1); filter: brightness(.35) contrast(1.8) saturate(.5); }
+}
+@keyframes bloodShock {
+  0%, 20%, 26%, 100% { opacity: 0; }
+  21% { opacity: .5; }
+  23% { opacity: .12; }
+}
+@keyframes scareTear {
+  0%, 19%, 34%, 100% { opacity: 0; transform: translateX(0); }
+  20% { opacity: .85; transform: translateX(-2%); }
+  22% { opacity: .25; transform: translateX(1.5%); }
+  29% { opacity: .55; transform: translateX(-1%); }
+  31% { opacity: .12; transform: translateX(0); }
+}
+@keyframes apparitionFlicker {
+  0%, 100% { opacity: 0; filter: brightness(.2) contrast(2); }
+  17% { opacity: .9; filter: brightness(1.2) contrast(1.8); }
+  24% { opacity: .08; }
+  39% { opacity: .94; filter: brightness(.72) contrast(2); }
+  46% { opacity: .18; }
+  62% { opacity: .78; }
+  73% { opacity: .24; }
+  84% { opacity: .58; }
+}
+@keyframes warningLurch {
+  0%, 43% { opacity: 0; transform: translate(-50%, 18px) scale(.8) rotate(-2deg); }
+  48% { opacity: 1; transform: translate(-50%, 0) scale(1.08) rotate(-2deg); }
+  56% { opacity: .86; transform: translate(-50%, 1px) scale(1) rotate(-2deg); }
+  100% { opacity: 0; transform: translate(-50%, -4px) scale(1.02) rotate(-2deg); }
+}
+@keyframes warningWhisper {
+  0%, 22% { opacity: 0; filter: blur(8px); }
+  48% { opacity: .82; filter: blur(0); }
+  100% { opacity: 0; filter: blur(4px); }
+}
+.scene.scare-shake { animation: cameraImpact .76s cubic-bezier(.2,.8,.2,1); }
+@keyframes cameraImpact {
+  0%, 100% { transform: translate(0, 0); }
+  18% { transform: translate(-8px, 3px) rotate(-.6deg); }
+  31% { transform: translate(9px, -4px) rotate(.7deg); }
+  46% { transform: translate(-5px, 2px) rotate(-.35deg); }
+  62% { transform: translate(3px, -1px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene.flicker .scene-img,
+  .scene.scare-shake,
+  .scare-layer.kind-flash::before,
+  .scare-layer.kind-flash::after,
+  .scare-layer.kind-flash img,
+  .scare-layer.kind-flash .scare-text,
+  .scare-layer.kind-flicker img,
+  .scare-layer.kind-flicker .scare-text,
+  .scare-layer.kind-whisper .scare-text {
+    animation: none;
+  }
+  .scare-layer.show.kind-flash img { opacity: 1; transform: scale(2); filter: contrast(1.8) brightness(.8); }
+  .scare-layer.show.kind-flash .scare-text,
+  .scare-layer.show.kind-flicker .scare-text { opacity: 1; }
+  .scare-layer.show.kind-whisper .scare-text { opacity: .82; }
+}
 
 /* ---------------- Overlays ---------------- */
 .overlay {
