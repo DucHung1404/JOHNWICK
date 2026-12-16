@@ -508,6 +508,12 @@ a:focus-visible {
   color: #ff7080;
 }
 
+.orbit-node--ten {
+  bottom: 8%;
+  left: 18%;
+  color: #9cbf8d;
+}
+
 .art-caption {
   position: absolute;
   right: 0;
@@ -662,6 +668,10 @@ a:focus-visible {
 
 .project-card--giotnang {
   --card-accent: #ff7080;
+}
+
+.project-card--doyoucopy {
+  --card-accent: #9cbf8d;
 }
 
 .project-card:hover {
