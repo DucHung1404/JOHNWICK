@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giọt Nắng — Vụ Án Đêm Mưa | Game kinh dị điều tra</title>
+  <meta name="description" content="Game kinh dị điều tra: trở lại quán cà phê bỏ hoang, đối mặt oán linh và tìm ra sự thật của vụ án đêm mưa.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ HUD ============ -->
+  <header class="hud" id="hud">
+    <div class="brand">
+      <div class="brand-mark">☾</div>
+      <span>
+        <b>GIỌT NẮNG</b>
+        <small>VỤ ÁN ĐÊM MƯA</small>
+      </span>
+    </div>
+    <div class="hud-stats">
+      <div class="stat-chip">
+        <span>DŨNG KHÍ</span>
+        <div class="candle-wrap">
+          <div class="candle"><i class="candle-flame" id="candle-flame"></i></div>
+          <div><b id="courage-value">100%</b><small>NGỌN NẾN</small></div>
+        </div>
+      </div>
+      <div class="stat-chip">
+        <span>MANH MỐI</span>
+        <b id="clue-count">0/12</b>
+      </div>
+      <div class="stat-chip">
+        <span>KHU VỰC</span>
+        <b id="chapter-label">Quán Giọt Nắng</b>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="scare-toggle">👁️ Hù dọa: Bật</button>
+        <button type="button" id="sound-btn">🔊 Âm thanh</button>
+        <a href="lienhe.html">📁 Hồ sơ vụ án</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ GAME ============ -->
+  <main class="game-layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>✦ Mục tiêu</h2>
+        <p class="objective-text" id="objective-text">Tìm ít nhất 2 manh mối trong quán Giọt Nắng để mở lối vào phòng của Hạ.</p>
+        <div class="chapter-line"><span>Tiến trình vụ án</span><b id="clue-count-echo">0/12</b></div>
+      </section>
+
+      <section class="panel">
+        <h2>🗺️ Khu vực điều tra</h2>
+        <nav class="room-nav" id="room-nav"></nav>
+      </section>
+
+      <section class="panel">
+        <h2>📓 Nhật ký chứng cứ</h2>
+        <div class="journal-grid" id="journal-grid"></div>
+        <p class="case-note">Thu thập đủ chứng cứ trước khi gọi tên bất kỳ ai. Một lời buộc tội sai sẽ khiến oán linh nổi giận.</p>
+      </section>
+
+      <section class="panel">
+        <h2>🕯️ Người có liên quan</h2>
+        <div class="suspect-list" id="suspect-list"></div>
+      </section>
+    </aside>
+
+    <section class="stage">
+      <div class="scene-card">
+        <div class="scene" id="scene">
+          <img class="scene-img" id="scene-img" src="images/cafe.png" alt="Quán Giọt Nắng bỏ hoang">
+          <div class="fog"></div>
+          <div class="scene-title" id="scene-title">☕ Quán Giọt Nắng</div>
+          <div id="hotspot-layer"></div>
+          <span class="rain-line" style="left:16%; animation-duration:1.1s;"></span>
+          <span class="rain-line" style="left:38%; animation-duration:1.5s; animation-delay:.3s;"></span>
+          <span class="rain-line" style="left:61%; animation-duration:1.25s; animation-delay:.6s;"></span>
+          <span class="rain-line" style="left:83%; animation-duration:1.6s; animation-delay:.15s;"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>© 2026 Giọt Nắng — Vụ Án Đêm Mưa · Game demo, chơi trên trình duyệt. Lưu ý: có hiệu ứng giật mình và chớp sáng.</p>
+    <p><a href="lienhe.html">Hồ sơ vụ án &amp; Liên hệ</a></p>
+  </footer>
+
+  <!-- ============ DIALOGUE OVERLAY ============ -->
+  <div class="dialogue" id="dialogue" hidden>
+    <img class="dialogue-portrait" id="dialogue-portrait" src="images/minh-anh.png" alt="">
+    <div class="dialogue-body">
+      <b class="dialogue-name" id="dialogue-name">Minh Anh</b>
+      <p class="dialogue-text" id="dialogue-text"></p>
+    </div>
+    <button type="button" class="dialogue-next" id="dialogue-next">Tiếp › <small>(Space)</small></button>
+  </div>
+
+  <!-- ============ DETAIL MODAL ============ -->
+  <div class="modal-backdrop" id="detail-modal" hidden>
+    <div class="modal" id="detail-panel">
+      <button type="button" class="modal-close" id="detail-close" aria-label="Đóng">✕</button>
+      <h3 id="detail-title"></h3>
+      <div id="detail-body"></div>
+    </div>
+  </div>
+
+  <!-- ============ SCARE LAYER ============ -->
+  <div class="scare-layer" id="scare-layer" aria-hidden="true">
+    <img id="scare-img" src="images/ghost.png" alt="">
+    <div class="scare-text" id="scare-text">ĐỪNG QUAY LẠI.</div>
+  </div>
+
+  <!-- ============ TITLE OVERLAY ============ -->
+  <div class="overlay" id="title-overlay">
+    <div class="title-card">
+      <div class="title-hero">
+        <img src="images/ghost.png" alt="Bóng người dưới mưa trước quán cà phê cũ">
+      </div>
+      <div class="title-body">
+        <h1>GIỌT <span>NẮNG</span></h1>
+        <p class="tag">✦ VỤ ÁN ĐÊM MƯA · 14/08/2016 ✦</p>
+        <p class="story">
+          Mười năm trước, ca sĩ <em>Hạ</em> chết trong vụ cháy quán cà phê Giọt Nắng.
+          Hồ sơ khép lại bằng hai chữ “tai nạn”. Đêm nay, em gái cô — nhà báo
+          <em>Minh Anh</em> — trở lại trước khi nơi này bị phá bỏ. Oán linh của Hạ
+          vẫn ở đó, giận dữ và không ngừng hù dọa kẻ sống. Nhưng dù ngọn nến
+          dũng khí có tắt dần, Minh Anh vẫn phải ở lại... để gọi đúng tên
+          người đã khiến chị mình không thể trở về.
+        </p>
+        <p class="warning-note">⚠️ Game có hiệu ứng giật mình, chớp sáng và âm thanh bất ngờ. Bạn có thể tắt “Hù dọa” ở thanh công cụ bất cứ lúc nào.</p>
+        <div class="title-actions">
+          <button type="button" class="btn-big" id="start-btn">🕯️ BƯỚC VÀO QUÁN</button>
+          <a class="btn-ghost" href="lienhe.html" style="display:inline-flex;align-items:center;">📁 Đọc hồ sơ vụ án</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ COLLAPSE OVERLAY ============ -->
+  <div class="overlay" id="collapse-overlay" hidden>
+    <div class="result-card">
+      <div class="result-icon">🕯️</div>
+      <h2>NGỌN NẾN ĐÃ TẮT...</h2>
+      <p class="result-sub">
+        Minh Anh gục xuống giữa mùi khói cũ. Trong bóng tối, giọng hát của chị
+        vẫn còn đó — yếu ớt, nhưng chưa từng bỏ rơi cô.
+      </p>
+      <div class="title-actions" style="justify-content:center;">
+        <button type="button" class="btn-big" id="collapse-retry">✦ ĐỨNG DẬY, ĐI TIẾP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TRUE ENDING OVERLAY ============ -->
+  <div class="overlay" id="ending-overlay" hidden>
+    <div class="result-card">
+      <div class="result-icon">🌅</div>
+      <div class="ending-no" id="ending-kicker" style="color:var(--amber); letter-spacing:.22em;">SỰ THẬT ĐƯỢC GỌI TÊN</div>
+      <h2 id="ending-title">BÌNH MINH SAU CƠN MƯA</h2>
+      <img class="ending-img" id="ending-img" src="images/ha-alive.png" alt="Hạ trong ký ức">
+      <p class="result-sub" id="ending-text"></p>
+      <div class="ending-quote" id="ending-quote"></div>
+      <div class="result-stats">
+        <div><b id="ending-clues">0/12</b><small>MANH MỐI</small></div>
+        <div><b id="ending-courage">0%</b><small>DŨNG KHÍ CÒN LẠI</small></div>
+        <div><b id="ending-scares">0</b><small>LẦN BỊ HÙ DỌA</small></div>
+      </div>
+      <div class="title-actions" style="justify-content:center;">
+        <button type="button" class="btn-big" id="ending-restart">✦ CHƠI LẠI</button>
+        <a class="btn-ghost" href="lienhe.html" style="display:inline-flex;align-items:center;">Xem hồ sơ vụ án</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ BAD ENDING OVERLAY ============ -->
+  <div class="overlay" id="bad-overlay" hidden>
+    <div class="result-card">
+      <div class="result-icon">🥀</div>
+      <h2>LỜI BUỘC TỘI SAI</h2>
+      <p class="result-sub">
+        Cái tên vừa được gọi lên khiến căn phòng chìm vào im lặng — rồi tiếng
+        gào xé tan cơn mưa. Người vô tội bị kết án, còn sự thật vẫn trốn trong
+        bóng tối. Minh Anh lau nước mắt: “Chưa xong đâu... làm lại.”
+      </p>
+      <div class="result-stats">
+        <div><b id="bad-clues">0/12</b><small>MANH MỐI ĐÃ CÓ</small></div>
+        <div><b id="bad-attempts">0</b><small>LẦN BUỘC TỘI SAI</small></div>
+      </div>
+      <div class="title-actions" style="justify-content:center;">
+        <button type="button" class="btn-big" id="bad-retry">✦ XEM LẠI CHỨNG CỨ</button>
+        <button type="button" class="btn-ghost" id="bad-restart">Chơi lại từ đầu</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>

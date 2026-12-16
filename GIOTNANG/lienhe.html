@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồ Sơ Vụ Án — Giọt Nắng</title>
+  <meta name="description" content="Hồ sơ vụ án, nhân vật và hướng dẫn chơi game kinh dị điều tra Giọt Nắng — Vụ Án Đêm Mưa.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .page-wrap { width: min(1060px, calc(100% - 34px)); margin: 30px auto 64px; }
+    .page-hero { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; margin-bottom: 32px; }
+    .page-hero img { width: 100%; height: 320px; object-fit: cover; object-position: center 30%; }
+    .page-hero .page-hero-text {
+      position: absolute; inset: 0; display: grid; align-content: end; padding: 28px;
+      background: linear-gradient(0deg, rgba(5,6,10,.96), rgba(5,6,10,.08) 62%);
+    }
+    .page-hero h1 { margin: 0; font-size: clamp(26px, 4vw, 42px); letter-spacing: .14em; color: #fff; }
+    .page-hero h1 span { color: var(--blood); }
+    .page-hero p { margin: 7px 0 0; color: var(--amber); font-size: 12px; letter-spacing: .26em; }
+    .page-section { margin-bottom: 32px; }
+    .page-section h2 { margin: 0 0 12px; color: #f0d9dc; font-size: 19px; letter-spacing: .14em; }
+    .page-section p, .page-section li { font-size: 15px; }
+    .muted { color: var(--muted); }
+    .story-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16px; }
+    .case-card, .guide-card, .contact-card {
+      padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel);
+    }
+    .case-card .red-note {
+      margin-top: 14px; padding: 14px 16px; border-left: 3px solid var(--blood);
+      border-radius: 8px; background: rgba(255,70,88,.08); color: #f3d8db; font-size: 14px;
+    }
+    .char-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .char-card { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+    .char-card img { width: 100%; height: 250px; object-fit: cover; }
+    .char-card .char-body { padding: 18px; }
+    .char-card h3 { margin: 0 0 3px; font-size: 18px; }
+    .char-card .char-role { margin: 0 0 10px; color: var(--blood); font-size: 11px; letter-spacing: .14em; }
+    .char-card p { margin: 0; color: var(--muted); font-size: 13.5px; }
+    .suspect-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .suspect-file { overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: var(--panel); }
+    .suspect-file img, .suspect-file .file-placeholder { width: 100%; height: 150px; object-fit: cover; background: #171b26; }
+    .suspect-file .file-placeholder { display: grid; place-items: center; color: #7f8ba3; font-family: Georgia, serif; font-size: 24px; letter-spacing: .14em; }
+    .suspect-file .file-body { padding: 14px; }
+    .suspect-file h3 { margin: 0 0 3px; font-size: 15px; }
+    .suspect-file .file-role { margin: 0 0 8px; color: var(--blood); font-size: 10.5px; letter-spacing: .1em; }
+    .suspect-file p { margin: 0; color: var(--muted); font-size: 12.5px; }
+    .guide-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+    .guide-card h3 { margin: 0 0 7px; color: var(--amber); font-size: 15px; }
+    .guide-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .contact-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; }
+    .contact-card label { display: block; margin: 11px 0 5px; color: var(--muted); font-size: 11px; letter-spacing: .13em; }
+    .contact-card input, .contact-card textarea {
+      width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 9px;
+      background: rgba(5,6,10,.65); color: var(--text); font: inherit; font-size: 14px;
+    }
+    .contact-card textarea { min-height: 105px; resize: vertical; }
+    .contact-card input:focus, .contact-card textarea:focus { outline: 2px solid var(--blood); }
+    .contact-info { padding-left: 18px; margin: 13px 0 0; }
+    .contact-info li { margin-bottom: 9px; color: var(--muted); font-size: 13.5px; }
+    .contact-info b { color: var(--text); }
+    @media (max-width: 880px) {
+      .story-grid, .char-grid, .contact-grid { grid-template-columns: 1fr; }
+      .guide-grid { grid-template-columns: 1fr; }
+      .suspect-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hud">
+    <div class="brand">
+      <div class="brand-mark">☾</div>
+      <span><b>GIỌT NẮNG</b><small>HỒ SƠ VỤ ÁN</small></span>
+    </div>
+    <div class="top-actions" style="margin-left:auto;">
+      <a href="index.html">🎮 Quay lại trò chơi</a>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <div class="page-hero">
+      <img src="images/ghost.png" alt="Bóng người dưới mưa trước quán cà phê cũ">
+      <div class="page-hero-text">
+        <h1>VỤ ÁN <span>ĐÊM MƯA</span></h1>
+        <p>QUÁN GIỌT NẮNG · ĐÊM 14/08/2016</p>
+      </div>
+    </div>
+
+    <section class="page-section">
+      <h2>📁 Tóm tắt vụ án</h2>
+      <div class="story-grid">
+        <div class="case-card">
+          <p>
+            Đêm 14/08/2016, quán cà phê âm nhạc <b>Giọt Nắng</b> bốc cháy sau buổi
+            diễn cuối cùng. Ca sĩ <b>Trần Hạ</b> — linh hồn của quán — không qua khỏi.
+            Kết luận chính thức: <b>chập điện, tai nạn</b>. Hồ sơ khép lại.
+          </p>
+          <p>
+            Mười năm sau, em gái cô là nhà báo <b>Minh Anh</b> trở lại trước ngày
+            khu nhà bị phá bỏ. Cô mang theo một cuốn nhật ký trống, một cây đèn pin —
+            và quyết tâm không rời đi cho đến khi biết chị mình thực sự đã chết
+            như thế nào.
+          </p>
+          <div class="red-note">
+            “Người chết không đáng sợ. Đáng sợ là sự thật bị chôn cùng họ suốt mười năm.” — Minh Anh
+          </div>
+        </div>
+        <div class="case-card">
+          <h3 style="margin:0 0 10px; color:var(--amber); font-size:15px; letter-spacing:.1em;">ĐIỀU CHƯA AI GIẢI THÍCH ĐƯỢC</h3>
+          <p class="muted" style="font-size:13.5px;">· Vệt cháy không bắt đầu từ bảng điện như kết luận ban đầu.</p>
+          <p class="muted" style="font-size:13.5px;">· Nhiều trang sổ sách của quán biến mất đúng tháng xảy ra vụ án.</p>
+          <p class="muted" style="font-size:13.5px;">· Người dân quanh khu vực kể rằng đêm nào mưa, trong quán vẫn có tiếng hát.</p>
+          <p class="muted" style="font-size:13.5px;">· Và quan trọng nhất: ai là người cuối cùng quay lại quán lúc 23 giờ đêm đó?</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <h2>🕯️ Nhân vật</h2>
+      <div class="char-grid">
+        <article class="char-card">
+          <img src="images/ha-alive.png" alt="Hạ trong ký ức">
+          <div class="char-body">
+            <h3>Trần Hạ</h3>
+            <p class="char-role">NẠN NHÂN · CA SĨ CỦA GIỌT NẮNG</p>
+            <p>
+              Người chị dịu dàng mê hát, coi quán nhỏ như ngôi nhà thứ hai.
+              Sau vụ cháy, hồn ma của cô vẫn ở lại — giận dữ, oán hận và
+              không ngừng hù dọa bất kỳ ai bước vào. Chỉ khi sự thật được
+              gọi tên, cô mới có thể yên nghỉ.
+            </p>
+          </div>
+        </article>
+        <article class="char-card">
+          <img src="images/minh-anh.png" alt="Minh Anh">
+          <div class="char-body">
+            <h3>Trần Minh Anh</h3>
+            <p class="char-role">NHÂN VẬT CHÍNH · EM GÁI CỦA HẠ</p>
+            <p>
+              Mười năm trước, cô chỉ là cô bé 16 tuổi đứng nhìn từ xa.
+              Mười năm sau, cô trở lại với nghề báo và một ngọn nến dũng khí:
+              dù bị hù dọa đến đâu, cô vẫn phải tìm ra câu trả lời cho chị gái.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <h2>🕵️ Người có liên quan</h2>
+      <p class="muted">Bốn người thân cận nhất với nạn nhân — ai cũng có điều chưa nói hết. Hung thủ là một trong số họ, và chỉ chứng cứ mới được lên tiếng.</p>
+      <div class="suspect-grid">
+        <article class="suspect-file">
+          <img src="images/suspect-s1.png" alt="Hoàng Mỹ Lam">
+          <div class="file-body">
+            <h3>Hoàng Mỹ Lam</h3>
+            <p class="file-role">BẠN THÂN · BẠN HÁT ĐÔI</p>
+            <p>Từng tranh cãi với Hạ ngay chiều xảy ra vụ án. Tình bạn mười năm hay sự ganh đua trên sân khấu?</p>
+          </div>
+        </article>
+        <article class="suspect-file">
+          <img src="images/suspect-s2.png" alt="Vũ Đăng Khôi">
+          <div class="file-body">
+            <h3>Vũ Đăng Khôi</h3>
+            <p class="file-role">ANH NUÔI · CÙNG ĐIỀU HÀNH QUÁN</p>
+            <p>Người anh mà Hạ tin tưởng nhất, giữ chìa khóa và sổ sách của quán, lo tang lễ cho cô suốt nhiều năm.</p>
+          </div>
+        </article>
+        <article class="suspect-file">
+          <img src="images/suspect-s3.png" alt="Trần Hoàng Bảo">
+          <div class="file-body">
+            <h3>Trần Hoàng Bảo</h3>
+            <p class="file-role">NGƯỜI YÊU CŨ</p>
+            <p>Chia tay nhưng không chấp nhận buông tay; nhiều lần tìm đến quán trong những ngày cuối cùng.</p>
+          </div>
+        </article>
+        <article class="suspect-file">
+          <div class="file-placeholder">LVT</div>
+          <div class="file-body">
+            <h3>Lê Văn Tín</h3>
+            <p class="file-role">CHÚ KẾT NGHĨA · KỸ THUẬT ÂM THANH</p>
+            <p>Hiểu rõ từng sợi dây điện của quán; bị bỏng nặng khi phá cửa cứu người trong đêm cháy.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <h2>🎮 Hướng dẫn điều tra</h2>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>🔦 Khám phá hiện trường</h3>
+          <p>Bấm vào các điểm phát sáng để thu thập 12 manh mối. Đủ số lượng sẽ mở khóa khu vực tiếp theo: phòng của Hạ, kho bếp cháy đen, rồi vòng đối chiếu hồ sơ.</p>
+        </div>
+        <div class="guide-card">
+          <h3>🕯️ Ngọn nến Dũng Khí</h3>
+          <p>Oán linh sẽ liên tục hù dọa bạn — mỗi lần bị dọa, ngọn nến yếu đi. Tìm manh mối và ký ức đẹp để thắp sáng lại. Nến tắt không phải kết thúc: hãy đứng dậy và đi tiếp.</p>
+        </div>
+        <div class="guide-card">
+          <h3>⚖️ Buộc tội</h3>
+          <p>Khi đủ 8 manh mối, hãy xem hồ sơ từng người và gọi tên kẻ phải chịu trách nhiệm. Buộc tội sai sẽ phải làm lại — đừng đoán mò, hãy để chứng cứ lên tiếng.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <h2>📮 Liên hệ</h2>
+      <div class="contact-grid">
+        <form class="contact-card" id="contact-form">
+          <b>Gửi lời nhắn cho nhóm điều tra</b>
+          <label for="contact-name">TÊN CỦA BẠN</label>
+          <input id="contact-name" type="text" placeholder="Người kể chuyện đêm mưa..." required>
+          <label for="contact-email">EMAIL</label>
+          <input id="contact-email" type="email" placeholder="ban@vidu.vn" required>
+          <label for="contact-message">LỜI NHẮN</label>
+          <textarea id="contact-message" placeholder="Bạn muốn nói gì với Minh Anh và Hạ?" required></textarea>
+          <div class="title-actions" style="margin-top:15px;">
+            <button type="submit" class="btn-big" style="padding:12px 22px; font-size:14px;">Gửi lời nhắn ✦</button>
+          </div>
+        </form>
+        <div class="contact-card">
+          <b>Thông tin dự án</b>
+          <ul class="contact-info">
+            <li><b>Dự án:</b> Giọt Nắng — Vụ Án Đêm Mưa</li>
+            <li><b>Thể loại:</b> Game kinh dị điều tra trên trình duyệt</li>
+            <li><b>Công nghệ:</b> HTML · CSS · JavaScript thuần</li>
+            <li><b>Cảnh báo:</b> Có hiệu ứng giật mình, chớp sáng, âm thanh bất ngờ (có thể tắt trong game)</li>
+            <li><b>Email:</b> giotnang.demo@vidu.vn</li>
+          </ul>
+          <p class="muted" style="margin-top:15px; font-size:12px;">
+            Dự án demo minh họa. Form liên hệ chỉ mô phỏng thao tác gửi tin nhắn,
+            không truyền dữ liệu đi nơi nào khác.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="page-footer">
+    <p>© 2026 Giọt Nắng — Vụ Án Đêm Mưa · Game demo, chơi trên trình duyệt.</p>
+    <p><a href="index.html">🎮 Quay lại trò chơi</a></p>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    document.getElementById("contact-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var toast = document.getElementById("toast");
+      toast.textContent = "✦ Cảm ơn bạn! Lời nhắn đã được ghi nhận (demo).";
+      toast.classList.add("show");
+      setTimeout(function () { toast.classList.remove("show"); }, 2800);
+      this.reset();
+    });
+  </script>
+</body>
+</html>
