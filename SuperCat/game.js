@@ -163,7 +163,7 @@ function buildWorld() {
       makeEnemy(80, "walker"),
       makeEnemy(92, "jumper")
     ],
-    platform: { x: 64 * TILE, y: 11 * TILE, w: 3 * TILE, h: 14, vy: 0, state: "move" },
+    platform: { x: 64 * TILE, y: 11 * TILE, w: 3 * TILE, h: 14, vy: 0, state: "wait" },
     checkpoint: { sprung: false, triggerX: 57.5 * TILE, tiles: [] },
     goal: { tx: 106, x: 106 * TILE, y: 10 * TILE, w: TILE, h: 3 * TILE }
   };
@@ -562,6 +562,10 @@ function stepLeapers() {
 
 function stepPlatform() {
   const p = world.platform;
+  if (p.state === "wait") {
+    if (player.onPlatform) p.state = "move";
+    return;
+  }
   if (p.state === "move") {
     const oldX = p.x;
     p.x += 1.15;
