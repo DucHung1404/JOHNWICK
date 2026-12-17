@@ -1,30 +1,82 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Mèo Troll</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SYOBON ACTION — Cat Mario Recreation</title>
+<link rel="stylesheet" href="style.css">
 </head>
-<body class="fullscreen-game">
+<body>
 
-  <div class="canvas-frame">
-    <canvas id="game-canvas" width="960" height="540"></canvas>
-    <div class="death-flash" id="death-flash"></div>
+<div id="wrap">
+  <div id="frame">
+    <canvas id="game" width="960" height="540"></canvas>
 
-    <div class="game-overlay" id="win-overlay" hidden>
-      <div class="overlay-card">
-        <div class="big-cat">★</div>
-        <h2>CLEAR</h2>
-        <div class="win-stats">
-          <div><b id="win-deaths">0</b><small>DEATHS</small></div>
-          <div><b id="win-time">00:00</b><small>TIME</small></div>
+    <!-- HUD -->
+    <div id="hud">
+      <span id="hud-deaths">DEATHS: 0</span>
+      <span id="hud-level">LEVEL 1</span>
+      <span id="hud-spacer"></span>
+      <button id="btn-sound" title="Bật/tắt âm thanh (M)">🔊</button>
+    </div>
+
+    <!-- TITLE -->
+    <div id="screen-title" class="screen">
+      <div class="title-inner">
+        <div class="game-title">SYOBON<br>ACTION</div>
+        <div class="game-sub">— CAT MARIO · RECREATION —</div>
+        <button id="btn-start" class="btn-retro">▶ START</button>
+        <div class="controls-box">
+          <div><b>A / D</b> hoặc <b>← →</b> : Di chuyển</div>
+          <div><b>SPACE / Z</b> : Nhảy (giữ để nhảy cao)</div>
+          <div><b>R</b> : Chơi lại màn &nbsp;·&nbsp; <b>ESC</b> : Tạm dừng &nbsp;·&nbsp; <b>M</b> : Âm thanh</div>
         </div>
-        <button type="button" class="btn-big btn-green" id="win-restart">↺</button>
+        <div class="title-warn">Một game platformer dễ thương. Chắc chắn là vậy. 🙂</div>
+      </div>
+    </div>
+
+    <!-- PAUSE -->
+    <div id="screen-pause" class="screen" hidden>
+      <div class="title-inner">
+        <div class="game-title small">PAUSED</div>
+        <button id="btn-resume" class="btn-retro">▶ TIẾP TỤC</button>
+        <button id="btn-restart-level" class="btn-retro sub">↺ CHƠI LẠI MÀN</button>
+      </div>
+    </div>
+
+    <!-- GAME OVER (hiện thoáng qua khi chết) -->
+    <div id="screen-gameover" class="screen clear" hidden>
+      <div class="gameover-text">GAME OVER</div>
+    </div>
+
+    <!-- LEVEL CLEAR -->
+    <div id="screen-levelclear" class="screen clear" hidden>
+      <div class="gameover-text green">LEVEL CLEAR!</div>
+    </div>
+
+    <!-- ALL CLEAR -->
+    <div id="screen-allclear" class="screen" hidden>
+      <div class="title-inner">
+        <div class="game-title small">★ ALL CLEAR ★</div>
+        <div class="game-sub">Bạn đã sống sót qua cả 4 màn.</div>
+        <div class="controls-box" id="final-stats"></div>
+        <button id="btn-again" class="btn-retro">↺ CHƠI LẠI TỪ ĐẦU</button>
+      </div>
+    </div>
+
+    <!-- Touch controls -->
+    <div id="touch">
+      <div class="tgroup">
+        <button class="tbtn" data-key="ArrowLeft">◀</button>
+        <button class="tbtn" data-key="ArrowRight">▶</button>
+      </div>
+      <div class="tgroup">
+        <button class="tbtn" data-key="Space">⬆</button>
       </div>
     </div>
   </div>
+</div>
 
-  <script src="game.js"></script>
+<script src="game.js"></script>
 </body>
 </html>
