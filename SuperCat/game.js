@@ -203,10 +203,107 @@ function drawSprite(map, x, y, scale, flip) {
   ctx.restore();
 }
 
+<<<<<<< HEAD
 /* ================= Trạng thái & input ================= */
 const game = {
   screen: "title", // title | playing | paused | levelclear | allclear
   level: 1,
+=======
+function buildWorld() {
+  const solids = new Set();
+  const removed = new Set();
+  const key = (x, y) => x + "," + y;
+  const add = (x, y, w, h) => {
+    const ww = w || 1;
+    const hh = h || 1;
+    for (let i = 0; i < ww; i += 1) for (let j = 0; j < hh; j += 1) solids.add(key(x + i, y + j));
+  };
+  const ground = (x1, x2) => add(x1, 13, x2 - x1 + 1, 2);
+
+  ground(0, 12);
+  ground(17, 27);
+  ground(32, 44);
+  ground(45, 46);
+  ground(55, 63);
+  ground(74, 82);
+  ground(88, 97);
+  ground(98, 110);
+
+  // Cầu thang D (x25-27) và cầu thang cuối (x98-101)
+  add(25, 12); add(26, 11, 1, 2); add(27, 10, 1, 3);
+  add(98, 12); add(99, 11, 1, 2); add(100, 10, 1, 3); add(101, 9, 1, 4);
+  // Sàn cao sau lò xo
+  add(47, 8, 8, 1);
+  // Trần hành lang + gạch trang trí
+  add(38, 5, 7, 1);
+  add(35, 9); add(36, 9);
+  // Khối bay qua hố cuối — mỗi lần chơi, một khối bất kỳ là giả (ngẫu nhiên)
+  const bridgeTiles = shuffle([83, 85, 87]);
+  const bridgeFake = bridgeTiles[0];
+  bridgeTiles.slice(1).forEach((tx) => add(tx, 10));
+  // Hố đầu tiên — 2 trong 3 ô là sàn giả, đổi vị trí mỗi lần chơi
+  const pitTiles = shuffle([13, 14, 15]);
+  const pitFakes = pitTiles.slice(0, 2);
+  add(pitTiles[2], 13);
+  const ff = (tx, ty) => ({ tx, ty, state: "idle", timer: 0, vy: 0, dy: 0 });
+
+  const qblocks = new Map();
+  qblocks.set(key(8, 9), { used: false });
+  qblocks.set(key(23, 9), { used: false });
+  qblocks.forEach((v, k) => solids.add(k));
+
+  return {
+    solids,
+    removed,
+    qblocks,
+    fakeFloors: [
+      ...pitFakes.map((tx) => ff(tx, 13)),
+      ff(30, 13),
+      ff(31, 13),
+      ff(bridgeFake, 10)
+    ],
+    spawnBlocks: [],
+    dropBlocks: [
+      { tx: 40, x: 40 * TILE, y: 6 * TILE, w: TILE, h: TILE, vy: 0, state: "hang" },
+      { tx: 42, x: 42 * TILE, y: 6 * TILE, w: TILE, h: TILE, vy: 0, state: "hang" },
+      { tx: 103, x: 103 * TILE, y: 5 * TILE, w: TILE, h: TILE, vy: 0, state: "hang" }
+    ],
+    leapers: [
+      { x: 29.5 * TILE - 13, y: 13 * TILE, w: 26, h: 26, vy: 0, state: "wait" }
+    ],
+    fakeGoal: { x: 90 * TILE, y: 10 * TILE, w: TILE, h: 3 * TILE, touched: false },
+    springs: [{ tx: 45, ty: 12 }],
+    spikeTiles: new Set([key(94, 12), key(95, 12)]),
+    riseSpikes: [{ tx: 37, progress: 0, risen: false }, { tx: 104, progress: 0, risen: false }],
+    fakeSpikes: [{ tx: 51, ty: 8 }],
+    enemies: [
+      makeEnemy(10, "walker"),
+      makeEnemy(21, "jumper"),
+      makeEnemy(77, "walker"),
+      makeEnemy(80, "walker"),
+      makeEnemy(92, "jumper")
+    ],
+    platform: { x: 64 * TILE, y: 11 * TILE, w: 3 * TILE, h: 14, vy: 0, state: "wait" },
+    checkpoint: { sprung: false, triggerX: 57.5 * TILE, tiles: [] },
+    goal: { tx: 106, x: 106 * TILE, y: 10 * TILE, w: TILE, h: 3 * TILE }
+  };
+}
+
+function makeEnemy(tx, type) {
+  return {
+    x: tx * TILE + 5, y: 11 * TILE, w: 26, h: 26,
+    vx: type === "walker" ? -0.7 : -0.55, vy: 0,
+    type, alive: true, jumped: false, squash: 0
+  };
+}
+
+/* ---------------- Trạng thái game ---------------- */
+const player = { x: 0, y: 0, w: 26, h: 32, vx: 0, vy: 0, face: 1, onGround: false, groundKey: null };
+const state = {
+  started: false,
+  won: false,
+  dying: 0,
+>>>>>>> 4adfef69d4f9d41d59495a8f36d239d7cc40afc6
   deaths: 0,
   frames: 0,
   runFrames: 0,
@@ -941,7 +1038,28 @@ function stepGoal() {
   }
 }
 
+<<<<<<< HEAD
 /* ================= Vẽ ================= */
+=======
+function stepPlatform() {
+  const p = world.platform;
+  if (p.state === "wait") {
+    if (player.onPlatform) p.state = "move";
+    return;
+  }
+  if (p.state === "move") {
+    const oldX = p.x;
+    p.x += 1.15;
+    if (player.onPlatform) player.x += p.x - oldX;
+    if (p.x >= 71 * TILE) { p.state = "drop"; Sound.play("trap"); }
+  } else if (p.state === "drop") {
+    p.vy = Math.min(p.vy + 0.55, 10);
+    p.y += p.vy;
+  }
+}
+
+/* ---------------- Vẽ ---------------- */
+>>>>>>> 4adfef69d4f9d41d59495a8f36d239d7cc40afc6
 function render() {
   const w = world;
   // Nền
