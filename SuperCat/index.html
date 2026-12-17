@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Mèo Troll</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="fullscreen-game">
+
+  <div class="canvas-frame">
+    <canvas id="game-canvas" width="960" height="540"></canvas>
+    <div class="death-flash" id="death-flash"></div>
+
+    <div class="game-overlay" id="win-overlay" hidden>
+      <div class="overlay-card">
+        <div class="big-cat">★</div>
+        <h2>CLEAR</h2>
+        <div class="win-stats">
+          <div><b id="win-deaths">0</b><small>DEATHS</small></div>
+          <div><b id="win-time">00:00</b><small>TIME</small></div>
+        </div>
+        <button type="button" class="btn-big btn-green" id="win-restart">↺</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

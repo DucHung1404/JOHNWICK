@@ -674,6 +674,10 @@ a:focus-visible {
   --card-accent: #9cbf8d;
 }
 
+.project-card--supercat {
+  --card-accent: #67a8ff;
+}
+
 .project-card:hover {
   border-color: color-mix(in srgb, var(--card-accent) 48%, transparent);
   box-shadow: 0 20px 70px rgba(0, 0, 0, 0.25), 0 0 40px color-mix(in srgb, var(--card-accent) 9%, transparent);
