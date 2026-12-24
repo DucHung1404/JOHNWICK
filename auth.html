@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a10">
+  <title>Đăng nhập &amp; Đăng ký — BDH Digital Hub</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      color: #ffffff;
+      background-color: #090a10;
+      /* Đặt tên file ảnh nền đã tải về là auth-bg.png cùng thư mục với auth.html */
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(12, 16, 30, 0.25) 0%, rgba(6, 8, 16, 0.65) 100%),
+        url('auth-bg.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    .auth-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      z-index: 2;
+    }
+
+    /* Glassmorphism Card */
+    .form-card {
+      width: 100%;
+      padding: 36px 32px 30px;
+      border-radius: 22px;
+      background: rgba(15, 20, 34, 0.42);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .form-card.hidden {
+      display: none;
+    }
+
+    /* Brand Header */
+    .brand-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.92);
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #c8f560;
+      box-shadow: 0 0 12px rgba(200, 245, 96, 0.9);
+    }
+
+    header.form-title {
+      font-size: 30px;
+      font-weight: 700;
+      color: #ffffff;
+      text-align: center;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .form-subtitle {
+      text-align: center;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.65);
+      margin-top: 6px;
+      margin-bottom: 24px;
+    }
+
+    .input-group {
+      margin-top: 16px;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 7px;
+    }
+
+    /* Field wrapper with isolated icon hit-box */
+    .field {
+      position: relative;
+      height: 48px;
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .field-icon {
+      position: absolute;
+      top: 50%;
+      left: 14px;
+      transform: translateY(-50%);
+      z-index: 2;
+      color: rgba(255, 255, 255, 0.55);
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .field input {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      width: 100%;
+      outline: none;
+      padding: 0 14px 0 42px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 14.5px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field input::placeholder {
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .field input.password {
+      padding-right: 48px;
+    }
+
+    .field input:focus {
+      border-color: rgba(200, 245, 96, 0.7);
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 0 0 3px rgba(200, 245, 96, 0.15);
+    }
+
+    /* Nút con mắt cố định kích thước 36x36 ở góc phải, không đè vùng gõ */
+    .eye-icon {
+      position: absolute;
+      top: 50%;
+      right: 6px;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.55);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .eye-icon svg {
+      pointer-events: none;
+    }
+
+    .eye-icon:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .eye-icon:focus-visible {
+      outline: 2px solid #c8f560;
+      outline-offset: 1px;
+    }
+
+    .forgot-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+
+    .forgot-row a {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .forgot-row a:hover {
+      color: #c8f560;
+      text-decoration: underline;
+    }
+
+    /* Primary Submit Button (Gradient tím -> xanh dương -> xanh lime) */
+    .submit-field {
+      margin-top: 20px;
+      height: 48px;
+      width: 100%;
+    }
+
+    .submit-field button[type="submit"] {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      width: 100%;
+      padding: 0 20px;
+      border: none;
+      border-radius: 999px;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      background: linear-gradient(90deg, #7c3aed 0%, #3b82f6 52%, #a3e635 100%);
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    }
+
+    .submit-field button[type="submit"]:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 10px 28px rgba(163, 230, 53, 0.32);
+      transform: translateY(-1px);
+    }
+
+    .submit-field button[type="submit"]:active {
+      transform: scale(0.99);
+    }
+
+    .submit-field button[type="submit"]:focus-visible {
+      outline: 2px solid #c8f560;
+      outline-offset: 2px;
+    }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0 18px;
+      color: rgba(255, 255, 255, 0.52);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* Circular Social Buttons */
+    .social-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .social-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .social-btn--facebook {
+      background: #1877f2;
+      color: #ffffff;
+    }
+
+    .social-btn--google {
+      background: #ffffff;
+    }
+
+    .social-btn--twitter {
+      background: rgba(15, 23, 42, 0.65);
+      color: #38bdf8;
+    }
+
+    /* Switch Link */
+    .switch-link {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .switch-link a {
+      color: #c8f560;
+      font-weight: 600;
+      text-decoration: none;
+      margin-left: 4px;
+    }
+
+    .switch-link a:hover {
+      text-decoration: underline;
+    }
+
+    .back-home {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.68);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .back-home:hover {
+      color: #ffffff;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: rgba(15, 20, 34, 0.92);
+      backdrop-filter: blur(12px);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 13.5px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 999;
+      max-width: 320px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast.success {
+      border-color: rgba(200, 245, 96, 0.55);
+    }
+
+    .toast.error {
+      border-color: rgba(248, 113, 113, 0.7);
+    }
+
+    @media (max-width: 440px) {
+      .form-card {
+        padding: 30px 22px 26px;
+      }
+      header.form-title {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="auth-wrapper">
+    <!-- LOGIN CARD -->
+    <section class="form-card" id="login-card" aria-labelledby="login-title">
+      <a href="index.html" class="brand-badge">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>BDH Digital Hub</span>
+      </a>
+      <header class="form-title" id="login-title">Welcome back</header>
+      <p class="form-subtitle">Access your digital worlds</p>
+
+      <form id="login-form" novalidate>
+        <div class="input-group">
+          <label class="input-label" for="login-email">Email</label>
+          <div class="field">
+            <span class="field-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+            </span>
+            <input type="email" id="login-email" placeholder="Email address" autocomplete="email" required>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="login-password">Password</label>
+          <div class="field">
+            <span class="field-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </span>
+            <input type="password" id="login-password" class="password" placeholder="Password" autocomplete="current-password" required>
+            <button type="button" class="eye-icon" aria-label="Hiện hoặc ẩn mật khẩu" data-toggle-password="login-password">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="forgot-row">
+          <a href="#forgot" id="forgot-link">Forgot password?</a>
+        </div>
+
+        <div class="submit-field">
+          <button type="submit">Sign In</button>
+        </div>
+      </form>
+
+      <div class="divider">Or login with</div>
+
+      <div class="social-row">
+        <a href="#facebook" class="social-btn social-btn--facebook" aria-label="Login with Facebook" data-social="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+          </svg>
+        </a>
+        <a href="#google" class="social-btn social-btn--google" aria-label="Login with Google" data-social="Google">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8.7 12 .7 7.4.7 3.4 3.3 1.5 7.2l3.7 2.8C6.1 7.1 8.8 5 12 5z"/>
+            <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6l3.7 2.8c2.2-2 3.7-5 3.7-8.6z"/>
+            <path fill="#FBBC05" d="M5.2 14c-.2-.6-.4-1.3-.4-2s.1-1.4.4-2L1.5 7.2C.6 9 0 10.9 0 12s.6 3 1.5 4.8l3.7-2.8z"/>
+            <path fill="#34A853" d="M12 23.3c3.2 0 6-1.1 8-2.9l-3.7-2.8c-1.1.7-2.5 1.2-4.3 1.2-3.2 0-5.9-2.1-6.8-5L1.5 16.6C3.4 20.5 7.4 23.3 12 23.3z"/>
+          </svg>
+        </a>
+        <a href="#twitter" class="social-btn social-btn--twitter" aria-label="Login with Twitter" data-social="Twitter">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+          </svg>
+        </a>
+      </div>
+
+      <p class="switch-link">
+        Don't have an account?<a href="#signup" id="show-signup">Signup</a>
+      </p>
+    </section>
+
+    <!-- SIGNUP CARD -->
+    <section class="form-card hidden" id="signup-card" aria-labelledby="signup-title">
+      <a href="index.html" class="brand-badge">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>BDH Digital Hub</span>
+      </a>
+      <header class="form-title" id="signup-title">Create account</header>
+      <p class="form-subtitle">Join the digital worlds</p>
+
+      <form id="signup-form" novalidate>
+        <div class="input-group">
+          <label class="input-label" for="signup-email">Email</label>
+          <div class="field">
+            <span class="field-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+            </span>
+            <input type="email" id="signup-email" placeholder="Email address" autocomplete="email" required>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="signup-password">Create password</label>
+          <div class="field">
+            <span class="field-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </span>
+            <input type="password" id="signup-password" class="password" placeholder="Create password" autocomplete="new-password" required>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="signup-confirm">Confirm password</label>
+          <div class="field">
+            <span class="field-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </span>
+            <input type="password" id="signup-confirm" class="password" placeholder="Confirm password" autocomplete="new-password" required>
+            <button type="button" class="eye-icon" aria-label="Hiện hoặc ẩn mật khẩu" data-toggle-password="signup-confirm">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="submit-field">
+          <button type="submit">Create Account</button>
+        </div>
+      </form>
+
+      <p class="switch-link">
+        Already have an account?<a href="#login" id="show-login">Sign In</a>
+      </p>
+    </section>
+
+    <a href="index.html" class="back-home">← Quay lại BDH Digital Hub</a>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "bdh_auth_session";
+      const loginCard = document.getElementById("login-card");
+      const signupCard = document.getElementById("signup-card");
+      const toastEl = document.getElementById("toast");
+      let toastTimer;
+
+      function showToast(message, type = "info") {
+        toastEl.textContent = message;
+        toastEl.className = `toast show ${type}`;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.className = "toast";
+        }, 2800);
+      }
+
+      function getSafeNextUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const nextParam = params.get("next") || "index.html";
+        return !nextParam.startsWith("http") && !nextParam.startsWith("//")
+          ? nextParam
+          : "index.html";
+      }
+
+      function completeAuth(email, provider = "email") {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({ email, provider, loggedInAt: Date.now() })
+        );
+        showToast("Thành công! Đang chuyển về trang chủ...", "success");
+        setTimeout(() => {
+          window.location.href = getSafeNextUrl();
+        }, 800);
+      }
+
+      document.getElementById("show-signup").addEventListener("click", (e) => {
+        e.preventDefault();
+        loginCard.classList.add("hidden");
+        signupCard.classList.remove("hidden");
+      });
+
+      document.getElementById("show-login").addEventListener("click", (e) => {
+        e.preventDefault();
+        signupCard.classList.add("hidden");
+        loginCard.classList.remove("hidden");
+      });
+
+      // Toggle ẩn/hiện mật khẩu an toàn
+      document.querySelectorAll("[data-toggle-password]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const input = document.getElementById(btn.dataset.togglePassword);
+          if (!input) return;
+          const isPassword = input.type === "password";
+          input.type = isPassword ? "text" : "password";
+          btn.style.color = isPassword ? "#c8f560" : "rgba(255, 255, 255, 0.55)";
+        });
+      });
+
+      document.getElementById("forgot-link").addEventListener("click", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("login-email").value.trim();
+        if (!email) {
+          showToast("Hãy nhập email trước khi chọn quên mật khẩu.", "error");
+          return;
+        }
+        showToast(`Đã ghi nhận yêu cầu đặt lại mật khẩu cho ${email} (demo).`, "success");
+      });
+
+      document.getElementById("login-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("login-email").value.trim();
+        const password = document.getElementById("login-password").value;
+
+        if (!email || !email.includes("@")) {
+          showToast("Vui lòng nhập địa chỉ email hợp lệ.", "error");
+          return;
+        }
+        if (password.length < 6) {
+          showToast("Mật khẩu phải có ít nhất 6 ký tự.", "error");
+          return;
+        }
+        completeAuth(email, "email");
+      });
+
+      document.getElementById("signup-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = document.getElementById("signup-email").value.trim();
+        const password = document.getElementById("signup-password").value;
+        const confirm = document.getElementById("signup-confirm").value;
+
+        if (!email || !email.includes("@")) {
+          showToast("Vui lòng nhập địa chỉ email hợp lệ.", "error");
+          return;
+        }
+        if (password.length < 6) {
+          showToast("Mật khẩu phải có ít nhất 6 ký tự.", "error");
+          return;
+        }
+        if (password !== confirm) {
+          showToast("Mật khẩu xác nhận không khớp.", "error");
+          return;
+        }
+        completeAuth(email, "email");
+      });
+
+      document.querySelectorAll("[data-social]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          showToast(`Cần kết nối Firebase/Supabase để đăng nhập bằng ${btn.dataset.social} thật.`, "info");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
