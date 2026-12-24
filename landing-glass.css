@@ -378,6 +378,10 @@ a:focus-visible {
   box-shadow: 0 26px 70px rgba(0, 0, 0, 0.31), 0 0 48px rgba(148, 135, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.19);
 }
 
+.project-card--leveldevil {
+  --card-accent: #ff9a88;
+}
+
 .project-art {
   background:
     radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--card-accent) 20%, transparent), transparent 64%),
