@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Getting Over It - Scratch Parody</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: #1a1a1a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .game-container {
+      position: relative;
+      width: 900px;
+      max-width: 98vw;
+      height: 600px;
+      max-height: 95vh;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      border: 4px solid #333;
+      background: #fff;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+    .ui-overlay {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+    }
+    .hint {
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid #e0e0e0;
+      color: #444;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      pointer-events: auto;
+    }
+    .timer {
+      font-size: 38px;
+      font-weight: 900;
+      color: #ffffff;
+      -webkit-text-stroke: 3px #00bcd4;
+      text-shadow: 0 3px 0 rgba(0, 150, 170, 0.3);
+      letter-spacing: 1px;
+      line-height: 1;
+    }
+    .reset-btn {
+      margin-top: 8px;
+      padding: 5px 12px;
+      background: #ffab19;
+      color: #fff;
+      border: 2px solid #d48806;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      pointer-events: auto;
+      font-size: 12px;
+    }
+    .reset-btn:hover {
+      background: #ff9800;
+    }
+    .win-banner {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+    }
+    .win-banner h1 {
+      font-size: 46px;
+      color: #ffab19;
+      text-shadow: 0 4px 0 #b86e00;
+      margin-bottom: 10px;
+    }
+    .win-banner p {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+    .win-banner button {
+      padding: 12px 28px;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      background: #40bf4a;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #2b8a32;
+    }
+  </style>
+</head>
+<body>
+
+<div class="game-container">
+  <canvas id="gameCanvas" width="900" height="600"></canvas>
+
+  <div class="ui-overlay">
+    <div>
+      <div class="hint">🖱️ Di chuột để xoay búa &nbsp;|&nbsp; Đẩy vào các khối Scratch để leo!</div>
+      <button class="reset-btn" id="resetBtn">↻ Chơi lại</button>
+    </div>
+    <div class="timer" id="timer">0'00</div>
+  </div>
+
+  <div class="win-banner" id="winBanner">
+    <h1>CHIẾN THẮNG! 🎉</h1>
+    <p id="winTimeText">Thời gian: 0'00</p>
+    <button id="playAgainBtn">Chơi lại từ đầu</button>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+const timerEl = document.getElementById('timer');
+const winBanner = document.getElementById('winBanner');
+const winTimeText = document.getElementById('winTimeText');
+
+// --- CẤU HÌNH THẾ GIỚI ---
+const GRAVITY = 0.42;
+const WATER_Y = 510;
+const HAMMER_LENGTH = 105;
+const HAMMER_HEAD_R = 14;
+const POT_R = 22;
+
+let startTime = Date.now();
+let gameWon = false;
+let waveTime = 0;
+
+// Chuột (tọa độ trên màn hình)
+const mouse = { x: 450, y: 300 };
+
+// Người chơi (Mèo trong chậu)
+const player = {
+  x: 340,
+  y: 350,
+  vx: 0,
+  vy: 0,
+  angle: -0.7, // hướng búa
+  hammerX: 0,
+  hammerY: 0,
+  prevHammerX: 0,
+  prevHammerY: 0,
+  hammerAnchored: false,
+  facing: 1
+};
+
+// Camera
+const cam = { x: 0, y: 0 };
+
+// Danh sách các khối lệnh Scratch (địa hình)
+// type: 'event' (vàng), 'event-tall' (vàng dọc), 'operator' (xanh lá), 'sound' (tím), 'goal' (đích)
+const blocks = [
+  // Khu vực bắt đầu (giống hình mẫu)
+  { x: 0,   y: 440, w: 220, h: 120, rot: -0.14, type: 'event', text: 'when ⚑ clicked' },
+  { x: 240, y: 425, w: 260, h: 120, rot: -0.09, type: 'event', text: 'when ⚑ clicked' },
+  { x: 540, y: 160, w: 115, h: 350, rot: 0,     type: 'event-tall', text: 'when ⚑ clicked' },
+  { x: 670, y: 350, w: 190, h: 90,  rot: -0.05, type: 'operator', text: '+' },
+  { x: 760, y: 410, w: 180, h: 110, rot: -0.12, type: 'sound', text: 'play sound' },
+
+  // Đường leo lên cao hơn
+  { x: 350, y: 210, w: 140, h: 55,  rot: 0.08,  type: 'operator', text: '+' },
+  { x: 150, y: 120, w: 180, h: 65,  rot: -0.06, type: 'event', text: 'when ⚑ clicked' },
+  { x: 380, y: -20, w: 170, h: 60,  rot: 0.05,  type: 'sound', text: 'play sound' },
+  { x: 620, y: -110, w: 180, h: 70, rot: -0.1,  type: 'event', text: 'when ⚑ clicked' },
+  { x: 420, y: -250, w: 150, h: 55, rot: 0.04,  type: 'operator', text: '+' },
+  { x: 200, y: -360, w: 190, h: 65, rot: -0.05, type: 'sound', text: 'play sound' },
+  { x: 460, y: -490, w: 160, h: 60, rot: 0.06,  type: 'event', text: 'when ⚑ clicked' },
+
+  // Bục chiến thắng trên đỉnh
+  { x: 700, y: -600, w: 220, h: 80, rot: 0,     type: 'goal', text: 'VICTORY ⚑' },
+
+  // Các khối nền mờ trang trí dưới nước
+  { x: 60,  y: 495, w: 240, h: 100, rot: 0.08,  type: 'deco', text: 'when ⚑ clicked' },
+  { x: 360, y: 510, w: 460, h: 110, rot: 0,     type: 'deco', text: 'when [space ▾] key pressed' },
+];
+
+// Sự kiện chuột
+canvas.addEventListener('mousemove', (e) => {
+  const rect = canvas.getBoundingClientRect();
+  mouse.x = (e.clientX - rect.left) * (canvas.width / rect.width);
+  mouse.y = (e.clientY - rect.top) * (canvas.height / rect.height);
+});
+
+// Touch hỗ trợ điện thoại
+canvas.addEventListener('touchmove', (e) => {
+  e.preventDefault();
+  const rect = canvas.getBoundingClientRect();
+  const t = e.touches[0];
+  mouse.x = (t.clientX - rect.left) * (canvas.width / rect.width);
+  mouse.y = (t.clientY - rect.top) * (canvas.height / rect.height);
+}, { passive: false });
+
+function resetGame() {
+  player.x = 340;
+  player.y = 350;
+  player.vx = 0;
+  player.vy = 0;
+  player.angle = -0.7;
+  cam.x = player.x - canvas.width / 2;
+  cam.y = player.y - canvas.height / 2;
+  startTime = Date.now();
+  gameWon = false;
+  winBanner.style.display = 'none';
+}
+
+document.getElementById('resetBtn').addEventListener('click', resetGame);
+document.getElementById('playAgainBtn').addEventListener('click', resetGame);
+
+// --- HỖ TRỢ VA CHẠM HÌNH TRÒN VỚI HÌNH CHỮ NHẬT XOAY (OBB) ---
+function resolveCircleRotatedRect(cx, cy, r, rect) {
+  const rx = rect.x + rect.w / 2;
+  const ry = rect.y + rect.h / 2;
+  const cos = Math.cos(-rect.rot);
+  const sin = Math.sin(-rect.rot);
+
+  // Chuyển tâm hình tròn về hệ tọa độ cục bộ của hình chữ nhật
+  const dx = cx - rx;
+  const dy = cy - ry;
+  const localX = dx * cos - dy * sin;
+  const localY = dx * sin + dy * cos;
+
+  const halfW = rect.w / 2;
+  const halfH = rect.h / 2;
+
+  const closestX = Math.max(-halfW, Math.min(halfW, localX));
+  const closestY = Math.max(-halfH, Math.min(halfH, localY));
+
+  const distX = localX - closestX;
+  const distY = localY - closestY;
+  const distSq = distX * distX + distY * distY;
+
+  if (distSq < r * r) {
+    const dist = Math.sqrt(distSq) || 0.0001;
+    const overlap = r - dist;
+    const nxLocal = distX / dist;
+    const nyLocal = distY / dist;
+
+    // Xoay vector pháp tuyến ngược lại thế giới
+    const cosW = Math.cos(rect.rot);
+    const sinW = Math.sin(rect.rot);
+    const nx = nxLocal * cosW - nyLocal * sinW;
+    const ny = nxLocal * sinW + nyLocal * cosW;
+
+    return { hit: true, nx, ny, overlap };
+  }
+  return { hit: false };
+}
+
+// --- CẬP NHẬT VẬT LÝ ---
+function update() {
+  waveTime += 0.04;
+
+  // Cập nhật đồng hồ
+  if (!gameWon) {
+    const elapsed = Math.floor((Date.now() - startTime) / 1000);
+    const mins = Math.floor(elapsed / 60);
+    const secs = elapsed % 60;
+    timerEl.textContent = `${mins}'${secs.toString().padStart(2, '0')}`;
+  }
+
+  // Vị trí chuột trong thế giới
+  const worldMouseX = mouse.x + cam.x;
+  const worldMouseY = mouse.y + cam.y;
+
+  // Lưu vị trí búa cũ
+  player.prevHammerX = player.x + Math.cos(player.angle) * HAMMER_LENGTH;
+  player.prevHammerY = player.y + Math.sin(player.angle) * HAMMER_LENGTH;
+
+  // Góc mong muốn tới chuột
+  const targetAngle = Math.atan2(worldMouseY - player.y, worldMouseX - player.x);
+  let diff = targetAngle - player.angle;
+  while (diff > Math.PI) diff -= Math.PI * 2;
+  while (diff < -Math.PI) diff += Math.PI * 2;
+
+  // Làm mượt tốc độ vung búa
+  player.angle += diff * 0.28;
+  player.facing = Math.cos(player.angle) >= 0 ? 1 : -1;
+
+  // Vị trí đầu búa mới
+  player.hammerX = player.x + Math.cos(player.angle) * HAMMER_LENGTH;
+  player.hammerY = player.y + Math.sin(player.angle) * HAMMER_LENGTH;
+
+  // Trọng lực & cản không khí
+  player.vy += GRAVITY;
+  player.vx *= 0.985;
+  player.vy *= 0.992;
+
+  player.x += player.vx;
+  player.y += player.vy;
+
+  // Giới hạn biên trái/phải cơ bản
+  if (player.x < 30) { player.x = 30; player.vx *= -0.3; }
+  if (player.x > 1100) { player.x = 1100; player.vx *= -0.3; }
+
+  player.hammerAnchored = false;
+
+  // 1. Va chạm đầu búa với các khối Scratch (Cơ chế chính của Getting Over It)
+  for (const b of blocks) {
+    if (b.type === 'deco') continue;
+
+    const res = resolveCircleRotatedRect(player.hammerX, player.hammerY, HAMMER_HEAD_R, b);
+    if (res.hit) {
+      player.hammerAnchored = true;
+
+      // Đẩy người chơi ngược lại theo lực xuyên của đầu búa
+      const pushFactor = 0.88;
+      player.x += res.nx * res.overlap * pushFactor;
+      player.y += res.ny * res.overlap * pushFactor;
+
+      // Truyền phản lực (giúp bật nhảy khi quật búa mạnh xuống nền)
+      const hvx = player.hammerX - player.prevHammerX;
+      const hvy = player.hammerY - player.prevHammerY;
+      const force = 0.36;
+
+      player.vx += (res.nx * res.overlap * 0.22) - hvx * force * 0.55;
+      player.vy += (res.ny * res.overlap * 0.22) - hvy * force * 0.85;
+
+      // Giới hạn vận tốc tránh văng quá mạnh
+      const maxSpeed = 16;
+      player.vx = Math.max(-maxSpeed, Math.min(maxSpeed, player.vx));
+      player.vy = Math.max(-maxSpeed, Math.min(maxSpeed, player.vy));
+
+      // Cập nhật lại đầu búa sau khi đẩy thân
+      player.hammerX = player.x + Math.cos(player.angle) * HAMMER_LENGTH;
+      player.hammerY = player.y + Math.sin(player.angle) * HAMMER_LENGTH;
+    }
+  }
+
+  // 2. Va chạm thân (chậu cây) với các khối Scratch
+  for (const b of blocks) {
+    if (b.type === 'deco') continue;
+
+    const res = resolveCircleRotatedRect(player.x, player.y, POT_R, b);
+    if (res.hit) {
+      player.x += res.nx * res.overlap;
+      player.y += res.ny * res.overlap;
+
+      const dot = player.vx * res.nx + player.vy * res.ny;
+      if (dot < 0) {
+        player.vx -= (1.12 * dot) * res.nx;
+        player.vy -= (1.12 * dot) * res.ny;
+        // Ma sát nhẹ khi chạm mặt sàn
+        player.vx *= 0.88;
+      }
+
+      if (b.type === 'goal' && !gameWon) {
+        gameWon = true;
+        winTimeText.textContent = `Thời gian hoàn thành: ${timerEl.textContent}`;
+        winBanner.style.display = 'flex';
+      }
+    }
+  }
+
+  // 3. Nếu rơi xuống nước quá sâu -> nổi nhẹ lại
+  if (player.y > WATER_Y + 35) {
+    player.vy -= 0.7;
+    player.vx *= 0.9;
+    player.vy *= 0.9;
+  }
+
+  // Camera bám mượt theo nhân vật
+  const targetCamX = player.x - canvas.width * 0.45;
+  const targetCamY = player.y - canvas.height * 0.55;
+  cam.x += (targetCamX - cam.x) * 0.08;
+  cam.y += (targetCamY - cam.y) * 0.08;
+}
+
+// --- VẼ ĐỒ HỌA ---
+function drawBackground() {
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Lưới chấm bi kiểu nền Scratch Editor
+  const spacing = 32;
+  const offsetX = -cam.x % spacing;
+  const offsetY = -cam.y % spacing;
+
+  ctx.fillStyle = '#d0d0d0';
+  for (let x = offsetX; x < canvas.width; x += spacing) {
+    for (let y = offsetY; y < canvas.height; y += spacing) {
+      ctx.beginPath();
+      ctx.arc(x, y, 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Mặt trời vàng nhạt
+  ctx.fillStyle = '#fff5b8';
+  ctx.beginPath();
+  ctx.arc(105, 95, 32, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function drawRoundedRect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+function drawBlock(b) {
+  ctx.save();
+  ctx.translate(b.x + b.w / 2 - cam.x, b.y + b.h / 2 - cam.y);
+  ctx.rotate(b.rot);
+
+  const hw = b.w / 2;
+  const hh = b.h / 2;
+
+  if (b.type === 'event' || b.type === 'event-tall' || b.type === 'deco') {
+    ctx.fillStyle = b.type === 'deco' ? '#e59d12' : '#ffbf00';
+    ctx.strokeStyle = b.type === 'deco' ? '#b37a0c' : '#d49a00';
+    ctx.lineWidth = 4;
+
+    drawRoundedRect(-hw, -hh, b.w, b.h, 14);
+    ctx.fill();
+    ctx.stroke();
+
+    // Viền mũ cong đặc trưng của khối "when flag clicked"
+    if (b.type === 'event') {
+      ctx.beginPath();
+      ctx.arc(-hw + 75, -hh + 14, 48, Math.PI, 0);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = b.type === 'deco' ? 'rgba(255,255,255,0.65)' : '#fff';
+    ctx.font = 'bold 24px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    if (b.type === 'event-tall') {
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText(b.text, -30, 0);
+    } else {
+      ctx.fillText(b.text, 0, -10);
+    }
+  } else if (b.type === 'operator') {
+    ctx.fillStyle = '#40bf4a';
+    ctx.strokeStyle = '#2d8a35';
+    ctx.lineWidth = 4;
+    drawRoundedRect(-hw, -hh, b.w, b.h, 35);
+    ctx.fill();
+    ctx.stroke();
+
+    // 2 ô tròn trắng
+    ctx.fillStyle = '#fff';
+    ctx.beginPath();
+    ctx.arc(-hw + 42, 0, 22, 0, Math.PI * 2);
+    ctx.arc(hw - 42, 0, 22, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 28px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('+', 0, 2);
+  } else if (b.type === 'sound') {
+    ctx.fillStyle = '#cf63cf';
+    ctx.strokeStyle = '#993d99';
+    ctx.lineWidth = 4;
+    drawRoundedRect(-hw, -hh, b.w, b.h, 14);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 24px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(b.text, 0, 0);
+  } else if (b.type === 'goal') {
+    ctx.fillStyle = '#00bcd4';
+    ctx.strokeStyle = '#00838f';
+    ctx.lineWidth = 5;
+    drawRoundedRect(-hw, -hh, b.w, b.h, 16);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 28px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(b.text, 0, 0);
+  }
+
+  ctx.restore();
+}
+
+function drawPlayer() {
+  const px = player.x - cam.x;
+  const py = player.y - cam.y;
+  const hx = player.hammerX - cam.x;
+  const hy = player.hammerY - cam.y;
+
+  // --- Vẽ búa ---
+  ctx.save();
+  // Cán búa vàng
+  ctx.strokeStyle = '#7a5c00';
+  ctx.lineWidth = 10;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(px, py - 18);
+  ctx.lineTo(hx, hy);
+  ctx.stroke();
+
+  ctx.strokeStyle = '#f5d423';
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(px, py - 18);
+  ctx.lineTo(hx, hy);
+  ctx.stroke();
+
+  // Đầu búa xám
+  ctx.translate(hx, hy);
+  ctx.rotate(player.angle);
+  ctx.fillStyle = '#9e9e9e';
+  ctx.strokeStyle = '#424242';
+  ctx.lineWidth = 3;
+  drawRoundedRect(-9, -16, 18, 32, 4);
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+
+  // --- Vẽ chú mèo Scratch ---
+  ctx.save();
+  ctx.translate(px, py);
+  ctx.scale(player.facing, 1);
+
+  // Thân mèo cam
+  ctx.fillStyle = '#ff9800';
+  ctx.strokeStyle = '#8c4a00';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.ellipse(0, -18, 16, 18, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Đầu mèo
+  ctx.beginPath();
+  ctx.ellipse(4, -40, 20, 17, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Tai mèo
+  ctx.beginPath();
+  ctx.moveTo(-10, -52);
+  ctx.lineTo(-14, -67);
+  ctx.lineTo(0, -56);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(6, -55);
+  ctx.lineTo(14, -68);
+  ctx.lineTo(18, -50);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Mảng trắng quanh miệng
+  ctx.fillStyle = '#fff';
+  ctx.beginPath();
+  ctx.ellipse(8, -35, 13, 9, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Mắt mèo
+  ctx.fillStyle = '#fff';
+  ctx.strokeStyle = '#000';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.ellipse(2, -43, 5, 7, 0, 0, Math.PI * 2);
+  ctx.ellipse(13, -43, 5, 7, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#000';
+  ctx.beginPath();
+  ctx.arc(4, -42, 2.3, 0, Math.PI * 2);
+  ctx.arc(15, -42, 2.3, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Mũi
+  ctx.beginPath();
+  ctx.ellipse(10, -37, 3.5, 2.2, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // --- Chậu cây màu nâu ---
+  ctx.fillStyle = '#c46a1c';
+  ctx.strokeStyle = '#6e3808';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(-21, -8);
+  ctx.lineTo(21, -8);
+  ctx.lineTo(16, 22);
+  ctx.lineTo(-16, 22);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Vành chậu
+  ctx.fillStyle = '#d97a29';
+  ctx.fillRect(-23, -12, 46, 8);
+  ctx.strokeRect(-23, -12, 46, 8);
+
+  ctx.restore();
+}
+
+function drawWater() {
+  const screenWaterY = WATER_Y - cam.y;
+
+  // Lớp nước xanh trong suốt
+  ctx.fillStyle = 'rgba(33, 150, 243, 0.42)';
+  ctx.beginPath();
+  ctx.moveTo(0, canvas.height);
+  for (let x = 0; x <= canvas.width; x += 20) {
+    const wy = screenWaterY + Math.sin(x * 0.02 + waveTime) * 6;
+    ctx.lineTo(x, wy);
+  }
+  ctx.lineTo(canvas.width, canvas.height);
+  ctx.closePath();
+  ctx.fill();
+
+  // Viền bọt sóng trên mặt nước
+  ctx.strokeStyle = 'rgba(179, 229, 252, 0.9)';
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  for (let x = 0; x <= canvas.width; x += 20) {
+    const wy = screenWaterY + Math.sin(x * 0.02 + waveTime) * 6;
+    if (x === 0) ctx.moveTo(x, wy);
+    else ctx.lineTo(x, wy);
+  }
+  ctx.stroke();
+}
+
+// --- VÒNG LẶP CHÍNH ---
+function loop() {
+  update();
+
+  drawBackground();
+  for (const b of blocks) drawBlock(b);
+  drawPlayer();
+  drawWater();
+
+  requestAnimationFrame(loop);
+}
+
+resetGame();
+loop();
+</script>
+</body>
+</html>

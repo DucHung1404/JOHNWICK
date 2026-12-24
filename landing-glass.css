@@ -382,6 +382,10 @@ a:focus-visible {
   --card-accent: #ff9a88;
 }
 
+.project-card--satline {
+  --card-accent: #ffc078;
+}
+
 .project-art {
   background:
     radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--card-accent) 20%, transparent), transparent 64%),
