@@ -386,6 +386,19 @@ a:focus-visible {
   --card-accent: #ffc078;
 }
 
+.project-card--fruitninja {
+  --card-accent: #a4f18e;
+}
+
+.project-card--fruitninja .project-art {
+  background: radial-gradient(ellipse at 50% 45%, rgba(164, 241, 142, 0.18), transparent 68%), #171522;
+}
+
+.project-card--fruitninja .project-art img {
+  object-fit: contain;
+  padding: 18px;
+}
+
 .project-art {
   background:
     radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--card-accent) 20%, transparent), transparent 64%),
